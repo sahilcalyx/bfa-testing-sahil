@@ -56,7 +56,7 @@
   font-style: normal !important;
 }
 
-/* Headings on the theme page use the local Goudy Old Style Roman file. */
+/* Headings use the local Goudy Old Style Roman file (About, Contact, theme pages). */
 .bfa-royal-2027.bfa-goudy h1,
 .bfa-royal-2027.bfa-goudy h2,
 .bfa-royal-2027.bfa-goudy h3,
@@ -68,18 +68,78 @@
 .bfa-royal-2027.bfa-goudy h3 em,
 .bfa-royal-2027.bfa-goudy h4 em,
 .bfa-royal-2027.bfa-goudy h5 em,
-.bfa-royal-2027.bfa-goudy h6 em {
-  font-family: "GoudyOldStyle", "Palatino Linotype", serif !important;
-  font-weight: 400 !important;
+.bfa-royal-2027.bfa-goudy h6 em,
+.bfa-royal-2027.bfa-goudy .cs-hero_title,
+.bfa-royal-2027.bfa-goudy .cs-text_box_title,
+.bfa-royal-2027.bfa-goudy .cs-contact_title,
+.bfa-royal-2027.bfa-goudy .cs-section_heading,
+.bfa-royal-2027.bfa-goudy .cs-section_title {
+  font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
   font-style: normal !important;
-  font-synthesis: none !important;
+  /* Roman file is single-weight; allow browser to synthesize heavier headings */
+  font-synthesis: weight !important;
 }
 
-/* The hero line is the only heading that should read heavier. */
 .bfa-royal-2027.bfa-goudy h1,
-.bfa-royal-2027.bfa-goudy h1 em {
+.bfa-royal-2027.bfa-goudy h1 em,
+.bfa-royal-2027.bfa-goudy .cs-hero_title {
   font-weight: 700 !important;
-  font-synthesis: weight !important;
+}
+
+.bfa-royal-2027.bfa-goudy h2,
+.bfa-royal-2027.bfa-goudy h2 em,
+.bfa-royal-2027.bfa-goudy h3,
+.bfa-royal-2027.bfa-goudy h3 em,
+.bfa-royal-2027.bfa-goudy .cs-text_box_title,
+.bfa-royal-2027.bfa-goudy .cs-section_heading,
+.bfa-royal-2027.bfa-goudy .cs-section_title {
+  font-weight: 700 !important;
+}
+
+.bfa-royal-2027.bfa-goudy h4,
+.bfa-royal-2027.bfa-goudy h4 em,
+.bfa-royal-2027.bfa-goudy h5,
+.bfa-royal-2027.bfa-goudy h6,
+.bfa-royal-2027.bfa-goudy .cs-contact_title {
+  font-weight: 600 !important;
+}
+
+/* Larger, clearer Manrope body copy on About / Contact */
+.bfa-royal-2027.bfa-goudy p,
+.bfa-royal-2027.bfa-goudy .cs-text_box_text,
+.bfa-royal-2027.bfa-goudy .cs-text_box_text p,
+.bfa-royal-2027.bfa-goudy .cs-contact_info,
+.bfa-royal-2027.bfa-goudy .cs-contact_info li,
+.bfa-royal-2027.bfa-goudy .cs-contact_right p,
+.bfa-royal-2027.bfa-goudy label {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-size: 1.125rem !important; /* 18px */
+  line-height: 1.75 !important;
+  font-weight: 500 !important;
+}
+
+.bfa-royal-2027.bfa-goudy .cs-text_box_subtitle {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+}
+
+.bfa-royal-2027.bfa-goudy input,
+.bfa-royal-2027.bfa-goudy textarea,
+.bfa-royal-2027.bfa-goudy select,
+.bfa-royal-2027.bfa-goudy button {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 767px) {
+  .bfa-royal-2027.bfa-goudy p,
+  .bfa-royal-2027.bfa-goudy .cs-text_box_text,
+  .bfa-royal-2027.bfa-goudy .cs-text_box_text p {
+    font-size: 1.0625rem !important; /* 17px on mobile */
+  }
 }
 
 /* Keep icon fonts. A blanket text rule would otherwise replace them. */

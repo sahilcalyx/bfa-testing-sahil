@@ -60,6 +60,24 @@ a {
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+
+    /* BFA 2027 theme tokens (site-wide header + pages) */
+    --bfa-gold-pale: #fffceb;
+    --bfa-gold-light: #faf5a9;
+    --bfa-gold-mid: #e0b45a;
+    --bfa-gold-warm: #c9953a;
+    --bfa-gold-deep: #9a6929;
+    --bfa-navy: #0e103d;
+    --bfa-navy-deep: #090a11;
+    --bfa-stage: #07133f;
+    --bfa-gold-pale-rgb: 255, 252, 235;
+    --bfa-gold-light-rgb: 250, 245, 169;
+    --bfa-gold-mid-rgb: 224, 180, 90;
+    --bfa-gold-warm-rgb: 201, 149, 58;
+    --bfa-gold-deep-rgb: 154, 105, 41;
+    --bfa-navy-rgb: 14, 16, 61;
+    --bfa-navy-deep-rgb: 9, 10, 17;
+    --bfa-stage-rgb: 7, 19, 63;
   }
 
   .dark {

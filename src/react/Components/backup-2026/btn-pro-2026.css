@@ -1,0 +1,103 @@
+﻿/* Archived BFA 2026 black/red header CTA button styles.
+   Original source: public/assets/css/theme_12.css
+   Kept for reference alongside Header2026.jsx
+*/
+
+.btn-pro-1 {
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #c8102e, #680014, #171516);
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease;
+  box-shadow: 0 8px 18px rgba(23,21,22,0.45);
+}
+
+.btn-pro-1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.05) 0%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0.05) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.6s ease;
+}
+
+.btn-pro-1:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 26px rgba(200,16,46,0.45),
+    0 0 18px rgba(255,255,255,0.25);
+  background: linear-gradient(135deg, #d91c39, #7a001a, #1f1c1d);
+  color: #e0e0e0;
+}
+
+.btn-pro-1:hover::before {
+  left: 140%;
+}
+
+.btn-pro-1.active,
+.btn-pro-1.active span,
+.btn-pro-2.active,
+.btn-pro-2.active span {
+  color: #fff !important;
+}
+
+.btn-pro-2 {
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg,#171516,  #680014, #c8102e );
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease;
+  box-shadow: 0 8px 18px rgba(23,21,22,0.45);
+}
+
+.btn-pro-2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.05) 0%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0.05) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.6s ease;
+}
+
+.btn-pro-2:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 26px rgba(200,16,46,0.45),
+    0 0 18px rgba(255,255,255,0.25);
+  background: linear-gradient(135deg,#171516,  #680014, #c8102e );
+  color: #e0e0e0;
+}
+
+.btn-pro-2:hover::before {
+  left: 140%;
+}

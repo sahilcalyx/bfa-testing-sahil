@@ -12,16 +12,25 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		fontFamily: {
-  			montserrat: ['"Montserrat"', 'system-ui', 'sans-serif']
+  			montserrat: ['"Montserrat"', 'system-ui', 'sans-serif'],
+  			goudy: ['"GoudyOldStyle"', '"Palatino Linotype"', '"Book Antiqua"', 'serif'],
+  			manrope: ['"Manrope"', '"Segoe UI"', 'system-ui', 'sans-serif']
   		},
-  		colors: {
+  			colors: {
   			bfa: {
   				paper: '#FFFFFF',
   				ink: '#0E0E10',
   				red: '#C8102E',
   				mute: '#5A5A60',
   				line: '#E6E6E8',
-  				soft: '#F5F5F4'
+  				soft: '#F5F5F4',
+  				navy: '#0e103d',
+  				navyDeep: '#090a11',
+  				goldPale: '#fffceb',
+  				goldLight: '#faf5a9',
+  				goldMid: '#e0b45a',
+  				goldWarm: '#c9953a',
+  				goldDeep: '#9a6929'
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

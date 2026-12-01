@@ -921,7 +921,8 @@ const ThemePrototype2027 = () => {
         </Container>
         <ClosingYear aria-hidden="true">BFA27</ClosingYear>
       </Closing>
-      <ThemeShadeLab />
+      {/* Shade lab only on prototype routes — keep the live register page clean */}
+      {location.pathname.includes("theme-prototype") && <ThemeShadeLab />}
     </Page>
   );
 };
@@ -1147,22 +1148,30 @@ const Journey = styled.div`
   grid-template-columns: 1fr;
   gap: 24px;
 
+  ${SectionLabel} {
+    font-family: "Manrope", "Segoe UI", sans-serif !important;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+  }
+
   p {
     max-width: 60ch;
-    font-size: 1.08rem;
+    font-family: "Manrope", "Segoe UI", sans-serif !important;
+    font-size: 1.2rem;
     line-height: 1.7;
     color: var(--mute);
   }
   p + p { margin-top: 20px; }
   p.lead {
-    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    font-family: "Manrope", "Segoe UI", sans-serif !important;
+    font-size: clamp(1.55rem, 2.6vw, 2.05rem);
     line-height: 1.4;
     font-weight: 500;
     color: var(--ink);
   }
 
   @media (min-width: 900px) {
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: 48px;
   }
 `;

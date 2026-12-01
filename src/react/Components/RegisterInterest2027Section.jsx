@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
+import OutlineDisplay from "./OutlineDisplay";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -20,7 +21,7 @@ const COLUMNS = [
   { dur: 52, dir: "normal", photos: ["networking/19", "keynote/19", "winner-photos/28"] },
 ].map((c) => ({ ...c, photos: c.photos.map((p) => `${G}/${p}.webp`) }));
 
-// Brand chevron, reused as the photo window, the crimson slab behind it and the thin outline.
+// Brand chevron, reused as the photo window, the navy/gold slab behind it and the thin outline.
 const CHEVRON = "polygon(0% 0%, 62% 0%, 100% 50%, 62% 100%, 0% 100%, 38% 50%)";
 const CHEVRON_POINTS = "0,0 62,0 100,50 62,100 0,100 38,50";
 
@@ -108,17 +109,40 @@ const RegisterInterest2027Section = () => {
   return (
     <section
       ref={rootRef}
-      className="ri27-home relative isolate w-full overflow-hidden bg-[#07070a] font-['Outfit',sans-serif] text-white"
+      className="ri27-home relative isolate w-full overflow-hidden bg-[#090a11] font-manrope text-white"
       aria-labelledby="ri27-home-title"
     >
       <style>{`
-        .ri27-home h2 { font-family: 'Outfit', system-ui, sans-serif !important; color: #fff; margin: 0; }
-        .ri27-home p { margin: 0; }
-        .ri27-home .ri27-interest-cta { color: #000 !important; background-color: #fff !important; }
+        .ri27-home h2 {
+          font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+          color: #fff;
+          margin: 0;
+          font-weight: 700 !important;
+          font-synthesis: weight !important;
+          text-transform: none;
+        }
+        .ri27-home p {
+          margin: 0;
+          font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
+        }
+        .ri27-home .ri27-interest-cta {
+          color: #090a11 !important;
+          background: linear-gradient(135deg, #faf5a9 0%, #e0b45a 46%, #9a6929 100%) !important;
+        }
         .ri27-home .ri27-interest-cta:hover,
-        .ri27-home .ri27-interest-cta:focus-visible { color: #fff !important; background-color: #c8102e !important; }
+        .ri27-home .ri27-interest-cta:focus-visible {
+          color: #090a11 !important;
+          background: linear-gradient(135deg, #fffceb 0%, #faf5a9 40%, #c9953a 100%) !important;
+        }
+        .ri27-home .ri27-interest-cta > span {
+          color: #faf5a9 !important;
+          background-color: #0e103d !important;
+        }
         .ri27-home .ri27-interest-cta:hover > span,
-        .ri27-home .ri27-interest-cta:focus-visible > span { color: #c8102e !important; background-color: #fff !important; }
+        .ri27-home .ri27-interest-cta:focus-visible > span {
+          color: #0e103d !important;
+          background-color: #faf5a9 !important;
+        }
         @keyframes ri27-col {
           from { transform: translate3d(0, 0, 0); }
           to { transform: translate3d(0, calc(-100% / 3), 0); }
@@ -131,20 +155,20 @@ const RegisterInterest2027Section = () => {
         @media (prefers-reduced-motion: reduce) { .ri27-home .ri27-track { animation: none; } }
       `}</style>
 
-      {/* Ambient light */}
+      {/* Ambient light — navy + gold */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(55%_80%_at_85%_50%,rgba(200,16,46,0.22),transparent_65%),radial-gradient(40%_60%_at_0%_0%,rgba(255,255,255,0.04),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(55%_80%_at_85%_50%,rgba(224,180,90,0.2),transparent_65%),radial-gradient(40%_60%_at_0%_0%,rgba(14,16,61,0.55),transparent_60%)]"
         aria-hidden="true"
       />
 
-      {/* Giant outlined year, bottom-left */}
-      <div
+      {/* Giant outlined year, bottom-left — same hairline style as the banner */}
+      <OutlineDisplay
         data-ri27-year
-        className="pointer-events-none absolute -bottom-[0.2em] -left-[0.03em] z-0 select-none text-[clamp(9rem,24vw,22rem)] font-black leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.08)]"
-        aria-hidden="true"
-      >
-        2027
-      </div>
+        text="2027"
+        strength={0.34}
+        className="pointer-events-none absolute -bottom-[0.58em] max-lg:bottom-[18%] -left-[0.04em] z-0 text-[clamp(13rem,32vw,24rem)]"
+      />
+      
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-5 pb-14 pt-12 sm:px-8 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-8 lg:py-0 lg:pl-10 lg:pr-0">
         {/* Left: headline + CTA */}
@@ -152,17 +176,23 @@ const RegisterInterest2027Section = () => {
           <h2
             id="ri27-home-title"
             data-ri27-reveal
-            className="max-w-[13ch] text-[clamp(2.4rem,6vw,5.2rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em]"
+            className="max-w-[14ch] text-[clamp(2.4rem,5.6vw,4.8rem)] leading-[1.05] tracking-[-0.02em]"
           >
-            <span className="block text-[#c8102e]">BFA 2027</span>
-            The next chapter begins here.
+            <span className="block bg-gradient-to-r from-bfa-goldLight via-bfa-goldMid to-bfa-goldDeep bg-clip-text text-transparent">
+              BFA 2027
+            </span>
+            <span className="text-white">The next chapter begins here.</span>
           </h2>
 
-          <div data-ri27-rule className="mt-7 h-[2px] w-24 bg-gradient-to-r from-[#c8102e] to-[#c8102e]/0" aria-hidden="true" />
+          <div
+            data-ri27-rule
+            className="mt-7 h-[2px] w-24 bg-gradient-to-r from-bfa-goldMid to-transparent"
+            aria-hidden="true"
+          />
 
           <p
             data-ri27-reveal
-            className="mt-7 max-w-[44ch] text-[clamp(1.02rem,1.35vw,1.2rem)] leading-relaxed text-white/68"
+            className="mt-7 max-w-[44ch] text-[clamp(1.05rem,1.4vw,1.22rem)] font-medium leading-relaxed text-white/72"
           >
             Following an incredible celebration in 2026, the Brit FinTech Awards
             returns in 2027. A bigger stage. New opportunities. Another celebration
@@ -172,10 +202,10 @@ const RegisterInterest2027Section = () => {
           <div data-ri27-reveal className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <NavLink
               to={PAGE}
-              className="ri27-interest-cta group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-white pl-6 pr-2.5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] !text-black sm:pl-7 sm:text-[13px] sm:tracking-[0.16em] no-underline shadow-[0_18px_50px_rgba(255,255,255,0.12)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(200,16,46,0.4)]"
+              className="ri27-interest-cta group inline-flex items-center gap-3 whitespace-nowrap rounded-full pl-6 pr-2.5 py-2.5 text-[12px] font-bold uppercase tracking-[0.12em] sm:pl-7 sm:text-[13px] sm:tracking-[0.16em] no-underline shadow-[0_18px_50px_rgba(154,105,41,0.35)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(224,180,90,0.45)]"
             >
               Register your interest
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-black text-white transition duration-300 group-hover:bg-white group-hover:text-[#c8102e]">
+              <span className="grid h-10 w-10 place-items-center rounded-full transition duration-300">
                 <ArrowUpRight size={18} strokeWidth={2.5} />
               </span>
             </NavLink>
@@ -185,10 +215,10 @@ const RegisterInterest2027Section = () => {
         {/* Right: chevron window onto looping 2026 photography */}
         <div data-ri27-stage className="relative h-[320px] w-full sm:h-[400px] lg:h-[640px]">
           <div data-ri27-tilt className="absolute inset-0 [transform-style:preserve-3d]" aria-hidden="true">
-            {/* Crimson slab, offset behind */}
+            {/* Navy/gold slab, offset behind */}
             <div
               data-ri27-slab
-              className="absolute inset-y-[6%] left-[8%] right-[-6%] bg-gradient-to-br from-[#c8102e] to-[#680014]"
+              className="absolute inset-y-[6%] left-[8%] right-[-6%] bg-gradient-to-br from-bfa-navy via-bfa-navy to-bfa-goldDeep"
               style={{ clipPath: CHEVRON }}
             />
 
@@ -223,8 +253,8 @@ const RegisterInterest2027Section = () => {
                 ))}
               </div>
               {/* Vignette so the loop edges never read as hard cuts */}
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,#07070a_0%,transparent_22%,transparent_78%,#07070a_100%)] opacity-90" />
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,10,0.55)_0%,transparent_30%,transparent_70%,rgba(104,0,20,0.35)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,#090a11_0%,transparent_22%,transparent_78%,#090a11_100%)] opacity-90" />
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,10,17,0.55)_0%,transparent_30%,transparent_70%,rgba(154,105,41,0.28)_100%)]" />
             </div>
 
             {/* Thin gold outline, offset like a second frame */}
@@ -237,7 +267,7 @@ const RegisterInterest2027Section = () => {
               <polygon
                 points={CHEVRON_POINTS}
                 fill="none"
-                stroke="rgba(242,216,172,0.45)"
+                stroke="rgba(224,180,90,0.55)"
                 strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
               />

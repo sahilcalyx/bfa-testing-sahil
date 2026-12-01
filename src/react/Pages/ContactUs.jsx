@@ -6,6 +6,95 @@ import { NavLink } from "react-router-dom";
 import Swal from "sweetalert2";
 import DownloadCTASection from "../Components/DownloadCTASection";
 
+const SOCIAL_LINKS = [
+  {
+    href: "https://www.facebook.com/profile.php?id=61562935702047",
+    icon: "fab fa-facebook-f",
+    label: "Facebook",
+  },
+  {
+    href: "https://www.instagram.com/britfintechawards?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    icon: "fab fa-instagram",
+    label: "Instagram",
+  },
+  {
+    href: "https://www.youtube.com/channel/UCgNc-YNzudiVdnGZPh_4gmQ",
+    icon: "fab fa-youtube",
+    label: "YouTube",
+  },
+  {
+    href: "https://www.linkedin.com/company/britfintechawards/posts/?feedView=all",
+    icon: "fab fa-linkedin",
+    label: "LinkedIn",
+  },
+  {
+    href: "https://x.com/BritFintech",
+    icon: "fab fa-twitter",
+    label: "X",
+  },
+];
+
+const CONTACT_CARDS = [
+  {
+    label: "Phone",
+    value: "+44 20 3828 3277",
+    href: "tel:+442038283277",
+    icon: "fas fa-phone-alt",
+  },
+  {
+    label: "General & Support",
+    value: "kudos@britfintechawards.com",
+    href: "mailto:kudos@britfintechawards.com",
+    icon: "far fa-address-book",
+  },
+  {
+    label: "Press & Marketing",
+    value: "marketing@britfintechawards.com",
+    href: "mailto:marketing@britfintechawards.com",
+    icon: "far fa-envelope",
+  },
+];
+
+const INQUIRY_OPTIONS = [
+  {
+    value: "general",
+    kicker: "Support desk",
+    title: "General support",
+    hint: "Events, tickets, and questions",
+    email: "kudos@britfintechawards.com",
+    icon: "far fa-address-book",
+  },
+  {
+    value: "marketing",
+    kicker: "Media desk",
+    title: "Press & marketing",
+    hint: "Interviews, coverage, and partnerships",
+    email: "marketing@britfintechawards.com",
+    icon: "far fa-envelope",
+  },
+];
+
+const fieldClass = (hasError) =>
+  [
+    "box-border h-12 w-full min-w-0 rounded-lg bg-white px-4 text-[15px] font-medium leading-none text-bfa-navy",
+    "placeholder:text-bfa-navy/40 outline-none transition",
+    "shadow-[inset_0_0_0_1px_#d5d3df]",
+    "hover:shadow-[inset_0_0_0_1px_#9a6929]",
+    "focus:shadow-[inset_0_0_0_2px_#0e103d]",
+    hasError ? "bg-red-50 shadow-[inset_0_0_0_2px_#c8102e]" : "",
+  ].join(" ");
+
+const selectClass = (hasError) =>
+  [
+    fieldClass(hasError),
+    "appearance-none bg-[length:12px_8px] bg-[right_14px_center] bg-no-repeat pr-10",
+  ].join(" ");
+
+const SELECT_CHEVRON = {
+  backgroundImage:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%230e103d' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E\")",
+};
+
 const ContactUs = () => {
   const [captchaToken, setCaptchaToken] = useState("");
   const [formData, setFormData] = useState({
@@ -23,9 +112,20 @@ const ContactUs = () => {
   const [ErrorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [agreePrivacyPolicy, setAgreePrivacyPolicy] = useState(false);
+
   const handleCaptchaChange = (token) => {
     setCaptchaToken(token);
   };
+
+  const setInquiryType = (value) => {
+    setFormData((prev) => ({ ...prev, inquiryType: value }));
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next.inquiryType;
+      return next;
+    });
+  };
+
   const handleTitleChange = (e) => {
     const { value } = e.target;
     setFormData((prevData) => ({
@@ -40,16 +140,15 @@ const ContactUs = () => {
       }));
     }
   };
+
   const handleChange = (e) => {
     const { id, value } = e.target;
 
-    // Update the form values
     setFormData({
       ...formData,
       [id]: value,
     });
 
-    // Validate the input as the user types
     const updatedErrors = { ...errors };
 
     switch (id) {
@@ -73,7 +172,7 @@ const ContactUs = () => {
           delete updatedErrors.lastName;
         }
         break;
-      case "email":
+      case "email": {
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(value) || value.includes(" ")) {
           updatedErrors.email = "Invalid email address";
@@ -81,7 +180,7 @@ const ContactUs = () => {
           delete updatedErrors.email;
         }
         break;
-
+      }
       case "phone":
       case "mobile": {
         let numericValue = value;
@@ -125,7 +224,6 @@ const ContactUs = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-    // Form validation
     const newErrors = {};
 
     if (!formData.firstName.trim()) {
@@ -152,10 +250,6 @@ const ContactUs = () => {
       newErrors.inquiryType = "Please select an enquiry type";
     }
 
-    // if (!captchaToken) {
-    //   newErrors.captcha = "Captcha is required";
-    // }
-
     if (!agreePrivacyPolicy) {
       Swal.fire({
         title: "Error!",
@@ -178,10 +272,12 @@ const ContactUs = () => {
 
     setErrors(newErrors);
     setErrors(newErrors);
-    // If no errors, submit form data
+
     if (Object.keys(newErrors).length === 0) {
       const isMarketing = formData.inquiryType === "marketing";
-      const apiEndpoint = isMarketing ? "/api/contact/marketing" : "/api/contact";
+      const apiEndpoint = isMarketing
+        ? "/api/contact/marketing"
+        : "/api/contact";
       const finalFormData = {
         ...formData,
         phone: formData.phone,
@@ -204,32 +300,33 @@ const ContactUs = () => {
           } else {
             setAgreePrivacyPolicy(false);
             setShowModal(true);
-            setCaptchaToken(""); // Reset captcha token
+            setCaptchaToken("");
             if (window.grecaptcha) {
               window.grecaptcha.reset();
             }
           }
-          setLoading(false); // Always set loading to false after handling the response
+          setLoading(false);
         })
         .catch((error) => {
           console.error("Error submitting the form:", error);
-          const errorMessage = error.response?.data?.data || "An error occurred during form submission. Please try again.";
+          const errorMessage =
+            error.response?.data?.data ||
+            "An error occurred during form submission. Please try again.";
           Swal.fire({
             title: "Error!",
             text: errorMessage,
             icon: "error",
             confirmButtonText: "Close",
           });
-          setLoading(false); // Always set loading to false in case of error
+          setLoading(false);
         });
     } else {
-      setLoading(false); // Always set loading to false if there are validation errors
+      setLoading(false);
     }
   };
 
   const closeModal = () => {
     setShowModal(false);
-    // Reset form data after closing modal
     setFormData({
       title: "",
       firstName: "",
@@ -240,18 +337,21 @@ const ContactUs = () => {
       inquiryType: "general",
     });
   };
+
   const handleCheckboxChange = (e) => {
     setAgreePrivacyPolicy(e.target.checked);
     if (e.target.checked) {
       setErrors((prevErrors) => {
-        const newErrors = { ...prevErrors };
-        delete newErrors.privacyPolicy;
-        return newErrors;
+        const next = { ...prevErrors };
+        delete next.privacyPolicy;
+        delete next.agreePrivacyPolicy;
+        return next;
       });
     }
   };
+
   return (
-    <div className="bfa-royal-2027">
+    <div className="bfa-royal-2027 bfa-goudy font-manrope bg-white">
       <Helmet>
         <title>Brit Fintech Awards Inquiry | Fintech Award UK</title>
         <meta
@@ -277,20 +377,16 @@ const ContactUs = () => {
         />
       </Helmet>
 
+      {/* Original hero banner */}
       <div className="cs-height_90 cs-height_lg_80" />
       <div
-        className="cs-hero cs-style12 cs-type1 cs-center text-center  cs-parallax cs-hobble"
-
+        className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble"
         style={{
           backgroundImage: 'url("../assets/img/event-conference/hero-img.jpg")',
         }}
       >
         <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
-          <div
-            className="cs-hero_pattern_in cs-bg_parallax"
-
-
-          />
+          <div className="cs-hero_pattern_in cs-bg_parallax" />
         </div>
         <div
           className="container wow fadeInDown"
@@ -328,392 +424,403 @@ const ContactUs = () => {
         </div>
       </div>
 
-      <div
-        id="next_section"
-        className="cs-flying_img_wrap cs-style5 cs-parallax"
-      >
-        <img
-          src="../assets/img/event-conference/flying-img1.png"
-          alt="Flying image"
-          className="cs-flying_img cs-posiiton1 cs-to_up"
-        />
-        <div className="cs-height_40 cs-height_lg_40 " id="contact" />
-        <div className="container">
-          <div className="cs-contact cs-style2 cs-white_bg">
-            <div className="cs-contact_left cs-accent_bg position-relative">
-              <div className="cs-contact_info_wrap">
-                <h4 className="cs-contact_title cs-semi_bold cs-white">
-                  Contact Information
-                </h4>
-                <div className="cs-height_10 cs-height_lg_10" />
-                <ul className="cs-contact_info cs-mp0 cs-white">
-                  <li>
-                    <i className="fas fa-phone-alt" />
-                    <a href="tel:+442038283277">+44 20 3828 3277</a>
-                  </li>
-                  <li>
-                    <i className="far fa-address-book" />{" "}
-                    <a href="mailto:kudos@britfintechawards.com">
-                      kudos@britfintechawards.com
-                    </a>
-                    <div style={{ fontSize: "12px", marginTop: "4px", opacity: 0.85 }}>
-                      General Enquiry &amp; Support
-                    </div>
-                  </li>
-                  <li>
-                    <i className="far fa-envelope" />{" "}
-                    <a href="mailto:marketing@britfintechawards.com">
-                      marketing@britfintechawards.com
-                    </a>
-                    <div style={{ fontSize: "12px", marginTop: "4px", opacity: 0.85 }}>
-                      Marketing, Media &amp; Press
-                    </div>
-                  </li>
+      {/* Contact section below banner */}
+      <section id="contact" className="bg-[#f4f3f8] py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto grid w-full max-w-6xl items-stretch gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(280px,0.88fr)_minmax(0,1.4fr)] lg:gap-8 lg:px-8">
+          {/* Quick contact */}
+          <aside className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#070814] via-[#0e103d] to-[#24306a] p-7 text-white sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-bfa-goldMid/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 -left-10 h-52 w-52 rounded-full bg-[#3d4a8a]/40 blur-3xl"
+            />
 
-                  {/* <li>
-                    <i className="fas fa-map-marker-alt" />
-                    Level39, One Canada Square, London E14 5AB
-                  </li> */}
-                </ul>
-                <h4 className="cs-contact_title cs-semi_bold cs-white mt-5">
-                  Social Media
-                </h4>
-                <div className="cs-contact_btns cs-style1">
-                  <NavLink
-                    to="https://www.facebook.com/profile.php?id=61562935702047"
-                    target="_blank"
-                  >
-                    <i className="fab fa-facebook-f" />
-                  </NavLink>
-                  {/* <NavLink to="#" target="_blank">
-                    <i className="fab fa-twitter" />
-                  </NavLink> */}
-                  <NavLink
-                    to="https://www.instagram.com/britfintechawards?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-                    target="_blank"
-                  >
-                    <i className="fab fa-instagram" />
-                  </NavLink>
-                  <NavLink
-                    to="https://www.youtube.com/channel/UCgNc-YNzudiVdnGZPh_4gmQ"
-                    target="_blank"
-                  >
-                    <i className="fab fa-youtube" />
-                  </NavLink>
+            <div className="relative z-[1] flex h-full flex-col">
+              <h2 className="font-goudy text-2xl text-white">Talk to us</h2>
+              <p className="mt-2 text-sm font-medium leading-relaxed text-white/70">
+                Prefer not to use the form? Email or call — we reply within 1–2
+                business days.
+              </p>
 
-                  <NavLink
-                    to="https://www.linkedin.com/company/britfintechawards/posts/?feedView=all"
-                    target="_blank"
+              <div className="mt-8 space-y-6">
+                {CONTACT_CARDS.map((card) => (
+                  <a
+                    key={card.label}
+                    href={card.href}
+                    className="flex items-start gap-3.5 text-white no-underline transition hover:text-bfa-goldLight"
                   >
-                    <i className="fab fa-linkedin" />
-                  </NavLink>
-                  <NavLink to="https://x.com/BritFintech" target="_blank">
-                    <i className="fab fa-twitter" />
-                  </NavLink>
+                    <i
+                      className={`${card.icon} mt-1 w-4 shrink-0 text-center text-bfa-goldLight`}
+                      aria-hidden
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold tracking-wide text-bfa-goldLight">
+                        {card.label}
+                      </span>
+                      <span className="mt-1 block break-all text-[15px] font-semibold leading-snug text-white">
+                        {card.value}
+                      </span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+
+              <div className="mt-8 border-t border-white/15 pt-6">
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-bfa-goldMid">
+                  Follow us
+                </p>
+                <div className="flex items-center justify-between">
+                  {SOCIAL_LINKS.map((item) => (
+                    <NavLink
+                      key={item.label}
+                      to={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      className="flex h-10 w-10 items-center justify-center text-bfa-goldLight no-underline transition hover:text-white"
+                    >
+                      <i
+                        className={`${item.icon} w-4 text-center text-[16px] leading-none`}
+                        aria-hidden
+                      />
+                    </NavLink>
+                  ))}
                 </div>
               </div>
             </div>
-            <div className="cs-contact_right cs-accent_10_bg">
-              <h4 className="cs-contact_title cs-semi_bold">Get In Touch</h4>
-              <div className="cs-height_10 cs-height_lg_10" />
-              <form className="cs-contact_form" onSubmit={handleSubmit}>
-                <div className="row cs-row_gap_20">
-                  <div className="col-lg-12">
-                    <label
-                      htmlFor="inquiryType"
-                      style={{ display: "block", marginBottom: "8px", fontWeight: 600 }}
-                    >
-                      Nature of Enquiry
-                    </label>
-                    <select
-                      id="inquiryType"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${
-                        errors.inquiryType && "error-border"
-                      }`}
-                      onChange={handleChange}
-                      value={formData.inquiryType}
-                    >
-                      <option value="general">
-                        General Enquiry &amp; Support
-                      </option>
-                      <option value="marketing">
-                        Marketing, Media &amp; Press Enquiries
-                      </option>
-                    </select>
-                    {errors.inquiryType && (
-                      <div className="error text-danger">{errors.inquiryType}</div>
-                    )}
-                    <p
-                      style={{
-                        marginTop: "8px",
-                        marginBottom: 0,
-                        fontSize: "13px",
-                        color: "#697386",
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      {formData.inquiryType === "marketing"
-                        ? "For media coverage, press releases, interviews, and marketing partnerships. Your enquiry will be directed to our Marketing & Press Office at marketing@britfintechawards.com."
-                        : "For general questions, event information, and other support requests. Your enquiry will be directed to our team at kudos@britfintechawards.com."}
-                    </p>
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-sm-6">
-                    <div className="input-container d-flex">
-                      <select
-                        id="title"
-                        className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.title && "error-border"
-                          }`}
-                        onChange={handleTitleChange}
-                        value={formData.title}
-                        style={{
-                          width: "100px",
-                          borderRadius: "8px 0 0 8px",
-                          padding: "10px",
-                          borderRight: "none"
-                        }}
+          </aside>
+
+          {/* Easy form */}
+          <div className="rounded-2xl bg-white p-6 shadow-[0_16px_40px_rgba(14,16,61,0.08)] sm:p-8 lg:p-9">
+            <h2 className="font-goudy text-2xl text-bfa-navy sm:text-3xl">
+              Send a message
+            </h2>
+            <p className="mt-1 text-sm font-medium text-bfa-navy/55">
+              All fields are required. Takes about a minute.
+            </p>
+
+            <form className="mt-7 space-y-5" onSubmit={handleSubmit} noValidate>
+              <fieldset>
+                <legend className="mb-3 text-sm font-semibold text-bfa-navy">
+                  Who should we send this to?
+                </legend>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {INQUIRY_OPTIONS.map((option) => {
+                    const selected = formData.inquiryType === option.value;
+                    return (
+                      <label
+                        key={option.value}
+                        className={`relative flex min-h-[168px] cursor-pointer flex-col overflow-hidden rounded-xl p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-bfa-goldMid has-[:focus-visible]:ring-offset-2 ${
+                          selected
+                            ? "bg-gradient-to-br from-[#070814] via-[#0e103d] to-[#24306a] shadow-[0_12px_28px_rgba(14,16,61,0.28)]"
+                            : "bg-[#f7f6fb] ring-1 ring-[#e4e2ec] hover:ring-bfa-goldMid"
+                        }`}
                       >
-                        <option value="">Title</option>
-                        <option value="Mr">Mr</option>
-                        <option value="Mrs">Mrs</option>
-                        <option value="Miss">Miss</option>
-                        <option value="Ms">Ms</option>
-                        <option value="Other">Other</option>
-
-                      </select>
-                      <input
-                        type="text"
-                        id="firstName"
-                        className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.firstName && "error-border"
+                        <span
+                          aria-hidden
+                          className={`absolute inset-x-0 top-0 h-0.5 ${
+                            selected ? "bg-gradient-to-r from-bfa-goldDeep via-bfa-goldLight to-bfa-goldMid" : "bg-transparent"
                           }`}
-                        placeholder="First name"
-                        onChange={handleChange}
-                        value={formData.firstName}
-                        style={{ borderRadius: "0 8px 8px 0", flex: 1 }}
-                        maxLength="130"
-                      />
-                    </div>
-
-                    {errors.firstName && (
-                      <div className="error text-danger">
-                        {errors.firstName}
-                      </div>
-                    )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-sm-6">
-                    <input
-                      type="text"
-                      id="lastName"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.lastName && "error-border"
-                        }`}
-                      placeholder="Last name"
-                      onChange={handleChange}
-                      maxLength="130"
-                      value={formData.lastName}
-                    />
-                    {errors.lastName && (
-                      <div className="error text-danger">{errors.lastName}</div>
-                    )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-sm-6">
-                    <input
-                      type="text"
-                      id="phone"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.phone && "error-border"
-                        }`}
-                      maxLength="15"
-                      placeholder="Mobile"
-                      onChange={handleChange}
-                      value={formData.phone}
-                    />
-                    {errors.phone && (
-                      <div className="error text-danger">{errors.phone}</div>
-                    )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-sm-6">
-                    <input
-                      type="text"
-                      id="email"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.email && "error-border"
-                        }`}
-                      placeholder="Email"
-                      maxLength="130"
-                      onChange={handleChange}
-                      value={formData.email}
-                    />
-                    {errors.email && (
-                      <div className="error text-danger">{errors.email}</div>
-                    )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-lg-12">
-                    <textarea
-                      id="message"
-                      cols={30}
-                      rows={5}
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.message && "error-border"
-                        }`}
-                      placeholder="Your Message"
-                      onChange={handleChange}
-                      value={formData.message}
-                    />
-                    {errors.message && (
-                      <div className="error text-danger">{errors.message}</div>
-                    )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-12 mt-3">
-                    <div className="input-field">
-                      <ReCAPTCHA
-                        sitekey="6LdxNigqAAAAAJ6jU9uuhEtrAw-s8J_qnsGCVvj5"
-                        onChange={handleCaptchaChange}
-                      />
-                      {errors.captcha && (
-                        <span className="error text-danger">
-                          {errors.captcha}
+                        />
+                        <input
+                          type="radio"
+                          name="inquiryType"
+                          className="sr-only"
+                          checked={selected}
+                          onChange={() => setInquiryType(option.value)}
+                        />
+                        <span className="flex items-start justify-between gap-3">
+                          <span className="min-w-0">
+                            <span
+                              className={`block text-[10px] font-semibold uppercase tracking-[0.16em] ${
+                                selected ? "text-bfa-goldMid" : "text-bfa-goldDeep"
+                              }`}
+                            >
+                              <i
+                                className={`${option.icon} mr-1.5 text-[11px]`}
+                                aria-hidden
+                              />
+                              {option.kicker}
+                            </span>
+                            <span
+                              className={`mt-1.5 block text-[15px] font-bold leading-snug ${
+                                selected ? "text-white" : "text-bfa-navy"
+                              }`}
+                            >
+                              {option.title}
+                            </span>
+                          </span>
+                          <span
+                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                              selected
+                                ? "bg-bfa-goldLight text-[#0e103d]"
+                                : "border border-[#c8c5d4] bg-white"
+                            }`}
+                            aria-hidden
+                          >
+                            {selected && (
+                              <i className="fas fa-check text-[10px] leading-none" />
+                            )}
+                          </span>
                         </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="cs-height_20 cs-height_lg_20" />
-                  <div className="col-12 mt-1 mb-4">
-                    <input
-                      type="checkbox"
-                      id="privacyPolicy"
-                      checked={agreePrivacyPolicy}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label
-                      htmlFor="privacyPolicy"
-                      style={{ marginLeft: "8px" }}
-                    >
-                      {" "}
-                      I have read and agreed to the{" "}
-                      <a href="/terms-and-conditions" className="a-hover">
-                        Terms and Conditions
-                      </a>
-                    </label>
-                  </div>
-
-                  <div className="col-lg-12">
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="cs-btn  cs-rounded text-uppercase btn-pro-2"
-                    >
-                      <span className="cs-btn_text">
-                        {loading ? "Submitting..." : "Submit"}
-                      </span>
-                    </button>
-                  </div>
+                        <span
+                          className={`mt-1 text-xs leading-relaxed ${
+                            selected ? "text-white/60" : "text-bfa-navy/50"
+                          }`}
+                        >
+                          {option.hint}
+                        </span>
+                        <span
+                          className={`mt-auto border-t pt-3 ${
+                            selected ? "border-white/15" : "border-[#e4e2ec]"
+                          }`}
+                        >
+                          <span
+                            className={`block text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                              selected ? "text-white/45" : "text-bfa-navy/40"
+                            }`}
+                          >
+                            Sends to
+                          </span>
+                          <span
+                            className={`mt-1 block break-all text-[13px] font-semibold leading-snug ${
+                              selected ? "text-bfa-goldLight" : "text-bfa-goldDeep"
+                            }`}
+                          >
+                            {option.email}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
-              </form>
-            </div>
+                {errors.inquiryType && (
+                  <p className="mt-2 text-sm font-medium text-bfa-red">
+                    {errors.inquiryType}
+                  </p>
+                )}
+              </fieldset>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="firstName"
+                    className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                  >
+                    First name
+                  </label>
+                  <div className="flex gap-2">
+                    <select
+                      id="title"
+                      aria-label="Title"
+                      className={`${selectClass(!!errors.title)} w-[108px] shrink-0`}
+                      style={SELECT_CHEVRON}
+                      onChange={handleTitleChange}
+                      value={formData.title}
+                    >
+                      <option value="">Title</option>
+                      <option value="Mr">Mr</option>
+                      <option value="Mrs">Mrs</option>
+                      <option value="Miss">Miss</option>
+                      <option value="Ms">Ms</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <input
+                      type="text"
+                      id="firstName"
+                      autoComplete="given-name"
+                      className={`${fieldClass(!!errors.firstName)} min-w-0 flex-1`}
+                      placeholder="First name"
+                      onChange={handleChange}
+                      value={formData.firstName}
+                      maxLength={130}
+                    />
+                  </div>
+                  {(errors.title || errors.firstName) && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.title || errors.firstName}
+                    </p>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <label
+                    htmlFor="lastName"
+                    className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                  >
+                    Last name
+                  </label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    autoComplete="family-name"
+                    className={fieldClass(!!errors.lastName)}
+                    placeholder="Last name"
+                    onChange={handleChange}
+                    maxLength={130}
+                    value={formData.lastName}
+                  />
+                  {errors.lastName && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.lastName}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="phone"
+                    className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                  >
+                    Mobile
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    className={fieldClass(!!errors.phone)}
+                    placeholder="+44 20 3828 3277"
+                    maxLength={15}
+                    onChange={handleChange}
+                    value={formData.phone}
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <label
+                    htmlFor="email"
+                    className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                  >
+                    Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    autoComplete="email"
+                    className={fieldClass(!!errors.email)}
+                    placeholder="name@company.com"
+                    maxLength={130}
+                    onChange={handleChange}
+                    value={formData.email}
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-1.5 block text-sm font-semibold text-bfa-navy"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  rows={5}
+                  className={`${fieldClass(!!errors.message)} h-auto min-h-[132px] py-3 leading-relaxed resize-y`}
+                  placeholder="Tell us how we can help"
+                  onChange={handleChange}
+                  value={formData.message}
+                />
+                {errors.message && (
+                  <p className="mt-1 text-sm font-medium text-bfa-red">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <ReCAPTCHA
+                  sitekey="6LdxNigqAAAAAJ6jU9uuhEtrAw-s8J_qnsGCVvj5"
+                  onChange={handleCaptchaChange}
+                />
+                {errors.captcha && (
+                  <p className="mt-1 text-sm font-medium text-bfa-red">
+                    {errors.captcha}
+                  </p>
+                )}
+              </div>
+
+              <label className="flex cursor-pointer items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="privacyPolicy"
+                  checked={agreePrivacyPolicy}
+                  onChange={handleCheckboxChange}
+                  className="mt-1 h-4 w-4 shrink-0 accent-bfa-navy"
+                />
+                <span className="text-sm font-medium leading-relaxed text-bfa-navy/70">
+                  I have read and agreed to the{" "}
+                  <a
+                    href="/terms-and-conditions"
+                    className="font-semibold text-bfa-goldDeep underline underline-offset-2 hover:text-bfa-navy"
+                  >
+                    Terms and Conditions
+                  </a>
+                </span>
+              </label>
+              {errors.agreePrivacyPolicy && (
+                <p className="text-sm font-medium text-bfa-red">
+                  {errors.agreePrivacyPolicy}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-12 w-full rounded-lg bg-gradient-to-r from-[#090a11] via-[#0e103d] to-[#24306a] text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:from-[#0e103d] hover:via-[#1a275c] hover:to-[#0e103d] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[200px] sm:px-12"
+              >
+                {loading ? "Sending..." : "Send message"}
+              </button>
+            </form>
           </div>
         </div>
-        <div className="cs-height_40 cs-height_lg_40" />
-      </div>
-      <div className="cs-height_40 cs-height_lg_40" />
-      <div
-        className="cs-bg"
-        style={{
-          backgroundImage:
-            'url("../assets/img/event-conference/newsletter-bg.jpg")',
-        }}
-      >
-        {/* <div
-          className="cs-bg"
-          data-src="../assets/img/event-conference/newsletter-particel.png"
-          style={{
-            backgroundImage:
-              'url("../assets/img/event-conference/newsletter-particel.png")',
-          }}
-        >
-          <div className="cs-height_135 cs-height_lg_75" />
-          <div className="container">
-            <div className="row">
-              <div
-                className="col-lg-8 offset-lg-2 wow fadeInDown"
-                data-wow-duration="1s"
-                data-wow-delay="0.2s"
-                style={{
-                  visibility: "visible",
-                  animationDuration: "1s",
-                  animationDelay: "0.2s",
-                  animationName: "fadeInDown",
-                }}
-              >
-                <div className="cs-section_heading cs-style2 cs-size3 text-center text-uppercase">
-                  <div className="cs-section_subtitle cs-primary_font cs-medium cs-white_80">
-                    BRIT FINTECH AWARDS 2024
-                  </div>
-                  <h2 className="cs-section_title cs-extra_bold cs-white">
-                    Are you ready to enter?
-                  </h2>
-                  <p className="text-white mt-2">
-                    Join us in celebrating the best and brightest in UK Fintech
-                    Industry.
-                  </p>
-                </div>
-                <div className="cs-height_40 cs-height_lg_30" />
-                <div className="cs-toolbox text-center" bis_skin_checked={1}>
-                  <NavLink
-                    to="/register-now"
-                    className="cs-btn cs-style1 cs-btn_lg cs-medium text_uppercase cs-primary_font cs-accent_bg cs-accent_border cs-white cs-accent_bg_2_hover  text-white"
-                  >
-                    <span className="cs-btn_text">Register For Awards</span>
-                  </NavLink>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="cs-height_140 cs-height_lg_80" />
-        </div> */}
-      </div>
-      {/* Download CTA Section */}
+      </section>
+
       <DownloadCTASection />
-      {/* Modal */}
+
       {showModal && (
-        <div className="modal-overlay">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-bfa-navy/30 px-4">
           <div
-            className="modal"
-            tabIndex="-1"
+            className="w-full max-w-sm bg-white p-8 text-center shadow-xl"
             role="dialog"
-            aria-labelledby="exampleModalLongTitle"
-            aria-hidden="true"
-            style={{ display: "block" }}
+            aria-labelledby="contact-success-title"
+            aria-modal="true"
           >
-            <div className="modal-dialog modal-dialog-centered" role="document">
-              <div className="modal-content">
-                <div className="modal-body text-center">
-                  <img
-                    src="../assets/img/success.gif"
-                    alt="Flying image text-success mb-3"
-                    className="cs-flying_img cs-posiiton2 cs-to_up d-block mx-auto"
-                    style={{ maxWidth: "270px" }}
-                  />
-                  <h4
-                    className="mb-3 fw-bolder"
-                    style={{ textTransform: "capitalize" }}
-                  >
-                    Thank you for contacting us!
-                  </h4>
-                  <p>We will get back to you shortly.</p>
-                </div>
-                <div className="modal-footer justify-content-center">
-                  <button
-                    type="button"
-                    className="cs-btn cs-style1 cs-btn_lg cs-medium text-uppercase cs-primary_font cs-accent_bg_2 cs-accent_border_2 cs-white cs-accent_bg_hover cs-white_hover cs-accent_border_hover cs-smooth_scroll"
-                    onClick={closeModal}
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </div>
+            <img
+              src="../assets/img/success.gif"
+              alt=""
+              className="mx-auto mb-4 block max-w-[180px]"
+            />
+            <h4
+              id="contact-success-title"
+              className="font-goudy text-xl text-bfa-navy"
+            >
+              Thank you for contacting us!
+            </h4>
+            <p className="mt-2 text-sm font-medium text-bfa-navy/60">
+              We will get back to you shortly.
+            </p>
+            <button
+              type="button"
+              onClick={closeModal}
+              className="mt-6 bg-bfa-navy px-7 py-2.5 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-bfa-navyDeep"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}

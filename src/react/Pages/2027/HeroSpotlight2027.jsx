@@ -511,11 +511,25 @@ const Year = styled.div`
   align-items: flex-start;
   justify-content: center;
   margin-top: clamp(10px, 2vw, 22px);
-  font-weight: 900;
+  font-family: ${(p) =>
+    p.$royal
+      ? '"GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif'
+      : "inherit"};
+  font-weight: ${(p) => (p.$royal ? 700 : 900)};
+  font-synthesis: ${(p) => (p.$royal ? "weight" : "none")};
   font-size: clamp(7.25rem, 21vw, 16.5rem);
   line-height: 1;
-  letter-spacing: -0.065em;
+  letter-spacing: ${(p) => (p.$royal ? "-0.03em" : "-0.065em")};
   user-select: none;
+
+  ${(p) =>
+    p.$royal &&
+    css`
+      &&,
+      && span {
+        font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+      }
+    `}
 
   .base,
   .reel { display: inline-block; }
@@ -542,10 +556,10 @@ const Year = styled.div`
   .d { display: block; height: 1em; }
   .old {
     color: transparent;
-    -webkit-text-stroke: 2px ${(p) => (p.$royal ? "rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.35)" : "rgba(255, 255, 255, 0.55)")};
+    -webkit-text-stroke: 2px ${(p) => (p.$royal ? "var(--bfa-gold-deep, #9a6929)" : "rgba(255, 255, 255, 0.55)")};
   }
   .new {
-    color: ${(p) => (p.$royal ? "var(--bfa-gold-deep, #9a6929)" : "var(--crimson, #c8102e)")};
+    color: ${(p) => (p.$royal ? "var(--bfa-navy, #0e103d)" : "var(--crimson, #c8102e)")};
     text-shadow: ${(p) => (p.$royal ? "none" : "0 0 60px rgba(200, 16, 46, 0.55)")};
   }
 
@@ -574,7 +588,7 @@ const Year = styled.div`
     border-radius: 50%;
     background: ${(p) =>
       p.$royal
-        ? "radial-gradient(circle, rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.55), transparent 70%)"
+        ? "radial-gradient(circle, rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.28), transparent 70%)"
         : "radial-gradient(circle, rgba(200, 16, 46, 0.65), transparent 70%)"};
     filter: blur(28px);
     pointer-events: none;
