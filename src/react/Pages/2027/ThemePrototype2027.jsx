@@ -1195,7 +1195,7 @@ const FilmStrip = styled.div`
     border: 1px solid var(--gold);
     border-radius: 6px;
     box-sizing: border-box;
-    background: #f6f3ea;
+    background: #000000;
     will-change: transform;
   }
   img {
@@ -1210,7 +1210,7 @@ const FilmStrip = styled.div`
   figure.whole {
     display: flex;
     align-items: center;
-    background: #f6f3ea;
+    background: #000000;
   }
   figure.whole img {
     height: 72%;
@@ -1345,11 +1345,13 @@ const OpportunityCard = styled(motion.button)`
     line-height: 1.05;
     color: #fff;
   }
-  p {
+  && p {
     margin-top: 12px;
     max-width: 34ch;
-    font-size: 14.5px;
-    line-height: 1.6;
+    /* Beat .bfa-goudy p { font-size: 1.125rem !important } */
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    font-weight: 500 !important;
     color: rgba(255, 255, 255, 0.82);
   }
   .cta {
@@ -2158,12 +2160,14 @@ const OfferCard = styled.button`
     color: #ffffff;
   }
 
-  p {
+  && p {
     margin: 12px 0 0;
     max-width: 34ch;
     font-family: "Manrope", "Segoe UI", sans-serif !important;
-    font-size: 14.5px;
-    line-height: 1.6;
+    /* Beat .bfa-goudy p { font-size: 1.125rem !important } */
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    font-weight: 500 !important;
     color: rgba(246, 241, 228, 0.84);
   }
 
