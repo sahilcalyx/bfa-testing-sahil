@@ -1,14 +1,31 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useReducedMotion } from "framer-motion";
 
 import ScrollToTopButton from "./ScrollToTopButton";
 import CookieConsent from "./SliderBigBan/CookieConsent";
+import ThemeGoldenLines from "./ThemeGoldenLines";
 import "./Footer2027.css";
 
+const THEME_ART = "/assets/img/theme2027-asstes";
+
 const Footer = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <div>
       <footer className="cs-footer cs-style3 cs-bg bfa-footer-2027">
+        <div className="bfa-footer-art" aria-hidden="true">
+          <ThemeGoldenLines
+            className="lines lines-top"
+            origin="top"
+            cluster="start"
+            reduceMotion={!!reduceMotion}
+          />
+          <span className="strip strip-tr">
+            <img src={`${THEME_ART}/double-golden-strip.svg`} alt="" />
+          </span>
+        </div>
         <CookieConsent />
         <div className="cs-footer_bg " />
         <div className="w-100 container">

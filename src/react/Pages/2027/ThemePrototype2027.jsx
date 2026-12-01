@@ -492,6 +492,13 @@ const ThemePrototype2027 = () => {
 
       {/* ------------------------------------------------------------ Hero */}
       <HeroSpotlight2027 royal onRegister={scrollToForm} reduceMotion={reduceMotion} />
+      {/* Navy twin of the light hero — same layout, theme blue + gold type */}
+      <HeroSpotlight2027
+        navy
+        titleId="ri27-hero-title-navy"
+        onRegister={scrollToForm}
+        reduceMotion={reduceMotion}
+      />
 
       {/* --------------------------------------------------------- Marquee */}
       <Marquee aria-hidden="true" $still={!!reduceMotion}>
@@ -1817,12 +1824,16 @@ const SuccessCard = styled(motion.div)`
 const Closing = styled.footer`
   position: relative;
   overflow: hidden;
-  padding: 110px 0 120px;
+  padding: 72px 0 168px;
   text-align: center;
   background:
     radial-gradient(60% 80% at 50% 100%, rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.28), transparent 70%),
     #ffffff;
   border-top: 1px solid var(--line);
+
+  ${Eyebrow} {
+    margin: 0 0 18px;
+  }
 
   h2 {
     margin: 0 auto;
@@ -1842,7 +1853,7 @@ const Closing = styled.footer`
 const ClosingYear = styled.span`
   position: absolute;
   left: 50%;
-  bottom: 0.2em;
+  bottom: -0.05em;
   transform: translateX(-50%);
   /* Beat the theme rule that paints every span in Manrope. */
   && {
@@ -1852,7 +1863,7 @@ const ClosingYear = styled.span`
     font-synthesis: none !important;
     text-transform: none !important;
   }
-  font-size: clamp(6.5rem, 22vw, 20rem);
+  font-size: clamp(4.2rem, 13vw, 11rem);
   line-height: 0.85;
   letter-spacing: -0.02em;
   color: transparent;

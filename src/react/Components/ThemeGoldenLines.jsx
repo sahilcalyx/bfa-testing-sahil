@@ -69,7 +69,7 @@ export default function ThemeGoldenLines({
         ease: "power3.out",
         stagger: { each: 0.035, from: fromTop ? "start" : "end" },
         scrollTrigger: {
-          trigger: root.closest("section") || root,
+          trigger: root.closest("section, footer, .bfa-footer-2027") || root,
           start: "top 78%",
           once: true,
         },
