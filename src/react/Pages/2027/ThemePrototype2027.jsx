@@ -29,6 +29,7 @@ import { RECAPTCHA_SITE_KEY } from "../../../lib/recaptchaSiteKey";
 import HeroSpotlight2027 from "./HeroSpotlight2027";
 import ThemeShadeLab from "./ThemeShadeLab";
 import { readThemeHex } from "./themeShades";
+import ThemeGoldenLines from "../../Components/ThemeGoldenLines";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -589,6 +590,7 @@ const ThemePrototype2027 = () => {
       </Section>
 
       <Offers aria-labelledby="bfa27-blue-offers-title">
+        <OffersProposalFrame reduceMotion={!!reduceMotion} />
         <OffersInner>
           <OffersHead>
             <p className="label">Be part of what comes next</p>
@@ -910,12 +912,12 @@ const ThemePrototype2027 = () => {
         <Container>
           <motion.div {...reveal()}>
             <Eyebrow $center>
-              <EyebrowDot />
-              Brit FinTech Awards 2027
+              <EyebrowLabel>Brit FinTech Awards 2027</EyebrowLabel>
             </Eyebrow>
             <h2>
-              Celebrating the people, ideas and innovations shaping
-              tomorrow&apos;s financial world.
+              Celebrating the people, ideas and innovations
+              <br />
+              shaping tomorrow&apos;s financial world.
             </h2>
           </motion.div>
         </Container>
@@ -998,28 +1000,23 @@ const Eyebrow = styled.p`
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  background: linear-gradient(100deg, var(--bfa-gold-deep, #9a6929) 0%, var(--bfa-gold-mid, #e0b45a) 42%, var(--bfa-gold-light, #faf5a9) 52%, var(--bfa-gold-deep, #9a6929) 100%);
+  color: var(--bfa-gold-deep, #9a6929);
+  ${(p) => p.$center && css`justify-content: center; width: 100%;`}
+`;
+
+const EyebrowLabel = styled.span`
+  /* Gradient stays on the words. On the full-width row it washed out to near-white in the middle. */
+  background: linear-gradient(
+    100deg,
+    var(--bfa-gold-deep, #9a6929) 0%,
+    #c9963a 46%,
+    var(--bfa-gold-mid, #e0b45a) 54%,
+    var(--bfa-gold-deep, #9a6929) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  ${(p) => p.$center && css`justify-content: center; width: 100%;`}
-`;
-
-const pulse = keyframes`
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 0.55; }
-`;
-
-const EyebrowDot = styled.span`
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--crimson);
-  box-shadow: 0 0 0 4px rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.28);
-  animation: ${pulse} 2.4s ease-in-out infinite;
-
-  @media (prefers-reduced-motion: reduce) { animation: none; }
 `;
 
 const buttonBase = css`
@@ -1829,10 +1826,14 @@ const Closing = styled.footer`
 
   h2 {
     margin: 0 auto;
-    max-width: 22ch;
+    max-width: 100%;
     font-weight: 600;
     font-size: clamp(1.6rem, 3.4vw, 2.8rem);
-    line-height: 1.15;
+    line-height: 1.2;
+
+    @media (max-width: 560px) {
+      font-size: calc((100vw - 60px) / 18.7);
+    }
     letter-spacing: -0.03em;
     color: var(--ink);
   }
@@ -1841,20 +1842,33 @@ const Closing = styled.footer`
 const ClosingYear = styled.span`
   position: absolute;
   left: 50%;
-  bottom: -0.22em;
+  bottom: 0.2em;
   transform: translateX(-50%);
-  font-weight: 900;
-  font-size: clamp(7rem, 24vw, 22rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
+  /* Beat the theme rule that paints every span in Manrope. */
+  && {
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-synthesis: none !important;
+    text-transform: none !important;
+  }
+  font-size: clamp(6.5rem, 22vw, 20rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.12);
+  -webkit-text-stroke: 1.5px rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.14);
   pointer-events: none;
   user-select: none;
+  white-space: nowrap;
 `;
 
 const Offers = styled.section`
-  background: linear-gradient(90deg, var(--bfa-navy, #0e103d) 0%, var(--bfa-navy, #0e103d) 34%, var(--bfa-navy-deep, #090a11) 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 78% 0%, rgba(36, 58, 130, 0.35), transparent 58%),
+    linear-gradient(90deg, #0e103d 0%, #10164a 46%, #0b1024 100%);
   color: var(--bfa-gold-light, #faf5a9);
   padding: 96px 0 108px;
   border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45);
@@ -1865,9 +1879,138 @@ const Offers = styled.section`
   }
 `;
 
+const THEME_ART = "/assets/img/theme2027-asstes";
+
+function OffersProposalFrame({ reduceMotion }) {
+  const rootRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const root = rootRef.current;
+      if (!root) return undefined;
+      const strip = root.querySelector(".strip-tr");
+      if (!strip) return undefined;
+
+      if (reduceMotion) {
+        gsap.set(strip, { clearProps: "transform,opacity,visibility" });
+        return undefined;
+      }
+
+      gsap.set(strip, { x: 70, y: -50, autoAlpha: 0 });
+      const tween = gsap.to(strip, {
+        x: 0,
+        y: 0,
+        autoAlpha: 1,
+        duration: 1.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: root,
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      };
+    },
+    { scope: rootRef, dependencies: [reduceMotion] }
+  );
+
+  return (
+    <OfferFrame ref={rootRef} aria-hidden="true">
+      <ThemeGoldenLines
+        className="lines lines-top"
+        origin="top"
+        cluster="start"
+        reduceMotion={reduceMotion}
+      />
+      <span className="strip strip-tr">
+        <img src={`${THEME_ART}/double-golden-strip.svg`} alt="" />
+      </span>
+    </OfferFrame>
+  );
+}
+
+const OfferFrame = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  img { display: block; max-width: none; }
+
+  .lines {
+    position: absolute;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .lines-top {
+    top: 0;
+    left: 0;
+    width: min(760px, 58vw);
+    height: min(340px, 42vh);
+    opacity: 0.58;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0.28) 68%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0.28) 68%, transparent 100%);
+  }
+
+  .strip {
+    position: absolute;
+    display: block;
+    user-select: none;
+  }
+
+  .strip-tr {
+    top: 0;
+    right: -6%;
+    width: min(580px, 44vw);
+    height: min(340px, 42%);
+    overflow: hidden;
+  }
+  .strip-tr img {
+    position: absolute;
+    top: -2%;
+    right: -28%;
+    display: block;
+    width: 108%;
+    max-width: none;
+    height: auto;
+    transform: rotate(180deg);
+    transform-origin: center;
+  }
+
+  @media (max-width: 1100px) {
+    .lines-top { width: min(420px, 62vw); height: 230px; }
+    .strip-tr { width: min(320px, 48vw); height: 220px; }
+  }
+
+  @media (max-width: 700px) {
+    .lines-top { width: min(280px, 82vw); height: 170px; }
+    .strip-tr { width: 190px; height: 150px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lines,
+    .strip {
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+`;
+
 const OffersInner = styled.div`
+  position: relative;
+  z-index: 1;
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
+
+  @media (min-width: 1100px) {
+    padding-left: 88px;
+  }
 
   .explore {
     margin: 48px 0 28px;

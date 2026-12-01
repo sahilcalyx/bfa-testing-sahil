@@ -1,0 +1,230 @@
+/*
+  Site footer in the 2027 royal theme.
+  Same navy field as the blue offers band, Goudy for titles, Manrope for the rest.
+  Theme CSS sets Montserrat on every heading with !important, so these rules match that weight.
+*/
+
+.bfa-footer-2027.cs-footer.cs-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #0e103d !important;
+  background-image:
+    radial-gradient(80% 70% at 78% 0%, rgba(36, 58, 130, 0.35), transparent 58%),
+    linear-gradient(90deg, #0e103d 0%, #10164a 46%, #0b1024 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45) !important;
+  color: var(--bfa-gold-light, #faf5a9);
+  padding-top: 72px;
+}
+
+/* Black shade rising from the bottom into the navy field. */
+.bfa-footer-2027.cs-footer.cs-bg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 10, 17, 0) 0%,
+      rgba(9, 10, 17, 0.35) 42%,
+      rgba(9, 10, 17, 0.78) 72%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+}
+
+.bfa-footer-2027.cs-footer.cs-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.bfa-footer-2027,
+.bfa-footer-2027 p,
+.bfa-footer-2027 li,
+.bfa-footer-2027 a,
+.bfa-footer-2027 span,
+.bfa-footer-2027 div {
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+}
+
+.bfa-footer-2027.cs-footer.cs-style3 .cs-widget_title {
+  font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--bfa-gold-light, #faf5a9) !important;
+  font-size: 1.85rem !important;
+  line-height: 1.15 !important;
+  margin: 0 0 18px !important;
+}
+
+.bfa-footer-2027.cs-footer .cs-widget_title::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, #faf5a9 0%, #e0b45a 55%, #9a6929 100%);
+}
+
+.bfa-footer-2027 .bfa-footer-intro {
+  max-width: 38rem;
+  margin: 8px auto 8px;
+  color: rgba(var(--bfa-gold-light-rgb, 250, 245, 169), 0.82) !important;
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+}
+
+.bfa-footer-2027 .menu,
+.bfa-footer-2027 .menu a,
+.bfa-footer-2027 .cs-address_widgert a,
+.bfa-footer-2027 .cs-address_widgert li {
+  color: rgba(var(--bfa-gold-pale-rgb, 255, 252, 235), 0.88) !important;
+  font-size: 0.98rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+.bfa-footer-2027 .menu a:hover,
+.bfa-footer-2027 .cs-address_widgert a:hover,
+.bfa-footer-2027 .menu a.active,
+.bfa-footer-2027 .cs-address_widgert a.active {
+  color: var(--bfa-gold-mid, #e0b45a) !important;
+  text-decoration: none;
+}
+
+.bfa-footer-2027 .cs-address_widgert a {
+  overflow-wrap: anywhere;
+}
+
+.bfa-footer-2027 .menu a::before {
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+  color: var(--bfa-gold-mid, #e0b45a);
+}
+
+.bfa-footer-2027 .cs-address_widgert .bfa-footer-note {
+  margin-top: 4px;
+  color: rgba(var(--bfa-gold-light-rgb, 250, 245, 169), 0.62) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+}
+
+.bfa-footer-2027 .cs-address_widgert i {
+  color: var(--bfa-gold-mid, #e0b45a) !important;
+}
+
+.bfa-footer-2027 .fas,
+.bfa-footer-2027 .far,
+.bfa-footer-2027 .fa {
+  font-family: "Font Awesome 5 Free" !important;
+}
+
+.bfa-footer-2027 .fab {
+  font-family: "Font Awesome 5 Brands" !important;
+}
+
+.bfa-footer-2027 .cs-social_btns.cs-style1 a {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: transparent !important;
+  color: var(--bfa-gold-light, #faf5a9) !important;
+  border: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.55);
+  box-shadow: none;
+}
+
+.bfa-footer-2027 .cs-social_btns.cs-style1 a:hover {
+  background: linear-gradient(135deg, #faf5a9 0%, #e0b45a 55%, #9a6929 100%) !important;
+  color: var(--bfa-navy-deep, #090a11) !important;
+  border-color: transparent;
+}
+
+.bfa-footer-2027 .bfa-footer-apps {
+  margin-top: 12px;
+  padding: 28px 0 36px;
+  border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.28);
+  text-align: center;
+}
+
+.bfa-footer-2027 .bfa-footer-apps .cs-widget_title {
+  font-size: 1.65rem !important;
+}
+
+.bfa-footer-2027 .bfa-footer-apps .cs-widget_title::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bfa-footer-2027 .bfa-footer-stores {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.bfa-footer-2027 .bfa-footer-stores a {
+  display: inline-block;
+  line-height: 0;
+  border: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45);
+  border-radius: 8px;
+  background: #090a11;
+  padding: 1px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.bfa-footer-2027 .bfa-footer-stores a:hover {
+  transform: translateY(-3px);
+  border-color: var(--bfa-gold-mid, #e0b45a);
+}
+
+.bfa-footer-2027 .bfa-footer-stores img {
+  height: 50px;
+  display: block;
+}
+
+.bfa-footer-2027 .bfa-footer-legal {
+  background: var(--bfa-navy-deep, #090a11);
+  border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.28);
+}
+
+.bfa-footer-2027 .bfa-footer-legal p {
+  margin: 0;
+  padding: 16px 20px;
+  text-align: center;
+  color: rgba(var(--bfa-gold-pale-rgb, 255, 252, 235), 0.72) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+}
+
+.bfa-footer-2027 .bfa-footer-legal a {
+  color: var(--bfa-gold-light, #faf5a9) !important;
+  font-weight: 600 !important;
+}
+
+.bfa-footer-2027 .bfa-footer-legal a:hover {
+  color: var(--bfa-gold-mid, #e0b45a) !important;
+}
+
+@media (max-width: 767px) {
+  .bfa-footer-2027.cs-footer.cs-bg {
+    padding-top: 48px;
+  }
+
+  .bfa-footer-2027.cs-footer.cs-style3 .cs-widget_title {
+    font-size: 1.6rem !important;
+  }
+}

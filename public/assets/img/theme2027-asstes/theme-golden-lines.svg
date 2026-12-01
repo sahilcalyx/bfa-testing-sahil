@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1492.14 499.09">
+  <!-- Generator: Adobe Illustrator 30.2.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 105)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st1 {
+        fill: url(#linear-gradient36);
+      }
+
+      .st2 {
+        fill: url(#linear-gradient39);
+      }
+
+      .st3 {
+        fill: url(#linear-gradient34);
+      }
+
+      .st4 {
+        fill: url(#linear-gradient33);
+      }
+
+      .st5 {
+        fill: url(#linear-gradient10);
+      }
+
+      .st6 {
+        fill: url(#linear-gradient32);
+      }
+
+      .st7 {
+        fill: url(#linear-gradient21);
+      }
+
+      .st8 {
+        fill: url(#linear-gradient37);
+      }
+
+      .st9 {
+        fill: url(#linear-gradient27);
+      }
+
+      .st10 {
+        fill: url(#linear-gradient35);
+      }
+
+      .st11 {
+        fill: url(#linear-gradient26);
+      }
+
+      .st12 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st13 {
+        fill: url(#linear-gradient9);
+      }
+
+      .st14 {
+        fill: url(#linear-gradient18);
+      }
+
+      .st15 {
+        fill: url(#linear-gradient23);
+      }
+
+      .st16 {
+        fill: url(#linear-gradient43);
+      }
+
+      .st17 {
+        fill: url(#linear-gradient8);
+      }
+
+      .st18 {
+        fill: url(#linear-gradient11);
+      }
+
+      .st19 {
+        fill: url(#linear-gradient16);
+      }
+
+      .st20 {
+        fill: url(#linear-gradient24);
+      }
+
+      .st21 {
+        fill: url(#linear-gradient30);
+      }
+
+      .st22 {
+        fill: url(#linear-gradient46);
+      }
+
+      .st23 {
+        fill: url(#linear-gradient22);
+      }
+
+      .st24 {
+        fill: url(#linear-gradient29);
+      }
+
+      .st25 {
+        fill: url(#linear-gradient49);
+      }
+
+      .st26 {
+        fill: url(#linear-gradient19);
+      }
+
+      .st27 {
+        fill: url(#linear-gradient12);
+      }
+
+      .st28 {
+        fill: url(#linear-gradient42);
+      }
+
+      .st29 {
+        fill: url(#linear-gradient28);
+      }
+
+      .st30 {
+        fill: url(#linear-gradient40);
+      }
+
+      .st31 {
+        fill: url(#linear-gradient7);
+      }
+
+      .st32 {
+        fill: url(#linear-gradient20);
+      }
+
+      .st33 {
+        fill: url(#linear-gradient4);
+      }
+
+      .st34 {
+        fill: url(#linear-gradient31);
+      }
+
+      .st35 {
+        fill: url(#linear-gradient14);
+      }
+
+      .st36 {
+        fill: url(#linear-gradient5);
+      }
+
+      .st37 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st38 {
+        fill: url(#linear-gradient38);
+      }
+
+      .st39 {
+        fill: url(#linear-gradient25);
+      }
+
+      .st40 {
+        fill: url(#linear-gradient15);
+      }
+
+      .st41 {
+        fill: url(#linear-gradient17);
+      }
+
+      .st42 {
+        fill: url(#linear-gradient50);
+      }
+
+      .st43 {
+        fill: url(#linear-gradient6);
+      }
+
+      .st44 {
+        fill: url(#linear-gradient48);
+      }
+
+      .st45 {
+        fill: url(#linear-gradient13);
+      }
+
+      .st46 {
+        fill: url(#linear-gradient45);
+      }
+
+      .st47 {
+        fill: url(#linear-gradient47);
+      }
+
+      .st48 {
+        fill: url(#linear-gradient);
+      }
+
+      .st49 {
+        fill: url(#linear-gradient44);
+      }
+
+      .st50 {
+        fill: url(#linear-gradient41);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-2110.69" y1="3701.54" x2="-2110.69" y2="4297.89" gradientTransform="translate(3600.48 -3526.88)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".81" stop-color="#634630"/>
+      <stop offset=".88" stop-color="#372a37"/>
+      <stop offset=".93" stop-color="#1c183b"/>
+      <stop offset=".96" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="-2080.97" y1="3701.54" x2="-2080.97" y2="4297.89" gradientTransform="translate(3541.04 -3545.86)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient2" x1="-2051.25" y1="3701.54" x2="-2051.25" y2="4297.89" gradientTransform="translate(3481.6 -3565.78)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient3" x1="-2021.53" y1="3701.54" x2="-2021.53" y2="4297.89" gradientTransform="translate(3422.16 -3587.98)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient4" x1="-1991.81" y1="3701.54" x2="-1991.81" y2="4297.89" gradientTransform="translate(3362.72 -3612.24)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient5" x1="-1962.09" y1="3701.54" x2="-1962.09" y2="4297.89" gradientTransform="translate(3303.28 -3638.75)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient6" x1="-1932.37" y1="3701.54" x2="-1932.37" y2="4297.89" gradientTransform="translate(3243.84 -3667.73)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient7" x1="-1902.65" y1="3701.54" x2="-1902.65" y2="4297.89" gradientTransform="translate(3184.41 -3699.4)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient8" x1="-1635.17" y1="3701.54" x2="-1635.17" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient9" x1="-1664.89" y1="3701.54" x2="-1664.89" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient10" x1="-1694.61" y1="3701.54" x2="-1694.61" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient11" x1="-1724.33" y1="3701.54" x2="-1724.33" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient12" x1="-1754.05" y1="3701.54" x2="-1754.05" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient13" x1="-1783.77" y1="3701.54" x2="-1783.77" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient14" x1="-1813.49" y1="3701.54" x2="-1813.49" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient15" x1="-1843.21" y1="3701.54" x2="-1843.21" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient16" x1="-1872.93" y1="3701.54" x2="-1872.93" y2="4297.89" gradientTransform="translate(3124.97 -3667.73)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient17" x1="-1605.45" y1="3701.54" x2="-1605.45" y2="4297.89" gradientTransform="translate(2590.01 -3526.88)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient18" x1="-1575.73" y1="3701.54" x2="-1575.73" y2="4297.89" gradientTransform="translate(2530.57 -3545.86)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient19" x1="-1546.01" y1="3701.54" x2="-1546.01" y2="4297.89" gradientTransform="translate(2471.13 -3565.78)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient20" x1="-1516.3" y1="3701.54" x2="-1516.3" y2="4297.89" gradientTransform="translate(2411.7 -3587.98)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient21" x1="-1486.58" y1="3701.54" x2="-1486.58" y2="4297.89" gradientTransform="translate(2352.26 -3612.24)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient22" x1="-1456.86" y1="3701.54" x2="-1456.86" y2="4297.89" gradientTransform="translate(2292.82 -3638.76)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient23" x1="-1427.14" y1="3701.54" x2="-1427.14" y2="4297.89" gradientTransform="translate(2233.38 -3667.73)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient24" x1="-1397.42" y1="3701.54" x2="-1397.42" y2="4297.89" gradientTransform="translate(2173.94 -3699.4)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient25" x1="-1129.94" y1="3701.54" x2="-1129.94" y2="4034.42" gradientTransform="translate(-620.9 4324.93) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".82" stop-color="#634630"/>
+      <stop offset=".89" stop-color="#372a37"/>
+      <stop offset=".95" stop-color="#1c183b"/>
+      <stop offset=".98" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient26" x1="-1159.66" y1="3701.54" x2="-1159.66" y2="4064.76" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient27" x1="-1189.38" y1="3701.54" x2="-1189.38" y2="4081.28" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient28" x1="-1219.1" y1="3701.54" x2="-1219.1" y2="4098.92" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient29" x1="-1248.82" y1="3701.54" x2="-1248.82" y2="4124.5" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient30" x1="-1278.54" y1="3701.54" x2="-1278.54" y2="4155.21" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient31" x1="-1308.26" y1="3701.54" x2="-1308.26" y2="4180.84" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient32" x1="-1337.98" y1="3701.54" x2="-1337.98" y2="4216.27" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient33" x1="-1367.7" y1="3701.54" x2="-1367.7" y2="4297.89" gradientTransform="translate(2114.5 -3667.73)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient34" x1="-1098.77" y1="3701.54" x2="-1098.77" y2="4107.73" gradientTransform="translate(1576.66 -3594.78)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient35" x1="-1069.05" y1="3701.54" x2="-1069.05" y2="4126.24" gradientTransform="translate(1517.22 -3620.2)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient36" x1="-1039.33" y1="3701.54" x2="-1039.33" y2="4161.13" gradientTransform="translate(1457.78 -3646.88)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient37" x1="-1009.61" y1="3701.54" x2="-1009.61" y2="4172.44" gradientTransform="translate(1398.34 -3676.61)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".82" stop-color="#634630"/>
+      <stop offset=".9" stop-color="#372a37"/>
+      <stop offset=".96" stop-color="#1c183b"/>
+      <stop offset="1" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient38" x1="-979.9" y1="3701.54" x2="-979.9" y2="4297.89" gradientTransform="translate(1338.9 -3709.1)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".77" stop-color="#634630"/>
+      <stop offset=".81" stop-color="#372a37"/>
+      <stop offset=".83" stop-color="#1c183b"/>
+      <stop offset=".84" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient39" x1="-950.18" y1="3701.54" x2="-950.18" y2="4297.89" gradientTransform="translate(1279.46 -3744.61)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".79" stop-color="#634630"/>
+      <stop offset=".84" stop-color="#372a37"/>
+      <stop offset=".88" stop-color="#1c183b"/>
+      <stop offset=".91" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient40" x1="-920.46" y1="3701.54" x2="-920.46" y2="4297.89" gradientTransform="translate(1220.02 -3783.42)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".81" stop-color="#634630"/>
+      <stop offset=".89" stop-color="#372a37"/>
+      <stop offset=".94" stop-color="#1c183b"/>
+      <stop offset=".97" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient41" x1="-890.74" y1="3701.54" x2="-890.74" y2="4345.43" gradientTransform="translate(1160.58 -3825.84)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient42" x1="-623.26" y1="3701.54" x2="-623.26" y2="4110.17" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient43" x1="-652.98" y1="3701.54" x2="-652.98" y2="4138.06" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient44" x1="-682.7" y1="3701.54" x2="-682.7" y2="4164.32" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient45" x1="-712.42" y1="3701.54" x2="-712.42" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".76" stop-color="#634630"/>
+      <stop offset=".77" stop-color="#372a37"/>
+      <stop offset=".79" stop-color="#1c183b"/>
+      <stop offset=".79" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient46" x1="-742.14" y1="3701.54" x2="-742.14" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".77" stop-color="#634630"/>
+      <stop offset=".81" stop-color="#372a37"/>
+      <stop offset=".83" stop-color="#1c183b"/>
+      <stop offset=".85" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient47" x1="-771.86" y1="3701.54" x2="-771.86" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".79" stop-color="#634630"/>
+      <stop offset=".84" stop-color="#372a37"/>
+      <stop offset=".88" stop-color="#1c183b"/>
+      <stop offset=".91" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient48" x1="-801.58" y1="3701.54" x2="-801.58" y2="4297.89" gradientTransform="translate(-620.9 4324.93) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".81" stop-color="#634630"/>
+      <stop offset=".88" stop-color="#372a37"/>
+      <stop offset=".94" stop-color="#1c183b"/>
+      <stop offset=".97" stop-color="#12123d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient49" x1="-831.3" y1="3701.54" x2="-831.3" y2="4338.39" gradientTransform="translate(-620.9 4324.93) rotate(-180)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient50" x1="-861.02" y1="3701.54" x2="-861.02" y2="4297.89" gradientTransform="translate(1101.14 -3783.42)" gradientUnits="userSpaceOnUse">
+      <stop offset=".08" stop-color="#faf5a9"/>
+      <stop offset=".09" stop-color="#f3eb9f"/>
+      <stop offset=".13" stop-color="#cdb36d"/>
+      <stop offset=".17" stop-color="#b18b48"/>
+      <stop offset=".2" stop-color="#a07331"/>
+      <stop offset=".22" stop-color="#9a6a29"/>
+      <stop offset=".26" stop-color="#a47836"/>
+      <stop offset=".34" stop-color="#be9f5a"/>
+      <stop offset=".45" stop-color="#e9dd93"/>
+      <stop offset=".49" stop-color="#faf5a9"/>
+      <stop offset=".52" stop-color="#f3eca0"/>
+      <stop offset=".58" stop-color="#e3d38a"/>
+      <stop offset=".64" stop-color="#c7ac66"/>
+      <stop offset=".72" stop-color="#a27634"/>
+      <stop offset=".74" stop-color="#9a6a29"/>
+      <stop offset=".81" stop-color="#634630"/>
+      <stop offset=".88" stop-color="#372a37"/>
+      <stop offset=".94" stop-color="#1c183b"/>
+      <stop offset=".97" stop-color="#12123d"/>
+    </linearGradient>
+  </defs>
+  <rect class="st48" x="1487.43" y="298.96" width="4.72" height="200.13" transform="translate(2979.57 798.04) rotate(180)"/>
+  <rect class="st12" x="1457.71" y="279.98" width="4.72" height="219.11" transform="translate(2920.13 779.06) rotate(180)"/>
+  <rect class="st0" x="1427.99" y="260.06" width="4.72" height="239.03" transform="translate(2860.69 759.14) rotate(180)"/>
+  <rect class="st37" x="1398.27" y="237.86" width="4.72" height="261.23" transform="translate(2801.25 736.94) rotate(180)"/>
+  <rect class="st33" x="1368.55" y="213.6" width="4.72" height="285.49" transform="translate(2741.81 712.68) rotate(180)"/>
+  <rect class="st36" x="1338.83" y="187.08" width="4.72" height="312.01" transform="translate(2682.37 686.16) rotate(180)"/>
+  <rect class="st43" x="1309.11" y="158.1" width="4.72" height="340.98" transform="translate(2622.93 657.19) rotate(180)"/>
+  <rect class="st31" x="1279.39" y="126.43" width="4.72" height="372.65" transform="translate(2563.5 625.52) rotate(180)"/>
+  <rect class="st17" x="1011.91" y="298.96" width="4.72" height="200.13"/>
+  <rect class="st13" x="1041.63" y="279.98" width="4.72" height="219.11"/>
+  <rect class="st5" x="1071.35" y="260.06" width="4.72" height="239.03"/>
+  <rect class="st18" x="1101.07" y="237.86" width="4.72" height="261.23"/>
+  <rect class="st27" x="1130.79" y="213.6" width="4.72" height="285.49"/>
+  <rect class="st45" x="1160.51" y="187.08" width="4.72" height="312.01"/>
+  <rect class="st35" x="1190.23" y="158.1" width="4.72" height="340.98"/>
+  <rect class="st40" x="1219.95" y="126.43" width="4.72" height="372.65"/>
+  <rect class="st19" x="1249.67" y="158.1" width="4.72" height="340.98" transform="translate(2504.06 657.19) rotate(180)"/>
+  <rect class="st41" x="982.19" y="298.96" width="4.72" height="200.13" transform="translate(1969.1 798.04) rotate(180)"/>
+  <rect class="st14" x="952.47" y="279.98" width="4.72" height="219.11" transform="translate(1909.66 779.06) rotate(180)"/>
+  <rect class="st26" x="922.75" y="260.06" width="4.72" height="239.03" transform="translate(1850.23 759.14) rotate(180)"/>
+  <rect class="st32" x="893.04" y="237.86" width="4.72" height="261.23" transform="translate(1790.79 736.94) rotate(180)"/>
+  <rect class="st7" x="863.32" y="213.6" width="4.72" height="285.49" transform="translate(1731.35 712.68) rotate(180)"/>
+  <rect class="st23" x="833.6" y="187.08" width="4.72" height="312.01" transform="translate(1671.91 686.17) rotate(180)"/>
+  <rect class="st15" x="803.88" y="158.1" width="4.72" height="340.98" transform="translate(1612.47 657.19) rotate(180)"/>
+  <rect class="st20" x="774.16" y="126.43" width="4.72" height="372.65" transform="translate(1553.03 625.52) rotate(180)"/>
+  <rect class="st39" x="506.68" y="298.96" width="4.72" height="200.13"/>
+  <rect class="st11" x="536.4" y="279.98" width="4.72" height="219.11"/>
+  <rect class="st9" x="566.12" y="260.06" width="4.72" height="239.03"/>
+  <rect class="st29" x="595.84" y="237.86" width="4.72" height="261.23"/>
+  <rect class="st24" x="625.56" y="213.6" width="4.72" height="285.49"/>
+  <rect class="st21" x="655.28" y="187.08" width="4.72" height="312.01"/>
+  <rect class="st34" x="685" y="158.1" width="4.72" height="340.98"/>
+  <rect class="st6" x="714.72" y="126.43" width="4.72" height="372.65"/>
+  <rect class="st4" x="744.44" y="158.1" width="4.72" height="340.98" transform="translate(1493.59 657.19) rotate(180)"/>
+  <rect class="st3" x="475.51" y="231.06" width="4.72" height="268.03" transform="translate(955.74 730.14) rotate(180)"/>
+  <rect class="st10" x="445.79" y="205.64" width="4.72" height="293.45" transform="translate(896.3 704.72) rotate(180)"/>
+  <rect class="st1" x="416.07" y="178.96" width="4.72" height="320.13" transform="translate(836.87 678.04) rotate(180)"/>
+  <rect class="st8" x="386.35" y="149.23" width="4.72" height="349.86" transform="translate(777.43 648.31) rotate(180)"/>
+  <rect class="st38" x="356.64" y="116.73" width="4.72" height="382.35" transform="translate(717.99 615.82) rotate(180)"/>
+  <rect class="st2" x="326.92" y="81.22" width="4.72" height="417.86" transform="translate(658.55 580.31) rotate(180)"/>
+  <rect class="st30" x="297.2" y="42.41" width="4.72" height="456.67" transform="translate(599.11 541.5) rotate(180)"/>
+  <rect class="st50" x="267.48" y="0" width="4.72" height="499.09" transform="translate(539.67 499.09) rotate(180)"/>
+  <rect class="st28" x="0" y="231.06" width="4.72" height="268.03"/>
+  <rect class="st16" x="29.72" y="205.64" width="4.72" height="293.45"/>
+  <rect class="st49" x="59.44" y="178.96" width="4.72" height="320.13"/>
+  <rect class="st46" x="89.16" y="149.23" width="4.72" height="349.86"/>
+  <rect class="st22" x="118.88" y="116.73" width="4.72" height="382.35"/>
+  <rect class="st47" x="148.6" y="81.22" width="4.72" height="417.86"/>
+  <rect class="st44" x="178.32" y="42.41" width="4.72" height="456.67"/>
+  <rect class="st25" x="208.04" y="0" width="4.72" height="499.09"/>
+  <rect class="st42" x="237.76" y="42.41" width="4.72" height="456.67" transform="translate(480.23 541.5) rotate(180)"/>
+</svg>

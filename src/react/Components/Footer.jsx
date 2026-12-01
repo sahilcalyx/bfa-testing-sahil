@@ -3,11 +3,12 @@ import { NavLink } from "react-router-dom";
 
 import ScrollToTopButton from "./ScrollToTopButton";
 import CookieConsent from "./SliderBigBan/CookieConsent";
+import "./Footer2027.css";
 
 const Footer = () => {
   return (
     <div>
-      <footer className="cs-footer cs-style3 cs-bg">
+      <footer className="cs-footer cs-style3 cs-bg bfa-footer-2027">
         <CookieConsent />
         <div className="cs-footer_bg " />
         <div className="w-100 container">
@@ -23,10 +24,7 @@ const Footer = () => {
                     alt="Logo"
                   />
                 </div>
-                <p
-                  className="text-center p-3"
-                  style={{ fontWeight: "600", color: "#fff" }}
-                >
+                <p className="text-center p-3 bfa-footer-intro">
                   The Brit FinTech Awards is a premier recognition platform for
                   initiatives shaping the future of finance.
                 </p>
@@ -40,8 +38,8 @@ const Footer = () => {
           <div className="row justify-content-center">
             <div className="col-lg-3 col-md-6">
               <div className="cs-footer_item widget_nav_menu">
-                <h2 className="cs-widget_title text-white" style={{ fontWeight: "600" }}>Quick Links</h2>
-                <ul className="menu text-white">
+                <h2 className="cs-widget_title">Quick Links</h2>
+                <ul className="menu">
                   <li>
                     <NavLink to="/register-interest-2027">Register Interest 2027</NavLink>
                   </li>
@@ -84,8 +82,8 @@ const Footer = () => {
             {/* .col */}
             <div className="col-lg-3 col-md-6">
               <div className="cs-footer_item widget_nav_menu">
-                <h2 className="cs-widget_title text-white" style={{ fontWeight: "600" }}>Legal Links</h2>
-                <ul className="menu text-white">
+                <h2 className="cs-widget_title">Legal Links</h2>
+                <ul className="menu">
                   <li>
                     <NavLink to="/privacy-policy">Privacy policy</NavLink>
                   </li>
@@ -100,8 +98,8 @@ const Footer = () => {
 
             <div className="col-lg-3 col-md-6">
               <div className="cs-footer_item widget_nav_menu">
-                <h2 className="cs-widget_title text-white" style={{ fontWeight: "600" }}>Help</h2>
-                <ul className="menu text-white">
+                <h2 className="cs-widget_title">Help</h2>
+                <ul className="menu">
                   <li>
                     <NavLink to="/about">About BFA</NavLink>{" "}
                   </li>
@@ -119,16 +117,16 @@ const Footer = () => {
             {/* .col */}
             <div className="col-lg-3 col-md-6">
               <div className="cs-footer_item cs-address_widgert">
-                <h2 className="cs-widget_title " style={{ fontWeight: "600" }}>Contact Us</h2>
+                <h2 className="cs-widget_title">Contact Us</h2>
                 <ScrollToTopButton />
                 <div className="cs-footer_item cs-address_widgert">
-                  <ul className="text-white" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                  <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                     <li style={{ position: "relative", paddingLeft: "28px", marginBottom: "14px" }}>
                       <i className="far fa-envelope" style={{ position: "absolute", left: 0, top: "4px", width: "18px", textAlign: "center" }} />
                       <NavLink to="mailto:kudos@britfintechawards.com">
                         kudos@britfintechawards.com
                       </NavLink>
-                      <div style={{ fontSize: "12px", marginTop: "4px", opacity: 0.85, lineHeight: 1.3 }}>
+                      <div className="bfa-footer-note">
                         General Enquiry &amp; Support
                       </div>
                     </li>
@@ -137,7 +135,7 @@ const Footer = () => {
                       <NavLink to="mailto:marketing@britfintechawards.com">
                         marketing@britfintechawards.com
                       </NavLink>
-                      <div style={{ fontSize: "12px", marginTop: "4px", opacity: 0.85, lineHeight: 1.3 }}>
+                      <div className="bfa-footer-note">
                         Marketing, Media &amp; Press
                       </div>
                     </li>
@@ -149,7 +147,7 @@ const Footer = () => {
                 </div>
               </div>
               <div className="cs-footer_item">
-                <h2 className="cs-widget_title mb-2" style={{ fontWeight: "600" }}>Social Media</h2>
+                <h2 className="cs-widget_title mb-2">Social Media</h2>
                 <div className="cs-social_btns cs-style1">
                   <NavLink
                     to="https://www.facebook.com/profile.php?id=61562935702047"
@@ -185,63 +183,36 @@ const Footer = () => {
           </div>
 
           {/* Download App Buttons */}
-          <div className="row" style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "30px", marginTop: "20px", paddingBottom: "20px" }}>
-            <div className="col-12 text-center">
-              <h2 className="cs-widget_title text-white mb-3" style={{ fontWeight: "600", fontSize: "18px" }}>Download Our App</h2>
-              <div style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
+          <div className="row bfa-footer-apps">
+            <div className="col-12">
+              <h2 className="cs-widget_title">Download Our App</h2>
+              <div className="bfa-footer-stores">
                 <a
                   href="https://apps.apple.com/ng/app/brit-fintech-awards/id6779879087"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "inline-block",
-                    transition: "transform 0.3s ease",
-                    border: "1px solid rgba(255, 255, 255, 0.8)",
-                    borderRadius: "8px",
-                    background: "#000",
-                    padding: "1px",
-                    lineHeight: 0
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-3px)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 >
                   <img
                     src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
                     alt="Download on the App Store"
-                    style={{ height: "50px" }}
                   />
                 </a>
                 <a
                   href="https://play.google.com/store/apps/details?id=com.bfa.fintechapp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    display: "inline-block",
-                    transition: "transform 0.3s ease",
-                    border: "1px solid rgba(255, 255, 255, 0.8)",
-                    borderRadius: "8px",
-                    background: "#000",
-                    padding: "1px",
-                    lineHeight: 0
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-3px)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
                 >
                   <img
                     src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
                     alt="Get it on Google Play"
-                    style={{ height: "50px" }}
                   />
                 </a>
               </div>
             </div>
           </div>
         </div>
-        <div className="mb-0 pb-0" style={{ background: "#191919" }}>
-          <p
-            className="text-center p-3 mb-0 "
-            style={{ background: "#191919", color: "#fff" }}
-          >
+        <div className="bfa-footer-legal">
+          <p>
             &copy; {new Date().getFullYear()}{" "}
             <NavLink to="https://britfintechawards.com" target="_blank">
               <strong>Brit FinTech Awards</strong>
