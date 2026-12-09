@@ -41,6 +41,7 @@ import HeroKineticStrip2026 from "../Components/HeroKineticStrip2026";
 import ImageStreamHeroSection from "../Components/ImageStreamHeroSection";
 import TestimonialCommon from "../Components/Testmonials/TestimonialCommon";
 import BFA26Section from "../Components/BFA26Section";
+import BFA27Section from "../Components/BFA27Section";
 import VideoGallerySection from "../Components/VideoGallerySection";
 import { color } from "framer-motion";
 import SponsorSection2026 from "../Components/SponsorSection2026";
@@ -327,27 +328,23 @@ Brit Fintech Awards 2026."
         {/* Compare A: <HeroHighlightVideo /> */}
         {/* Compare B: <HeroFilmGate2026 /> */}
         <HeroKineticStrip2026 />
-        <WinnerBanner2026 />
+        {/* <WinnerBanner2026 /> */}
+        <BFA27Section />
+        <AnimatedStats stats={statsData} />
         {SHOW_RI27_SECTION && <RegisterInterest2027Section />}
+      
+        {/* <BFA26Section /> */}
         <Gallery2026 />
-        <ImageStreamHeroSection />
+        {/* <ImageStreamHeroSection /> // tophy in centred and around there trophy imegs with there persons */}
 
        
 
-        <SponsorSection2026 />
+        {/* <SponsorSection2026 /> */}
 
 
         {/* Testimonials (3rd section, above Sponsors) */}
-        <div className="cs-height_60 cs-height_lg_45" />
-        <div
-          className="container wow fadeInDown"
-          data-wow-duration="1s"
-          data-wow-delay="0.2s"
-        >
-          <div className="cs-section_heading cs-style2 cs-size3 text-center text-uppercase">
-            <TestimonialCommon />
-          </div>
-        </div>
+       
+       
 
         {/* <CountdownSlider2026Animated /> */}
         {/* <InteractiveHero /> */}
@@ -366,7 +363,7 @@ Brit Fintech Awards 2026."
         {/* <DiscussionPanel2026 /> */}
         {/* <FocusSession2026 /> */}
        
-        {/* <AnimatedStats stats={statsData} /> */}
+        
        
         {/* <EventHostSection /> */}
         
@@ -382,7 +379,8 @@ Brit Fintech Awards 2026."
 
         {/* <div className="cs-height_20 cs-height_lg_20" /> */}
        
-       
+        <WhoAttendsBfaTabsSection />
+
 
         <VideoGallerySection
           subtitle="BFA26 • CELEBRATING 26 OUTSTANDING WINNERS"
@@ -400,7 +398,9 @@ Brit Fintech Awards 2026."
           ]}
         />
         
-        <WhoAttendsBfaTabsSection />
+        <div className="cs-height_60 cs-height_lg_45" />
+        <TestimonialCommon />
+        <div className="cs-height_60 cs-height_lg_45" />
         <GlobalConnectivitySection />
        
 
@@ -514,8 +514,8 @@ Brit Fintech Awards 2026."
         {/* <DiscussionPannelSection /> */}
 
         
-        {/* <BFA26Section />
- <GallarySection2025 /> */}
+        
+      {/* <GallarySection2025 /> */}
         {/* End Hero Seciton */}
 
         {/* <div className="cs-height_60 cs-height_lg_45" /> */}

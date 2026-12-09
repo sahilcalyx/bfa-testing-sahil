@@ -185,7 +185,7 @@
 }
 
 .bfa-footer-2027 .cs-address_widgert a {
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 
 .bfa-footer-2027 .menu a::before {

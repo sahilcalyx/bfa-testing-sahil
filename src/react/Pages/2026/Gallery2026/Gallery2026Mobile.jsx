@@ -10,12 +10,12 @@ const Gallery2026Mobile = ({ cards, title, subtitle, action }) => {
 
   return (
     <section className="w-full bg-white px-5 py-14">
-      <div className="mx-auto max-w-md text-center">
+      <div className="mx-auto max-w-full px-1 text-center">
         <h2 className="m-0 text-[10vw] font-normal !leading-none tracking-tight text-[#0b0b0c]">
           {title}
         </h2>
         {subtitle && (
-          <p className="mb-0 mt-3 text-[3.8vw] leading-relaxed tracking-tight text-[#0b0b0c]/60">
+          <p className="mx-auto mb-0 mt-3 text-[3.1vw] leading-relaxed tracking-tight text-[#0b0b0c]/60">
             {subtitle}
           </p>
         )}

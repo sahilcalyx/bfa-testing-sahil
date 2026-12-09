@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import TestimonialHeading from "./TestimonialHeading";
+import { TestimonialArrows, TestimonialSlide } from "./TestimonialSlide";
 
 // `image` is optional. When a company logo is not available yet, a branded
 // initials badge is shown instead. `logoBg` sets the tile colour behind a logo.
@@ -320,24 +322,6 @@ const testimonials = [
   },
 ];
 
-const sourceMeta = {
-  linkedin: { icon: "fab fa-linkedin-in", label: "LinkedIn", color: "#0A66C2" },
-  instagram: { icon: "fab fa-instagram", label: "Instagram", color: "#E1306C" },
-};
-
-const sourceBadgeStyle = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  marginTop: "8px",
-  width: "32px",
-  height: "32px",
-  borderRadius: "50%",
-  fontSize: "16px",
-  color: "#fff",
-  textDecoration: "none",
-};
-
 const TRUNCATE_AT = 220;
 const EXPAND_STEP = 300;
 
@@ -363,24 +347,13 @@ const truncateMarked = (text, limit) => {
 const renderMarked = (text) =>
   text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
-      <strong key={i} style={{ color: "#111" }}>
+      <strong key={i}>
         {part.slice(2, -2)}
       </strong>
     ) : (
       part
     )
   );
-
-const avatarBoxStyle = {
-  width: "100%",
-  height: "100%",
-  borderRadius: "8px",
-  border: "1px solid #eee",
-  overflow: "hidden",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-};
 
 const TestimonialSlider2026 = () => {
   const sliderRef = useRef(null);
@@ -411,198 +384,50 @@ const TestimonialSlider2026 = () => {
   };
 
   return (
-    <div className="container">
-      <div className="row">
-        {/* Left Section */}
-        <div
-          className="col-lg-5 wow fadeIn"
-          data-wow-duration="1s"
-          data-wow-delay="0.2s"
-        >
-          <div className="cs-vertical_middle">
-            <div className="cs-vertical_middle_in">
-              <div
-                className="cs-section_heading cs-style2"
-                style={{ textAlign: "left" }}
-              >
-                <div className="cs-section_subtitle cs-primary_font cs-medium cs-accent_color">
-                  Testimonials{" "}
-                  <span style={{ color: "#c8102e" }}>
-                    <strong> 2026</strong>
-                  </span>
-                </div>
-                <h2 className="cs-section_title cs-extra_bold">
-                  Celebrating the <br />
-                  <span
-                    className="cs-extra_bold cs-accent_color"
-                    style={{ color: "#c8102e" }}
+    <div className="row align-items-center">
+      <div className="col-lg-5">
+        <TestimonialHeading year="2026" />
+      </div>
+
+      <div className="col-lg-7">
+        <div className="bfa-t-panel">
+          <Slider {...sliderSettings} ref={sliderRef}>
+            {testimonials.map((testimonial, index) => {
+              const totalLength = plainText(testimonial.text).length;
+              const shouldTruncate = totalLength > TRUNCATE_AT;
+              const visibleLimit = Math.min(
+                visibleLimits[index] ?? TRUNCATE_AT,
+                totalLength
+              );
+              const isExpanded = visibleLimit >= totalLength;
+              const shortText = truncateMarked(testimonial.text, visibleLimit);
+
+              return (
+                <div key={testimonial.id}>
+                  <TestimonialSlide
+                    image={testimonial.image}
+                    logoBg={testimonial.logoBg}
+                    initials={testimonial.initials}
+                    name={testimonial.name}
+                    designation={testimonial.designation}
+                    source={testimonial.source}
+                    link={testimonial.link}
+                    canExpand={shouldTruncate}
+                    expanded={isExpanded}
+                    onToggle={() => toggleExpand(index, totalLength)}
                   >
-                    experiences
-                  </span>
-                </h2>
-                <h2 className="cs-section_title cs-extra_bold">
-                  of our guests
-                </h2>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Section with Slider */}
-        <div
-          className="col-lg-7 wow fadeIn"
-          data-wow-duration="1s"
-          data-wow-delay="0.3s"
-        >
-          <div className="cs-shape_bg cs-style1">
-            <div className="cs-height_100 cs-height_lg_10"></div>
-            <Slider {...sliderSettings} ref={sliderRef} className="cs-slider">
-              {testimonials.map((testimonial, index) => {
-                const totalLength = plainText(testimonial.text).length;
-                const shouldTruncate = totalLength > TRUNCATE_AT;
-                const visibleLimit = Math.min(
-                  visibleLimits[index] ?? TRUNCATE_AT,
-                  totalLength
-                );
-                const isExpanded = visibleLimit >= totalLength;
-                const shortText = truncateMarked(
-                  testimonial.text,
-                  visibleLimit
-                );
-
-                return (
-                  <div className="cs-slide" key={testimonial.id}>
-                    <div
-                      className="cs-testimonial cs-style1"
-                      style={{ textAlign: "left" }}
-                    >
-                      <div
-                        className="cs-testimonial_icon cs-accent_color"
-                        style={{ rotate: "180deg" }}
-                      >
-                        <i className="fas fa-quote-left"></i>
-                      </div>
-                      <div className="cs-testimonial_info">
-                        <div className="cs-testimonial_avatar">
-                          {testimonial.image ? (
-                            <div
-                              style={{
-                                ...avatarBoxStyle,
-                                background: testimonial.logoBg || "#ffffff",
-                                padding: "8px",
-                              }}
-                            >
-                              <img
-                                src={testimonial.image}
-                                alt={testimonial.designation}
-                                loading="lazy"
-                                style={{
-                                  objectFit: "contain",
-                                  width: "100%",
-                                  height: "100%",
-                                  borderRadius: 0,
-                                }}
-                              />
-                            </div>
-                          ) : (
-                            <div
-                              style={{
-                                ...avatarBoxStyle,
-                                background:
-                                  "linear-gradient(135deg, #c8102e, #8f0a20)",
-                                color: "#fff",
-                                fontWeight: 700,
-                                fontSize: testimonial.initials.length > 2 ? 24 : 30,
-                                letterSpacing: "1px",
-                              }}
-                              aria-label={testimonial.designation}
-                            >
-                              {testimonial.initials}
-                            </div>
-                          )}
-                        </div>
-                        <div className="cs-testimonial_meta">
-                          <h3 className="cs-testimonial_avatar_name">
-                            {testimonial.name}
-                          </h3>
-                          <div className="cs-testimonial_avatar_designation">
-                            {testimonial.designation}
-                          </div>
-                          {sourceMeta[testimonial.source] && testimonial.link && (
-                            <a
-                              href={testimonial.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{
-                                ...sourceBadgeStyle,
-                                background: sourceMeta[testimonial.source].color,
-                              }}
-                              aria-label={`View ${testimonial.name}'s post on ${sourceMeta[testimonial.source].label}`}
-                              title={sourceMeta[testimonial.source].label}
-                            >
-                              <i className={sourceMeta[testimonial.source].icon}></i>
-                            </a>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Text with Read More */}
-                      <div
-                        className="cs-testimonial_text"
-                        style={{
-                          textDecoration: "none",
-                          textTransform: "none",
-                          position: "relative",
-                        }}
-                      >
-                        <div style={{ whiteSpace: "pre-line" }}>
-                          {renderMarked(
-                            isExpanded || !shouldTruncate
-                              ? testimonial.text
-                              : shortText
-                          )}
-                        </div>
-
-                        {shouldTruncate && (
-                          <button
-                            className="read-more-btn"
-                            onClick={() => toggleExpand(index, totalLength)}
-                            style={{
-                              color: "#c8102e",
-                              background: "none",
-                              border: "none",
-                              fontWeight: "600",
-                              padding: "0",
-                              marginTop: "6px",
-                              cursor: "pointer",
-                            }}
-                          >
-                            {isExpanded ? "Read Less" : "Read More"}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </Slider>
-
-            {/* Custom arrows */}
-            <div className="cs-slider_arrows cs-style1 cs-type6 cs-center">
-              <div
-                className="cs-left_arrow cs-center cs-accent_color_2 slick-arrow"
-                onClick={() => sliderRef.current.slickPrev()}
-              >
-                <i className="fas fa-angle-left" />
-              </div>
-              <div
-                className="cs-right_arrow cs-center cs-accent_color_2 slick-arrow"
-                onClick={() => sliderRef.current.slickNext()}
-              >
-                <i className="fas fa-angle-right" />
-              </div>
-            </div>
-          </div>
+                    {renderMarked(
+                      isExpanded || !shouldTruncate ? testimonial.text : shortText
+                    )}
+                  </TestimonialSlide>
+                </div>
+              );
+            })}
+          </Slider>
+          <TestimonialArrows
+            onPrev={() => sliderRef.current?.slickPrev()}
+            onNext={() => sliderRef.current?.slickNext()}
+          />
         </div>
       </div>
     </div>

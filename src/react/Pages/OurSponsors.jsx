@@ -725,7 +725,7 @@ const OurSponsors = () => {
   ];
 
   return (
-    <div>
+    <div className="bfa-royal-2027 bfa-goudy font-manrope">
       <Helmet>
         <title>Our Sponsors | Brit FinTech Awards 2026</title>
         <meta
@@ -776,7 +776,7 @@ const OurSponsors = () => {
             }}
           >
             <div className="cs-hero_text text-left">
-              <h1 className="cs-hero_title cs-extra_bold cs-white text-uppercase pb-3 mb-0">
+              <h1 className="cs-hero_title cs-extra_bold cs-white pb-3 mb-0">
                 Our Sponsors
               </h1>
 
@@ -802,7 +802,7 @@ const OurSponsors = () => {
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
-              <div className="cs-accordians cs-style1">
+              <div className="cs-accordians cs-style1 bfa-sponsor-years">
                 {faqData.map((faq, index) => (
                   <div
                     className={`cs-accordian ${activeAccordion === index ? "active" : ""

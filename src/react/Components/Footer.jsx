@@ -147,7 +147,7 @@ const Footer = () => {
                         General Enquiry &amp; Support
                       </div>
                     </li>
-                    <li style={{ position: "relative", paddingLeft: "28px", marginBottom: "14px" }}>
+                    <li className="bfa-footer-marketing" style={{ position: "relative", paddingLeft: "28px", marginBottom: "14px" }}>
                       <i className="far fa-envelope" style={{ position: "absolute", left: 0, top: "4px", width: "18px", textAlign: "center" }} />
                       <NavLink to="mailto:marketing@britfintechawards.com">
                         marketing@britfintechawards.com

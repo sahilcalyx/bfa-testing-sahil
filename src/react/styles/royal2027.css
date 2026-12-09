@@ -106,6 +106,7 @@
 
 /* Larger, clearer Manrope body copy on About / Contact */
 .bfa-royal-2027.bfa-goudy p,
+.bfa-royal-2027.bfa-goudy li,
 .bfa-royal-2027.bfa-goudy .cs-text_box_text,
 .bfa-royal-2027.bfa-goudy .cs-text_box_text p,
 .bfa-royal-2027.bfa-goudy .cs-contact_info,
@@ -116,6 +117,13 @@
   font-size: 1.125rem !important; /* 18px */
   line-height: 1.75 !important;
   font-weight: 500 !important;
+}
+
+/* Privacy and terms: Manrope body sits one step lighter than About / Contact. */
+.bfa-royal-2027.bfa-goudy.bfa-legal p,
+.bfa-royal-2027.bfa-goudy.bfa-legal li,
+.bfa-royal-2027.bfa-goudy.bfa-legal a {
+  font-weight: 400 !important;
 }
 
 .bfa-royal-2027.bfa-goudy .cs-text_box_subtitle {
@@ -136,9 +144,51 @@
 
 @media (max-width: 767px) {
   .bfa-royal-2027.bfa-goudy p,
+  .bfa-royal-2027.bfa-goudy li,
   .bfa-royal-2027.bfa-goudy .cs-text_box_text,
   .bfa-royal-2027.bfa-goudy .cs-text_box_text p {
     font-size: 1.0625rem !important; /* 17px on mobile */
+  }
+}
+
+/* Our Sponsors year rows: larger Goudy labels */
+.bfa-royal-2027.bfa-goudy .bfa-sponsor-years .cs-accordian_title {
+  font-size: 2rem !important; /* 32px */
+  line-height: 1.15 !important;
+}
+
+.bfa-royal-2027.bfa-goudy .bfa-sponsor-years .cs-accordian_head {
+  display: flex;
+  align-items: center;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-left-color: transparent !important;
+}
+
+.bfa-royal-2027.bfa-goudy .bfa-sponsor-years .cs-accordian_head::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--bfa-navy, #0e103d) 0%,
+    #1d3f92 46%,
+    var(--bfa-gold-mid, #e0b45a) 100%
+  );
+  pointer-events: none;
+}
+
+.bfa-royal-2027.bfa-goudy .bfa-sponsor-years .cs-accordian_toggle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 767px) {
+  .bfa-royal-2027.bfa-goudy .bfa-sponsor-years .cs-accordian_title {
+    font-size: 1.5rem !important; /* 24px */
   }
 }
 

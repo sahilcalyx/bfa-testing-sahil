@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet";
 
 const PrivacyPolicy = () => {
   return (
-    <div className="">
+    <div className="bfa-royal-2027 bfa-goudy bfa-legal font-manrope bg-white">
       <Helmet>
     <title>Brit Fintech Awards | Privacy Policy</title>
     <meta
@@ -53,7 +53,7 @@ const PrivacyPolicy = () => {
             }}
           >
             <div className="cs-hero_text text-left" >
-            <h1 className="cs-hero_title cs-extra_bold cs-white text-uppercase pb-3 mb-0" style={{marginTop: '40px !important'}}>
+            <h1 className="cs-hero_title cs-extra_bold cs-white pb-3 mb-0" style={{marginTop: '40px !important'}}>
               Privacy Policy
               
             </h1>

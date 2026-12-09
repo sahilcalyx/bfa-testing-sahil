@@ -121,6 +121,27 @@ const WhoAttendsBfaTabsSection = ({ variant = "home" }) => {
         isPage ? "pt-24 pb-16 md:pt-28 md:pb-24" : "py-16 md:py-24"
       }`}
     >
+      {/* Beat global Poppins rules so Goudy/Manrope actually apply */}
+      <style>{`
+        .bfa-who-attends-2027,
+        .bfa-who-attends-2027 p,
+        .bfa-who-attends-2027 a,
+        .bfa-who-attends-2027 button,
+        .bfa-who-attends-2027 span,
+        .bfa-who-attends-2027 li,
+        .bfa-who-attends-2027 label {
+          font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
+        }
+        .bfa-who-attends-2027 h2,
+        .bfa-who-attends-2027 h3 {
+          font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+          font-weight: 700 !important;
+          font-synthesis: weight !important;
+          font-style: normal !important;
+          text-transform: none !important;
+        }
+      `}</style>
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.08]"
@@ -140,7 +161,7 @@ const WhoAttendsBfaTabsSection = ({ variant = "home" }) => {
             Who Attends BFA?
           </h2>
 
-          <p className="mx-auto mt-5 mb-0 max-w-2xl font-manrope text-[15px] sm:text-base text-bfa-navy/70 font-medium leading-relaxed">
+          <p className="mx-auto mt-5 mb-0 max-w-2xl font-manrope text-base sm:text-lg text-bfa-navy/70 font-normal leading-relaxed">
             Every year, BFA brings senior decision-makers from across financial services.
             Explore attendee brands across banking, payments, acquiring, payouts, and more.
           </p>

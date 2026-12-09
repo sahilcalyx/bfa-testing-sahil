@@ -1,0 +1,365 @@
+/* Testimonials — 2027 theme: Goudy headings, Manrope UI, navy + gold */
+
+.bfa-testimonials {
+  --bfa-ink: var(--bfa-navy, #0e103d);
+  --bfa-gold: var(--bfa-gold-deep, #9a6929);
+  --bfa-muted: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.68);
+  --bfa-card: #f6f3ea;
+  --bfa-display: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
+  --bfa-sans: "Manrope", "Segoe UI", sans-serif;
+  background: #fff;
+  padding: 28px 0 8px;
+  color: var(--bfa-ink);
+  font-family: var(--bfa-sans);
+  text-align: left;
+  text-transform: none;
+}
+
+.bfa-testimonials,
+.bfa-testimonials p,
+.bfa-testimonials button,
+.bfa-testimonials .bfa-t-kicker,
+.bfa-testimonials .bfa-t-meta p {
+  font-family: var(--bfa-sans) !important;
+}
+
+.bfa-t-head {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.bfa-testimonials .bfa-t-head h2 {
+  margin: 0 !important;
+  color: var(--bfa-ink) !important;
+  font-family: var(--bfa-display) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  font-synthesis: weight !important;
+  letter-spacing: 0.18em;
+  line-height: 1.15 !important;
+  text-transform: uppercase;
+}
+
+.bfa-t-rule {
+  width: 42px;
+  height: 3px;
+  margin: 12px auto 22px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--bfa-gold) 0%, var(--bfa-gold-mid) 100%);
+}
+
+.bfa-t-years {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bfa-card);
+  border: 1px solid rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.08);
+}
+
+.bfa-t-years button {
+  border: 0;
+  background: transparent;
+  color: var(--bfa-ink);
+  font-family: var(--bfa-sans) !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 11px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bfa-t-years button.is-active {
+  background: linear-gradient(180deg, var(--bfa-gold-light) 0%, var(--bfa-gold-mid) 100%);
+  color: var(--bfa-ink);
+}
+
+.bfa-t-copy {
+  text-align: left;
+  max-width: 460px;
+}
+
+.bfa-t-kicker {
+  margin: 0 0 14px !important;
+  color: var(--bfa-ink);
+  font-family: var(--bfa-sans) !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.bfa-t-kicker span {
+  color: var(--bfa-gold);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.bfa-testimonials h2.bfa-t-title {
+  margin: 0 !important;
+  color: var(--bfa-ink) !important;
+  font-family: var(--bfa-display) !important;
+  font-size: 52px !important;
+  font-weight: 700 !important;
+  font-synthesis: weight !important;
+  letter-spacing: 0.01em;
+  line-height: 0.96 !important;
+  text-transform: uppercase;
+}
+
+.bfa-t-title span {
+  color: var(--bfa-gold);
+}
+
+.bfa-testimonials .bfa-t-panel {
+  position: relative;
+  min-height: 430px;
+  padding: 32px 32px 84px;
+  border-radius: 16px;
+  background: #f2f2f2;
+}
+
+.bfa-t-card {
+  position: relative;
+  text-align: left;
+}
+
+.bfa-testimonials .bfa-t-mark {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 58px;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bfa-testimonials .bfa-t-mark .fas,
+.bfa-testimonials .bfa-t-mark .fas::before {
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.bfa-testimonials .bfa-t-mark .fas::before {
+  color: var(--bfa-gold-mid, #e0b45a);
+  -webkit-text-fill-color: var(--bfa-gold-mid, #e0b45a);
+}
+
+.bfa-t-person {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-right: 78px;
+}
+
+.bfa-t-logo {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.bfa-t-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.bfa-t-logo.is-initials {
+  color: var(--bfa-gold-light, #faf5a9);
+  background: linear-gradient(145deg, var(--bfa-navy, #0e103d) 0%, #1c2058 62%, var(--bfa-gold-deep, #9a6929) 160%);
+  border-color: var(--bfa-gold-mid, #e0b45a);
+  font-family: var(--bfa-sans);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.bfa-testimonials .bfa-t-meta h3 {
+  margin: 0 0 3px !important;
+  color: #111111 !important;
+  font-family: var(--bfa-display) !important;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  font-synthesis: weight !important;
+  letter-spacing: 0.04em;
+  line-height: 1.05 !important;
+  text-transform: uppercase;
+}
+
+.bfa-t-meta p {
+  margin: 0 !important;
+  color: #4d4d4d;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.bfa-t-meta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 8px;
+  border-radius: 50%;
+  color: #fff !important;
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.bfa-testimonials .fab {
+  font-family: "Font Awesome 5 Brands" !important;
+}
+
+.bfa-testimonials .fas {
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900;
+}
+
+.bfa-t-quote {
+  max-width: 94%;
+  color: #5e5e5e;
+  font-family: var(--bfa-sans) !important;
+  font-size: 15.5px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.65;
+  text-transform: none;
+  white-space: pre-line;
+}
+
+.bfa-t-quote strong {
+  color: #111111;
+  font-family: var(--bfa-sans) !important;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.bfa-t-more {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c8102e;
+  font-family: var(--bfa-sans) !important;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bfa-t-arrows {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.1);
+}
+
+.bfa-t-arrows button {
+  width: 42px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: #fff;
+  color: #222222;
+  font-family: var(--bfa-sans) !important;
+  cursor: pointer;
+}
+
+.bfa-t-arrows button + button {
+  border-left: 1px solid #ececec;
+}
+
+.bfa-t-arrows button:hover {
+  color: #c8102e;
+}
+
+.bfa-t-arrows .fas {
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.bfa-testimonials .slick-slide {
+  outline: none;
+}
+
+.bfa-testimonials .slick-list {
+  margin: 0;
+}
+
+@media (max-width: 991px) {
+  .bfa-t-head {
+    margin-bottom: 36px;
+  }
+
+  .bfa-t-copy {
+    max-width: none;
+    margin-bottom: 8px;
+  }
+
+  .bfa-testimonials h2.bfa-t-title {
+    font-size: 40px !important;
+  }
+
+  .bfa-testimonials .bfa-t-panel {
+    min-height: 0;
+    margin-top: 8px;
+    padding: 24px 20px 76px;
+  }
+
+  .bfa-t-meta h3 {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .bfa-t-head h2 {
+    font-size: 16px !important;
+    letter-spacing: 0.16em;
+  }
+
+  .bfa-t-years button {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .bfa-testimonials h2.bfa-t-title {
+    font-size: 32px !important;
+  }
+
+  .bfa-t-person {
+    padding-right: 48px;
+  }
+
+  .bfa-t-mark {
+    font-size: 56px;
+  }
+}

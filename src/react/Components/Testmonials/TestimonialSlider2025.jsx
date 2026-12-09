@@ -2,6 +2,8 @@ import React, { useRef, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import TestimonialHeading from "./TestimonialHeading";
+import { TestimonialArrows, TestimonialSlide } from "./TestimonialSlide";
 
 const TestimonialSlider2025 = () => {
   const sliderRef = useRef(null);
@@ -254,147 +256,48 @@ Thank you to <strong>Brit Fintech Awards</strong> for acknowledging the strides 
   };
 
   return (
-    <div className="container">
-      <div className="row">
-        {/* Left Section */}
-        <div
-          className="col-lg-5 wow fadeIn"
-          data-wow-duration="1s"
-          data-wow-delay="0.2s"
-        >
-          <div className="cs-vertical_middle">
-            <div className="cs-vertical_middle_in">
-              <div
-                className="cs-section_heading cs-style2"
-                style={{ textAlign: "left" }}
-              >
-                <div className="cs-section_subtitle cs-primary_font cs-medium cs-accent_color">
-                  Testimonials{" "}
-                  <span style={{ color: "#c8102e" }}>
-                    <strong> 2025</strong>
-                  </span>
-                </div>
-                <h2 className="cs-section_title cs-extra_bold">
-                  Celebrating the <br />
-                  <span
-                    className="cs-extra_bold cs-accent_color"
-                    style={{ color: "#c8102e" }}
+    <div className="row align-items-center">
+      <div className="col-lg-5">
+        <TestimonialHeading year="2025" />
+      </div>
+
+      <div className="col-lg-7">
+        <div className="bfa-t-panel">
+          <Slider {...sliderSettings} ref={sliderRef}>
+            {[...testimonials].reverse().map((testimonial, index) => {
+              const isExpanded = expandedIndexes.includes(index);
+              const plainText = testimonial.text.replace(/<[^>]+>/g, "");
+              const shouldTruncate = plainText.length > 220;
+              const shortText = plainText.slice(0, 220) + "...";
+
+              return (
+                <div key={testimonial.id}>
+                  <TestimonialSlide
+                    image={testimonial.image}
+                    name={testimonial.name}
+                    designation={testimonial.designation}
+                    canExpand={shouldTruncate}
+                    expanded={isExpanded}
+                    onToggle={() => toggleExpand(index)}
                   >
-                    experiences
-                  </span>
-                </h2>
-                <h2 className="cs-section_title cs-extra_bold">
-                  of our guests
-                </h2>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Section with Slider */}
-        <div
-          className="col-lg-7 wow fadeIn"
-          data-wow-duration="1s"
-          data-wow-delay="0.3s"
-        >
-          <div className="cs-shape_bg cs-style1">
-            <div className="cs-height_100 cs-height_lg_10"></div>
-            <Slider {...sliderSettings} ref={sliderRef} className="cs-slider">
-              {[...testimonials].reverse().map((testimonial, index) => {
-                const isExpanded = expandedIndexes.includes(index);
-                const plainText = testimonial.text.replace(/<[^>]+>/g, "");
-                const shouldTruncate = plainText.length > 220;
-                const shortText = plainText.slice(0, 220) + "...";
-
-                return (
-                  <div className="cs-slide" key={index}>
-                    <div
-                      className="cs-testimonial cs-style1"
-                      style={{ textAlign: "left" }}
-                    >
-                      <div
-                        className="cs-testimonial_icon cs-accent_color"
-                        style={{ rotate: "180deg" }}
-                      >
-                        <i className="fas fa-quote-left"></i>
-                      </div>
-                      <div className="cs-testimonial_info">
-                        <div className="cs-testimonial_avatar">
-                          <img
-                            src={testimonial.image}
-                            alt={`Testimonial ${index + 1}`}
-                            loading="lazy"
-                          />
-                        </div>
-                        <div className="cs-testimonial_meta">
-                          <h3 className="cs-testimonial_avatar_name">
-                            {testimonial.name}
-                          </h3>
-                          <div className="cs-testimonial_avatar_designation">
-                            {testimonial.designation}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Text with Read More */}
-                      <div
-                        className="cs-testimonial_text"
-                        style={{
-                          textDecoration: "none",
-                          textTransform: "none",
-                          position: "relative",
-                        }}
-                      >
-                        <div
-                          dangerouslySetInnerHTML={{
-                            __html: isExpanded
-                              ? testimonial.text
-                              : shouldTruncate
-                              ? shortText
-                              : testimonial.text,
-                          }}
-                        ></div>
-
-                        {shouldTruncate && (
-                          <button
-                            className="read-more-btn"
-                            onClick={() => toggleExpand(index)}
-                            style={{
-                              color: "#c8102e",
-                              background: "none",
-                              border: "none",
-                              fontWeight: "600",
-                              padding: "0",
-                              marginTop: "6px",
-                              cursor: "pointer",
-                            }}
-                          >
-                            {isExpanded ? "Read Less" : "Read More"}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </Slider>
-
-            {/* Custom arrows */}
-            <div className="cs-slider_arrows cs-style1 cs-type6 cs-center">
-              <div
-                className="cs-left_arrow cs-center cs-accent_color_2 slick-arrow"
-                onClick={() => sliderRef.current.slickPrev()}
-              >
-                <i className="fas fa-angle-left" />
-              </div>
-              <div
-                className="cs-right_arrow cs-center cs-accent_color_2 slick-arrow"
-                onClick={() => sliderRef.current.slickNext()}
-              >
-                <i className="fas fa-angle-right" />
-              </div>
-            </div>
-          </div>
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: isExpanded
+                          ? testimonial.text
+                          : shouldTruncate
+                          ? shortText
+                          : testimonial.text,
+                      }}
+                    />
+                  </TestimonialSlide>
+                </div>
+              );
+            })}
+          </Slider>
+          <TestimonialArrows
+            onPrev={() => sliderRef.current?.slickPrev()}
+            onNext={() => sliderRef.current?.slickNext()}
+          />
         </div>
       </div>
     </div>

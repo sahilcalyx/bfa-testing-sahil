@@ -4,7 +4,7 @@ import DownloadAppSection from "../Components/DownloadAppSection";
 
 const DownloadApp = () => {
   return (
-    <div className="bfa-royal-2027">
+    <div className="bfa-royal-2027 bfa-goudy font-manrope bfa-download-page">
       <Helmet>
         <title>Download the BFA App | Brit FinTech Awards 2026</title>
         <meta

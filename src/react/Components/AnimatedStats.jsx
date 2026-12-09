@@ -1,6 +1,48 @@
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 
+const Counter = ({ endValue, duration, isVisible, plus = "" }) => {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce) {
+      setValue(endValue);
+      return;
+    }
+
+    let start = 0;
+    const steps = Math.max(duration, 0.4) * 60;
+    const increment = endValue / steps;
+    let frame;
+
+    const tick = () => {
+      start += increment;
+      if (start >= endValue) {
+        setValue(endValue);
+        return;
+      }
+      setValue(Math.floor(start));
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [endValue, duration, isVisible]);
+
+  return (
+    <StatNumber>
+      {value}
+      {plus ? <Plus>{plus}</Plus> : null}
+    </StatNumber>
+  );
+};
+
 const AnimatedStats = ({ stats }) => {
   const [visibleIndexes, setVisibleIndexes] = useState([]);
   const statsRefs = useRef([]);
@@ -9,219 +51,238 @@ const AnimatedStats = ({ stats }) => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const index = parseInt(entry.target.dataset.index);
-          if (entry.isIntersecting) {
-            setVisibleIndexes((prev) => [...new Set([...prev, index])]);
-          }
+          if (!entry.isIntersecting) return;
+          const index = parseInt(entry.target.dataset.index, 10);
+          setVisibleIndexes((prev) =>
+            prev.includes(index) ? prev : [...prev, index]
+          );
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.35 }
     );
 
     statsRefs.current.forEach((ref) => {
       if (ref) observer.observe(ref);
     });
 
-    return () => {
-      statsRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
-  }, []);
-
-  const Counter = ({ endValue, duration, isVisible, plus = "" }) => {
-    const [value, setValue] = useState(0);
-
-    useEffect(() => {
-      if (!isVisible) {
-        setValue(0);
-        return;
-      }
-
-      let start = 0;
-      const increment = endValue / (duration * 100);
-      const interval = 10;
-
-      const timer = setInterval(() => {
-        start += increment;
-        if (start >= endValue) {
-          setValue(endValue);
-          clearInterval(timer);
-        } else {
-          setValue(Math.floor(start));
-        }
-      }, interval);
-
-      return () => clearInterval(timer);
-    }, [endValue, duration, isVisible]);
-
-    return (
-      <StatNumber>
-        {value}
-        {plus}
-      </StatNumber>
-    );
-  };
+    return () => observer.disconnect();
+  }, [stats]);
 
   return (
-    <StatsContainer>
-      {stats.map((stat, index) => (
-        <StatCard
-          key={index}
-          data-index={index}
-          ref={(el) => (statsRefs.current[index] = el)}
-          $isVisible={visibleIndexes.includes(index)}
-        >
-          <StatContent>
-            <StatValueWrapper>
-              <Counter
-                endValue={stat.endValue}
-                duration={stat.duration}
-                isVisible={visibleIndexes.includes(index)}
-                plus={stat.plus}
-              />
-            </StatValueWrapper>
-            <StatTitle>{stat.title}</StatTitle>
-          </StatContent>
-        </StatCard>
-      ))}
-    </StatsContainer>
+    <StatsBand aria-label="Event figures">
+      <StatsRow>
+        {stats.map((stat, index) => {
+          const shown = visibleIndexes.includes(index);
+          return (
+            <StatItem
+              key={`${stat.title}-${index}`}
+              data-index={index}
+              ref={(el) => {
+                statsRefs.current[index] = el;
+              }}
+              $isVisible={shown}
+              $index={index}
+            >
+              <StatValue>
+                <Counter
+                  endValue={stat.endValue}
+                  duration={stat.duration}
+                  isVisible={shown}
+                  plus={stat.plus}
+                />
+              </StatValue>
+              <StatRule aria-hidden="true" />
+              <StatTitle>{stat.title}</StatTitle>
+            </StatItem>
+          );
+        })}
+      </StatsRow>
+    </StatsBand>
   );
 };
 
-// Styled Components
-const StatsContainer = styled.div`
+const StatsBand = styled.section`
+  position: relative;
+  background:
+    radial-gradient(
+      52% 90% at 50% 50%,
+      rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.14),
+      transparent 68%
+    ),
+    var(--bfa-navy, #0e103d);
+  color: var(--bfa-gold-pale, #fffceb);
+  padding: 64px 28px;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.15) 8%,
+      var(--bfa-gold-mid, #e0b45a) 28%,
+      var(--bfa-gold-light, #faf5a9) 50%,
+      var(--bfa-gold-mid, #e0b45a) 72%,
+      rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.15) 92%,
+      transparent 100%
+    );
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    padding: 48px 20px;
+  }
+`;
+
+const StatsRow = styled.div`
   display: flex;
   justify-content: center;
   align-items: stretch;
-  flex-wrap: wrap;
-  gap: 40px;
-  padding: 40px 20px;
-  background-color: #ffffff;
-  max-width: 1400px;
+  max-width: 1080px;
   margin: 0 auto;
 
-  @media (max-width: 1024px) {
-    gap: 30px;
-  }
-
-  @media (max-width: 768px) {
-    gap: 20px;
-    padding: 60px 15px;
+  @media (max-width: 700px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
 `;
 
-const StatCard = styled.div`
-  background: #ffffff;
-  border-radius: 20px;
-  width: 100%;
-  max-width: 300px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  opacity: ${(props) => (props.$isVisible ? 1 : 0)};
-  transform: translateY(${(props) => (props.$isVisible ? 0 : "40px")});
+const StatItem = styled.div`
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.03);
-  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 36px;
+  position: relative;
+  opacity: ${(p) => (p.$isVisible ? 1 : 0)};
+  transform: translateY(${(p) => (p.$isVisible ? "0" : "18px")});
+  transition:
+    opacity 0.7s ease ${(p) => p.$index * 0.12}s,
+    transform 0.7s ease ${(p) => p.$index * 0.12}s;
 
-  /* Gradient Border Effect via Pseudo-element */
-  &::before {
+  &:not(:last-child)::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
     right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #c8102e, #680014);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s ease;
-    z-index: 2;
+    top: 14%;
+    bottom: 14%;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.75),
+      transparent
+    );
   }
 
-  &:hover {
-    transform: translateY(-15px);
-    box-shadow: 0 20px 40px rgba(200, 16, 46, 0.15); /* Colored shadow */
-    border-color: rgba(200, 16, 46, 0.1);
-  }
-
-  &:hover::before {
-    transform: scaleX(1);
-  }
-
-  @media (max-width: 1024px) {
+  @media (max-width: 700px) {
+    width: 100%;
     max-width: 280px;
+    padding: 22px 12px;
+
+    &:not(:last-child)::after {
+      top: auto;
+      right: 18%;
+      left: 18%;
+      bottom: 0;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.75),
+        transparent
+      );
+    }
   }
 
-  @media (max-width: 768px) {
-    max-width: 100%;
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 `;
 
-const StatContent = styled.div`
-  padding: 50px 30px 45px;
-  text-align: center;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
-
-  @media (max-width: 480px) {
-    padding: 35px 20px 30px;
-  }
-`;
-
-const StatValueWrapper = styled.div`
-  margin-bottom: 20px;
-  position: relative;
+const StatValue = styled.div`
+  line-height: 0.9;
 `;
 
 const StatNumber = styled.div`
-  font-family: 'Poppins', sans-serif;
-  font-size: 72px;
-  font-weight: bold;
-  background: linear-gradient(135deg, #c8102e 0%, #680014 100%);
+  font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+  font-weight: 700 !important;
+  font-synthesis: weight;
+  font-style: normal;
+  font-size: clamp(3.4rem, 6.4vw, 5.75rem);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  color: var(--bfa-gold-mid, #e0b45a);
+  background: linear-gradient(
+    180deg,
+    var(--bfa-gold-light, #faf5a9) 0%,
+    var(--bfa-gold-mid, #e0b45a) 48%,
+    var(--bfa-gold-deep, #9a6929) 100%
+  );
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
-  line-height: 1;
-  margin-bottom: 5px;
-  filter: drop-shadow(0 2px 4px rgba(200, 16, 46, 0.2));
+  -webkit-text-fill-color: transparent;
+`;
 
-  @media (max-width: 1024px) {
-    font-size: 64px;
-  }
+const Plus = styled.span`
+  font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+  font-weight: 700 !important;
+  font-synthesis: weight;
+  -webkit-text-fill-color: var(--bfa-gold-light, #faf5a9);
+  color: var(--bfa-gold-light, #faf5a9);
+  font-size: 0.62em;
+  margin-left: 0.04em;
+`;
 
-  @media (max-width: 768px) {
-    font-size: 56px;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 48px;
-  }
+const StatRule = styled.span`
+  display: block;
+  width: 36px;
+  height: 1px;
+  margin: 16px auto 14px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--bfa-gold-mid, #e0b45a),
+    transparent
+  );
 `;
 
 const StatTitle = styled.div`
-  font-family: 'Poppins', sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: #666666;
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-size: 0.78rem;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  color: rgba(var(--bfa-gold-pale-rgb, 255, 252, 235), 0.72);
+  line-height: 1.35;
   transition: color 0.3s ease;
 
-  ${StatCard}:hover & {
-    color: #c8102e;
+  ${StatItem}:hover & {
+    color: var(--bfa-gold-light, #faf5a9);
   }
 
   @media (max-width: 768px) {
-    font-size: 13px;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
   }
 `;
 

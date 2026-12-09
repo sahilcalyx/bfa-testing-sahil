@@ -3,11 +3,15 @@
 import React, { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/SplitText";
+import ThemeGoldenLines from "./ThemeGoldenLines";
 import "./GlobalConnectivitySection.css";
+
+const THEME_ART = "/assets/img/theme2027-asstes";
 
 gsap.registerPlugin(useGSAP, CustomEase, SplitText);
 
@@ -41,6 +45,7 @@ const PLAY_STORE_URL =
 
 const GlobalConnectivitySection = () => {
   const rootRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   const overlayRef = useRef(null);
   const kineticRef = useRef(null);
   const playedRef = useRef(false);
@@ -241,6 +246,17 @@ const GlobalConnectivitySection = () => {
       className={`bfa-app${settled ? " is-settled" : ""}`}
       aria-label="Brit FinTech Awards App"
     >
+      <div className="bfa-app__frame" aria-hidden="true">
+        <ThemeGoldenLines
+          className="bfa-app__lines"
+          origin="top"
+          cluster="start"
+          reduceMotion={!!reduceMotion}
+        />
+        <span className="bfa-app__strip">
+          <img src={`${THEME_ART}/double-golden-strip.svg`} alt="" />
+        </span>
+      </div>
       <div className="bfa-app__watermark" aria-hidden="true">
         <span>BFA26</span>
         <span>NETWORK</span>
@@ -294,13 +310,15 @@ const GlobalConnectivitySection = () => {
           <span className="bfa-app__badge">BFA26 Official Mobile App</span>
 
           <h2 className="bfa-app__title">
-            The Official Brit FinTech Awards <span>App</span>
+            The Official Brit
+            <br />
+            FinTech Awards App
           </h2>
 
           <p className="bfa-app__sub">
-            Your essential companion for Brit FinTech Awards 2026 in London—submit
-            nominations, network with leading fintech founders, schedule 1-on-1
-            meetings, access live keynote schedules, and celebrate industry excellence.
+            Your companion for Brit FinTech Awards 2026 in London. Nominate the
+            work that matters, meet the people in the room, and follow the night
+            from the first session to the final award.
           </p>
 
           <div className="bfa-app__actions">
@@ -310,25 +328,22 @@ const GlobalConnectivitySection = () => {
             </NavLink>
           </div>
 
-          <div className="bfa-app__chips">
-            <span className="bfa-app__chip">Nominate Fintechs</span>
-            <span className="bfa-app__chip">1-on-1 Networking</span>
-            <span className="bfa-app__chip">Live Event Agenda</span>
-            <span className="bfa-app__chip">Celebrate Winners</span>
-          </div>
+          <ul className="bfa-app__points">
+            <li>Nominate Fintechs</li>
+            <li>1-on-1 Networking</li>
+            <li>Live Event Agenda</li>
+            <li>Celebrate Winners</li>
+          </ul>
 
           <div className="bfa-app__download">
-            <div className="bfa-app__qr">
-              <p className="bfa-app__qr-label">Scan to Download</p>
-              <div className="bfa-app__qr-box">
-                <img
-                  src="/assets/img/download-app-qr.png"
-                  alt="QR code to download the BFA App"
-                />
-              </div>
+            <div className="bfa-app__qr-box">
+              <img
+                src="/assets/img/download-app-qr.png"
+                alt="QR code to download the BFA App"
+              />
             </div>
-
             <div className="bfa-app__stores">
+              <p className="bfa-app__qr-label">Scan to download</p>
               <a
                 href={APP_STORE_URL}
                 className="bfa-app__store"

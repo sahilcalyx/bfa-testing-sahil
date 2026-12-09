@@ -1,6 +1,18 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Trophy, Pencil, Ticket, Users, MessageSquare, Bell } from "lucide-react";
+import {
+  Trophy,
+  Pencil,
+  Ticket,
+  Users,
+  MessageSquare,
+  Bell,
+  IdCard,
+  MessageCircle,
+  CalendarCheck,
+  BellRing,
+  ClipboardPen,
+} from "lucide-react";
 import DownloadCTASection from "./DownloadCTASection";
 
 const DownloadAppSection = () => {
@@ -13,7 +25,7 @@ const DownloadAppSection = () => {
       {/* Phone Showcase */}
       <PhoneShowcase />
       {/* Download CTA */}
-      <DownloadCTASection />
+      <DownloadCTASection variant="2027" />
 
       <style>{downloadAppStyles}</style>
     </div>
@@ -35,7 +47,6 @@ const HeroIntro = () => {
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <span className="da-badge">NEW FOR BFA26</span>
               <h2 className="da-main-title">
                 The Official Brit FinTech Awards <span className="da-highlight">App</span>
               </h2>
@@ -158,7 +169,7 @@ const FeaturesSection = () => {
                 }}
                 whileHover={{
                   y: -8,
-                  boxShadow: "0 20px 60px rgba(200,16,46,0.15)",
+                  boxShadow: "0 20px 48px rgba(154, 105, 41, 0.18)",
                 }}
               >
                 <div className="da-feature-header">
@@ -174,6 +185,39 @@ const FeaturesSection = () => {
     </section>
   );
 };
+
+const eveningPoints = [
+  {
+    icon: IdCard,
+    title: "Digital ID",
+    text: "Your pass for the event day",
+  },
+  {
+    icon: MessageCircle,
+    title: "Attendee chat",
+    text: "One-to-one messages on the night",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Meetings",
+    text: "Book and schedule them in the app",
+  },
+  {
+    icon: BellRing,
+    title: "Live alerts",
+    text: "Updates through the evening",
+  },
+  {
+    icon: ClipboardPen,
+    title: "Feedback",
+    text: "On the app and the night",
+  },
+  {
+    icon: Users,
+    title: "Who's here",
+    text: "Speakers and sponsors",
+  },
+];
 
 /* ─── Phone Showcase (parallax-like) ─── */
 const PhoneShowcase = () => {
@@ -214,64 +258,36 @@ const PhoneShowcase = () => {
                 and accessible.
               </p>
               <div className="da-checklist-grid">
-                <div className="da-checklist-col">
-                  <motion.div
-                    className="da-check-item"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                  >
-                    <span className="da-check-icon">✓</span>
-                    <span>Digital ID pass for the event day</span>
-                  </motion.div>
-                  <motion.div
-                    className="da-check-item"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.5 }}
-                  >
-                    <span className="da-check-icon">✓</span>
-                    <span>One-to-one chat with attendees</span>
-                  </motion.div>
-                  <motion.div
-                    className="da-check-item"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.6 }}
-                  >
-                    <span className="da-check-icon">✓</span>
-                    <span>Book & schedule meetings</span>
-                  </motion.div>
-                </div>
-                <div className="da-checklist-col">
-                  <motion.div
-                    className="da-check-item"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                  >
-                    <span className="da-check-icon">✓</span>
-                    <span>Instant event notifications</span>
-                  </motion.div>
-                  <motion.div
-                    className="da-check-item"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.5 }}
-                  >
-                    <span className="da-check-icon">✓</span>
-                    <span>Feedback for app & event</span>
-                  </motion.div>
-                  <motion.div
-                    className="da-check-item"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.6 }}
-                  >
-                    <span className="da-check-icon">✓</span>
-                    <span>Explore speakers & sponsors</span>
-                  </motion.div>
-                </div>
+                <svg className="da-icon-defs" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="da-icon-gradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0e103d" />
+                      <stop offset="46%" stopColor="#1d3f92" />
+                      <stop offset="54%" stopColor="#e0b45a" />
+                      <stop offset="100%" stopColor="#c9953a" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                {eveningPoints.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.div
+                      className="da-check-item"
+                      key={item.title}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : {}}
+                      transition={{ duration: 0.45, delay: 0.15 + index * 0.06 }}
+                    >
+                      <span className="da-check-icon" aria-hidden="true">
+                        <Icon size={22} strokeWidth={1.75} />
+                      </span>
+                      <span className="da-check-copy">
+                        <span className="da-check-label">{item.title}</span>
+                        <span className="da-check-text">{item.text}</span>
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           </div>
@@ -285,16 +301,35 @@ const PhoneShowcase = () => {
 
 /* ─── Styles ─── */
 const downloadAppStyles = `
+  .bfa-download-page .da-main-title,
+  .bfa-download-page .da-section-title,
+  .bfa-download-page .da-feature-title,
+  .bfa-download-page .da-main-title .da-highlight,
+  .bfa-download-page .da-section-title .da-highlight {
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+    font-synthesis: weight;
+  }
+
+  .bfa-download-page .da-badge,
+  .bfa-download-page .da-subtitle,
+  .bfa-download-page .da-section-subtitle,
+  .bfa-download-page .da-feature-desc,
+  .bfa-download-page .da-showcase-desc,
+  .bfa-download-page .da-check-item {
+    font-family: "Manrope", "Segoe UI", sans-serif !important;
+  }
+
   /* Hero Intro */
   .da-hero-intro {
     padding: 80px 0 60px;
-    background: #fff;
+    background: linear-gradient(180deg, var(--bfa-gold-pale, #fffceb) 0%, #ffffff 72%);
   }
 
   .da-badge {
     display: inline-block;
-    background: linear-gradient(135deg, #c8102e, #900b21);
-    color: #fff;
+    background: linear-gradient(135deg, var(--bfa-gold-light, #faf5a9) 0%, var(--bfa-gold-mid, #e0b45a) 48%, var(--bfa-gold-deep, #9a6929) 100%);
+    color: var(--bfa-navy-deep, #090a11);
+    font-family: "Manrope", "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -305,24 +340,25 @@ const downloadAppStyles = `
   }
 
   .da-main-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 42px;
-    font-weight: 800;
-    color: #1a1a2e;
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--bfa-navy, #0e103d);
     line-height: 1.15;
     margin-bottom: 20px;
   }
 
   .da-highlight {
-    background: linear-gradient(135deg, #c8102e, #ff4d6d);
+    background: linear-gradient(135deg, var(--bfa-gold-deep, #9a6929), var(--bfa-gold-warm, #c9953a) 55%, var(--bfa-gold-mid, #e0b45a));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .da-subtitle {
+    font-family: "Manrope", "Segoe UI", sans-serif;
     font-size: 17px;
-    color: #555;
+    color: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.72);
     line-height: 1.7;
     max-width: 480px;
     margin-bottom: 30px;
@@ -345,19 +381,21 @@ const downloadAppStyles = `
   /* Phone Mockup */
   .da-phone-hero-wrap {
     position: relative;
-    padding: 40px 0;
+    padding: 28px 0 48px;
   }
 
-  .da-phone-hero-wrap::before {
-    content: '';
+  .da-phone-hero-wrap::before,
+  .da-showcase-img-wrap::before {
+    content: "";
     position: absolute;
-    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    width: 320px;
-    height: 320px;
-    background: radial-gradient(circle, rgba(200, 16, 46, 0.15) 0%, rgba(200, 16, 46, 0) 70%);
+    bottom: 10px;
     z-index: 1;
+    width: min(280px, 78%);
+    height: 42px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(9, 10, 17, 0.42) 0%, rgba(14, 16, 61, 0.22) 38%, rgba(14, 16, 61, 0.06) 62%, rgba(14, 16, 61, 0) 74%);
+    filter: blur(2px);
     pointer-events: none;
   }
 
@@ -368,7 +406,9 @@ const downloadAppStyles = `
     object-fit: contain;
     margin: 0 auto;
     display: block;
-    filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.2));
+    filter:
+      drop-shadow(10px 16px 10px rgba(14, 16, 61, 0.16))
+      drop-shadow(0 28px 28px rgba(14, 16, 61, 0.2));
     position: relative;
     z-index: 2;
   }
@@ -376,7 +416,7 @@ const downloadAppStyles = `
   .da-phone-mockup {
     width: 280px;
     height: 560px;
-    background: #1a1a2e;
+    background: var(--bfa-navy, #0e103d);
     border-radius: 36px;
     padding: 12px;
     margin: 0 auto;
@@ -394,7 +434,7 @@ const downloadAppStyles = `
   }
 
   .da-screen-header {
-    background: linear-gradient(135deg, #c8102e, #900b21);
+    background: linear-gradient(135deg, var(--bfa-navy, #0e103d), var(--bfa-navy-deep, #090a11));
     padding: 30px 20px 20px;
     display: flex;
     align-items: center;
@@ -412,7 +452,7 @@ const downloadAppStyles = `
     color: #fff;
     font-weight: 700;
     font-size: 18px;
-    font-family: 'Poppins', sans-serif;
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
   }
 
   .da-screen-content {
@@ -440,8 +480,8 @@ const downloadAppStyles = `
   .da-screen-card strong {
     display: block;
     font-size: 14px;
-    color: #1a1a2e;
-    font-family: 'Poppins', sans-serif;
+    color: var(--bfa-navy, #0e103d);
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
   }
 
   .da-screen-card p {
@@ -453,21 +493,23 @@ const downloadAppStyles = `
   /* Features Section */
   .da-features {
     padding: 80px 0;
-    background: #f8f9fb;
+    background: #f6f5fb;
   }
 
   .da-section-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 36px;
-    font-weight: 800;
-    color: #1a1a2e;
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--bfa-navy, #0e103d);
     margin-bottom: 15px;
     text-align: center;
+    line-height: 1.2;
   }
 
   .da-section-subtitle {
+    font-family: "Manrope", "Segoe UI", sans-serif;
     font-size: 17px;
-    color: #666;
+    color: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.68);
     margin-bottom: 50px;
     max-width: 550px;
     margin-left: auto;
@@ -484,8 +526,8 @@ const downloadAppStyles = `
     border-radius: 20px;
     padding: 36px 28px;
     margin-bottom: 24px;
-    border: 1px solid rgba(0,0,0,0.04);
-    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    border: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.35);
+    box-shadow: 0 4px 24px rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.05);
     transition: all 0.4s ease;
     cursor: default;
   }
@@ -498,7 +540,7 @@ const downloadAppStyles = `
   }
 
   .da-feature-icon-wrap {
-    color: #c8102e;
+    color: var(--bfa-gold-deep, #9a6929);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -511,16 +553,18 @@ const downloadAppStyles = `
   }
 
   .da-feature-title {
-    font-family: 'Poppins', sans-serif;
-    font-size: 20px;
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 22px;
     font-weight: 700;
-    color: #1a1a2e;
+    color: var(--bfa-navy, #0e103d);
     margin: 0;
+    line-height: 1.25;
   }
 
   .da-feature-desc {
+    font-family: "Manrope", "Segoe UI", sans-serif;
     font-size: 15px;
-    color: #666;
+    color: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.7);
     line-height: 1.6;
     margin: 0;
   }
@@ -536,19 +580,12 @@ const downloadAppStyles = `
     max-width: 420px;
     width: 100%;
     margin: 0 auto;
+    padding-bottom: 28px;
   }
 
   .da-showcase-img-wrap::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 340px;
-    height: 340px;
-    background: radial-gradient(circle, rgba(200, 16, 46, 0.12) 0%, rgba(200, 16, 46, 0) 70%);
-    z-index: 1;
-    pointer-events: none;
+    bottom: 8px;
+    width: min(220px, 70%);
   }
 
   .da-showcase-phone-img {
@@ -558,7 +595,9 @@ const downloadAppStyles = `
     height: auto;
     display: block;
     object-fit: contain;
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.18));
+    filter:
+      drop-shadow(12px 18px 12px rgba(14, 16, 61, 0.18))
+      drop-shadow(0 34px 32px rgba(14, 16, 61, 0.22));
     position: relative;
     z-index: 2;
   }
@@ -572,7 +611,7 @@ const downloadAppStyles = `
   }
 
   .da-showcase-phone-front {
-    background: #1a1a2e;
+    background: var(--bfa-navy, #0e103d);
     top: 0;
     right: 0;
     z-index: 2;
@@ -595,12 +634,12 @@ const downloadAppStyles = `
   }
 
   .da-sp-topbar {
-    background: linear-gradient(135deg, #c8102e, #900b21);
-    color: #fff;
+    background: linear-gradient(135deg, var(--bfa-navy, #0e103d), var(--bfa-navy-deep, #090a11));
+    color: var(--bfa-gold-pale, #fffceb);
     font-weight: 700;
     font-size: 14px;
     padding: 20px 16px 14px;
-    font-family: 'Poppins', sans-serif;
+    font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
   }
 
   .da-sp-timeline {
@@ -621,7 +660,7 @@ const downloadAppStyles = `
   }
 
   .da-sp-event-active {
-    background: linear-gradient(135deg, #c8102e, #d42e4a);
+    background: linear-gradient(135deg, var(--bfa-navy, #0e103d), #1a275c);
     border-color: transparent;
   }
 
@@ -633,9 +672,9 @@ const downloadAppStyles = `
   .da-sp-time {
     font-size: 11px;
     font-weight: 700;
-    color: #c8102e;
+    color: var(--bfa-gold-deep, #9a6929);
     white-space: nowrap;
-    font-family: 'Poppins', sans-serif;
+    font-family: "Manrope", "Segoe UI", sans-serif;
   }
 
   .da-sp-label {
@@ -664,7 +703,7 @@ const downloadAppStyles = `
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #c8102e, #ff6b81);
+    background: linear-gradient(135deg, var(--bfa-gold-deep, #9a6929), var(--bfa-gold-mid, #e0b45a));
     flex-shrink: 0;
   }
 
@@ -672,7 +711,8 @@ const downloadAppStyles = `
     font-size: 13px;
     font-weight: 600;
     color: #333;
-    font-family: 'Poppins', sans-serif;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    color: var(--bfa-navy, #0e103d);
   }
 
   .da-showcase-text {
@@ -684,8 +724,9 @@ const downloadAppStyles = `
   }
 
   .da-showcase-desc {
+    font-family: "Manrope", "Segoe UI", sans-serif;
     font-size: 16px;
-    color: #555;
+    color: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.72);
     line-height: 1.7;
     margin-bottom: 30px;
   }
@@ -693,36 +734,84 @@ const downloadAppStyles = `
   .da-checklist-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px 30px;
-    margin-top: 25px;
+    gap: 14px;
+    margin-top: 4px;
   }
 
-  .da-checklist-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .da-icon-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
   }
 
   .da-check-item {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 12px;
-    font-size: 15px;
-    color: #333;
+    gap: 14px;
+    min-height: 84px;
+    padding: 14px 16px;
+    text-align: left;
+    background: linear-gradient(145deg, #ffffff 0%, #f4f6fb 58%, #fffceb 100%);
+    border: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.55);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.06);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .da-check-item:hover {
+    border-color: var(--bfa-gold-mid, #e0b45a);
+    box-shadow: 0 14px 28px rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.12);
+    transform: translateY(-2px);
   }
 
   .da-check-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #c8102e, #ff4d6d);
-    color: #fff;
+    width: auto;
+    height: auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: 700;
     flex-shrink: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--bfa-navy, #0e103d);
+  }
+
+  .da-check-icon svg {
+    display: block;
+  }
+
+  .da-check-icon svg,
+  .da-check-icon svg * {
+    stroke: url(#da-icon-gradient) !important;
+  }
+
+  .da-check-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .da-check-label {
+    font-family: "Manrope", "Segoe UI", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0;
+    line-height: 1.25 !important;
+    text-transform: none;
+    color: var(--bfa-navy, #0e103d);
+  }
+
+  .da-check-text {
+    font-family: "Manrope", "Segoe UI", sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.68);
   }
 
   /* Download CTA styles moved to DownloadCTASection.jsx */
@@ -730,11 +819,11 @@ const downloadAppStyles = `
   /* Responsive */
   @media (max-width: 991px) {
     .da-main-title {
-      font-size: 32px;
+      font-size: 42px;
     }
 
     .da-section-title {
-      font-size: 28px;
+      font-size: 36px;
     }
 
     .da-hero-intro {
@@ -803,11 +892,11 @@ const downloadAppStyles = `
     }
 
     .da-main-title {
-      font-size: 28px;
+      font-size: 36px;
     }
 
     .da-section-title {
-      font-size: 24px;
+      font-size: 32px;
     }
 
     .da-features {
@@ -833,7 +922,11 @@ const downloadAppStyles = `
 
     .da-checklist-grid {
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 10px;
+    }
+
+    .da-check-item {
+      min-height: 0;
     }
 
     .da-showcase-img-wrap {

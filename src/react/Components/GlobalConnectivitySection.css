@@ -1,15 +1,31 @@
-@import url("https://fonts.cdnfonts.com/css/longsile");
-@import url("https://fonts.cdnfonts.com/css/thegoodmonolith");
-@import url("https://fonts.cdnfonts.com/css/pp-neue-montreal");
+/* App section — 2027 theme: Goudy headings, Manrope UI, navy + gold */
 
 .bfa-app {
+  --bfa-display: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif;
+  --bfa-sans: "Manrope", "Segoe UI", sans-serif;
+  --bfa-cream: var(--bfa-gold-pale, #fffceb);
+  --bfa-gold: var(--bfa-gold-mid, #e0b45a);
+  --bfa-gold-soft: var(--bfa-gold-light, #faf5a9);
   position: relative;
   overflow: hidden;
-  background: #050505;
-  color: #fff;
+  background:
+    radial-gradient(80% 70% at 78% 0%, rgba(36, 58, 130, 0.35), transparent 58%),
+    linear-gradient(90deg, #0e103d 0%, #10164a 46%, #0b1024 100%);
+  color: var(--bfa-cream);
   padding: 4.5rem 0 4rem;
   min-height: min(92vh, 900px);
-  font-family: "PP Neue Montreal", "Segoe UI", sans-serif;
+  font-family: var(--bfa-sans);
+  border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45);
+  border-bottom: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45);
+}
+
+.bfa-app,
+.bfa-app p,
+.bfa-app a,
+.bfa-app span,
+.bfa-app button,
+.bfa-app div {
+  font-family: var(--bfa-sans) !important;
 }
 
 .bfa-app *,
@@ -27,22 +43,74 @@
   justify-content: center;
   gap: 0.1em;
   pointer-events: none;
-  opacity: 0.12;
+  opacity: 0.028;
   overflow: hidden;
 }
 
-.bfa-app__watermark span {
+.bfa-app .bfa-app__watermark span {
   display: block;
   white-space: nowrap;
   text-align: center;
+  font-family: var(--bfa-display) !important;
   font-size: clamp(4rem, 16vw, 11rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  font-synthesis: weight;
+  letter-spacing: 0;
   line-height: 0.9;
-  color: #c8102e;
+  color: var(--bfa-gold);
   text-transform: uppercase;
   user-select: none;
-  font-family: "Longsile", "Syne", sans-serif;
+}
+
+/* Gold line cluster and diagonal ribbon — same frame as the offers band */
+.bfa-app__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bfa-app__frame img {
+  display: block;
+  max-width: none;
+}
+
+.bfa-app__lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: min(760px, 58vw);
+  height: min(340px, 42vh);
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.58;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.7) 38%, rgba(0, 0, 0, 0.28) 68%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.7) 38%, rgba(0, 0, 0, 0.28) 68%, transparent 100%);
+}
+
+.bfa-app__strip {
+  position: absolute;
+  top: 0;
+  right: -6%;
+  display: block;
+  width: min(580px, 44vw);
+  height: min(340px, 42%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.bfa-app__strip img {
+  position: absolute;
+  top: -2%;
+  right: -28%;
+  display: block;
+  width: 108%;
+  max-width: none;
+  height: auto;
+  transform: rotate(180deg);
+  transform-origin: center;
 }
 
 .bfa-app__glow {
@@ -50,9 +118,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 70% 45%, rgba(200, 16, 46, 0.28), transparent 50%),
-    radial-gradient(ellipse at 15% 20%, rgba(232, 36, 62, 0.14), transparent 40%);
+  background: radial-gradient(80% 70% at 78% 0%, rgba(36, 58, 130, 0.22), transparent 58%);
 }
 
 /* Kinetic overlay — plays once, then hides */
@@ -73,10 +139,11 @@
 
 .bfa-app__float {
   position: absolute;
-  color: rgba(232, 36, 62, 0.85);
-  font-family: "TheGoodMonolith", monospace;
+  color: var(--bfa-gold-soft);
+  font-family: var(--bfa-sans) !important;
   font-size: 0.72rem;
-  letter-spacing: 0.15em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -97,21 +164,28 @@
   overflow: visible;
 }
 
+.bfa-app .bfa-app__word,
+.bfa-app .bfa-app__word .char,
+.bfa-app .bfa-app__word .char-inner {
+  font-family: var(--bfa-display) !important;
+}
+
 .bfa-app__word {
   position: relative;
-  font-family: "Longsile", "Syne", sans-serif;
   font-size: clamp(2.6rem, 9.5vw, 8rem);
-  font-weight: normal;
+  font-weight: 400;
+  font-synthesis: none;
   text-transform: uppercase;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #e8243e;
   letter-spacing: 0.02em;
   visibility: hidden;
-  text-shadow: 0 0 40px rgba(200, 16, 46, 0.28);
   white-space: nowrap;
+  color: var(--bfa-gold-soft);
+  -webkit-text-fill-color: var(--bfa-gold-soft);
+  text-shadow: 0 0 40px rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.28);
 }
 
 .bfa-app .char {
@@ -129,7 +203,7 @@
   right: -0.02em;
   width: 1px;
   height: 68%;
-  background: rgba(200, 16, 46, 0.35);
+  background: rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.4);
   pointer-events: none;
 }
 
@@ -167,11 +241,11 @@
   font-size: clamp(2.8rem, 9vh, 8.5rem);
   line-height: 0.8;
   font-weight: 700;
-  font-family: "PP Neue Montreal", sans-serif;
-  color: #fff;
-  opacity: 0.04;
+  font-family: var(--bfa-sans) !important;
+  color: var(--bfa-gold-soft);
+  opacity: 0.06;
   user-select: none;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
 }
 
 /* Two-column layout */
@@ -192,128 +266,175 @@
   max-width: 34rem;
 }
 
-/* Signature BFA Red Theme Badge */
 .bfa-app__badge {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
   margin-bottom: 1rem;
-  padding: 0.45rem 1.15rem;
-  border-radius: 50px;
-  background: linear-gradient(90deg, #c8102e 0%, #7a0016 100%);
-  border: 1px solid rgba(200, 16, 46, 0.4);
-  color: #fff;
-  font-size: 0.68rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bfa-gold-soft);
+  font-family: var(--bfa-sans) !important;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  box-shadow: 0 4px 15px rgba(200, 16, 46, 0.25);
+}
+
+.bfa-app__badge::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--bfa-gold);
+}
+
+.bfa-app .bfa-app__title,
+.bfa-app .bfa-app__title span {
+  font-family: var(--bfa-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  background-image: linear-gradient(
+    90deg,
+    #fffceb 0%,
+    #faf5a9 42%,
+    #e0b45a 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
 }
 
 .bfa-app__title {
   margin: 0;
-  color: #fff;
-  font-size: clamp(1.85rem, 3.8vw, 3rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.bfa-app__title span {
-  background: linear-gradient(90deg, #c8102e 0%, #e8243e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(2.7rem, 5vw, 4.15rem);
+  line-height: 0.98;
 }
 
 .bfa-app__sub {
-  margin: 1rem 0 0;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.98rem;
-  line-height: 1.6;
+  margin: 1.25rem 0 0;
+  color: rgba(246, 241, 228, 0.86);
+  font-family: var(--bfa-sans) !important;
+  font-size: 1.15rem;
+  font-weight: 400 !important;
+  line-height: 1.65;
   max-width: 32rem;
 }
 
 .bfa-app__actions {
-  margin-top: 1.35rem;
+  margin-top: 1.65rem;
 }
 
-/* Signature BFA Red Theme CTA Button */
 .bfa-app__cta {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.8rem 1.75rem;
-  border-radius: 50px;
-  background: linear-gradient(90deg, #c8102e 0%, #680014 100%);
-  border: 1px solid rgba(200, 16, 46, 0.5);
-  color: #fff;
-  font-size: 0.88rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #faf5a9 0%, #e0b45a 46%, #9a6929 100%);
+  border: 1px solid #9a6929;
+  color: #090a11 !important;
+  font-family: var(--bfa-sans) !important;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 4px 18px rgba(200, 16, 46, 0.35);
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 18px rgba(154, 105, 41, 0.35);
+  transition: background 0.35s ease, color 0.35s ease, gap 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
   cursor: pointer;
 }
 
+.bfa-app__cta svg {
+  color: #090a11;
+  stroke: #090a11;
+}
+
 .bfa-app__cta:hover {
-  background: linear-gradient(90deg, #680014 0%, #c8102e 100%);
+  background: linear-gradient(135deg, #fffceb 0%, #faf5a9 40%, #c9953a 100%);
+  border-color: #c9953a;
+  color: #090a11 !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(200, 16, 46, 0.5);
-  border-color: #e8243e;
-  color: #fff;
+  box-shadow: 0 12px 26px rgba(154, 105, 41, 0.4), 0 0 18px rgba(250, 245, 169, 0.35);
+  gap: 0.85rem;
 }
 
-.bfa-app__chips {
+.bfa-app__points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  max-width: 32rem;
+}
+
+.bfa-app__points li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1.25rem;
-}
-
-.bfa-app__chip {
-  display: inline-flex;
   align-items: center;
-  padding: 0.38rem 0.85rem;
-  border-radius: 50px;
-  border: 1px solid rgba(200, 16, 46, 0.3);
-  background: rgba(200, 16, 46, 0.08);
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.7rem;
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(16, 22, 74, 0.96), rgba(11, 16, 36, 0.96)) padding-box,
+    linear-gradient(135deg, #fffceb 0%, #e0b45a 52%, #9a6929 100%) border-box;
+  color: var(--bfa-gold-soft);
+  font-family: var(--bfa-sans) !important;
+  font-size: 0.84rem;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-align: center;
   text-transform: uppercase;
 }
 
 .bfa-app__download {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 1.25rem 1.75rem;
-  margin-top: 1.85rem;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  max-width: 32rem;
+  border: 0;
+  background: none;
 }
 
 .bfa-app__qr-label {
-  margin: 0 0 0.55rem;
-  font-size: 0.7rem;
+  margin: 0 0 0.35rem;
+  width: 100%;
+  font-family: var(--bfa-sans) !important;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: var(--bfa-gold);
+  text-align: center;
 }
 
 .bfa-app__qr-box {
   display: inline-flex;
-  padding: 0.7rem;
-  border-radius: 0.9rem;
-  background: #fff;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  padding: 0.4rem;
+  border-radius: 12px;
+  background: #fffceb;
+  border: 0;
+  box-shadow: none;
 }
 
 .bfa-app__qr-box img {
-  width: 120px;
-  height: 120px;
+  width: 96px;
+  height: 96px;
   display: block;
   object-fit: contain;
 }
@@ -321,11 +442,15 @@
 .bfa-app__stores {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  align-items: stretch;
+  justify-content: center;
+  width: 156px;
+  gap: 0.4rem;
 }
 
 .bfa-app__store {
-  display: inline-block;
+  display: block;
+  width: 100%;
   line-height: 0;
   transition: transform 0.25s ease;
 }
@@ -335,9 +460,11 @@
 }
 
 .bfa-app__store img {
+  width: 100%;
   height: 46px;
-  width: auto;
   display: block;
+  object-fit: contain;
+  object-position: center;
 }
 
 .bfa-app__phone {
@@ -351,13 +478,13 @@
 .bfa-app__phone-glow {
   position: absolute;
   left: 50%;
-  top: 55%;
-  width: min(420px, 90%);
-  height: 180px;
+  top: 86%;
+  width: min(240px, 62%);
+  height: 36px;
   transform: translate(-50%, -50%);
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(200, 16, 46, 0.45), transparent 68%);
-  filter: blur(18px);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.85), transparent 72%);
+  filter: blur(8px);
   pointer-events: none;
   z-index: 0;
 }
@@ -368,7 +495,9 @@
   width: min(320px, 78%);
   height: auto;
   display: block;
-  filter: drop-shadow(0 40px 70px rgba(0, 0, 0, 0.65));
+  filter:
+    drop-shadow(0 16px 18px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 36px 48px rgba(0, 0, 0, 0.55));
 }
 
 .bfa-app.is-settled .bfa-app__phone-img {
@@ -403,25 +532,23 @@
     text-align: center;
   }
 
-  .bfa-app__sub {
+  .bfa-app__badge {
+    justify-content: center;
+  }
+
+  .bfa-app__sub,
+  .bfa-app__points,
+  .bfa-app__download {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .bfa-app__chips,
-  .bfa-app__download,
-  .bfa-app__stores {
-    justify-content: center;
+  .bfa-app__points {
+    justify-items: stretch;
   }
 
   .bfa-app__download {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .bfa-app__stores {
-    flex-direction: row;
-    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .bfa-app__phone {
@@ -436,9 +563,49 @@
   .bfa-app__float {
     font-size: 0.58rem;
   }
+
+  .bfa-app__lines {
+    width: min(420px, 62vw);
+    height: 230px;
+  }
+
+  .bfa-app__strip {
+    width: min(320px, 48vw);
+    height: 220px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .bfa-app__lines {
+    width: min(280px, 82vw);
+    height: 170px;
+  }
+
+  .bfa-app__strip {
+    width: 190px;
+    height: 150px;
+  }
 }
 
 @media screen and (max-width: 480px) {
+  .bfa-app__points {
+    grid-template-columns: 1fr;
+    max-width: 18rem;
+  }
+
+  .bfa-app__download {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bfa-app__qr-label {
+    text-align: center;
+  }
+
+  .bfa-app__stores {
+    align-items: center;
+  }
+
   .bfa-app__qr-box img {
     width: 108px;
     height: 108px;
