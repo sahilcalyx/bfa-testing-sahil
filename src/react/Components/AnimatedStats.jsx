@@ -43,7 +43,11 @@ const Counter = ({ endValue, duration, isVisible, plus = "" }) => {
   );
 };
 
-const AnimatedStats = ({ stats }) => {
+const AnimatedStats = ({
+  stats,
+  eyebrow = "BFA 2026",
+  title = "A Look Back at Our Third Edition in Numbers.",
+}) => {
   const [visibleIndexes, setVisibleIndexes] = useState([]);
   const statsRefs = useRef([]);
 
@@ -69,7 +73,13 @@ const AnimatedStats = ({ stats }) => {
   }, [stats]);
 
   return (
-    <StatsBand aria-label="Event figures">
+    <StatsBand aria-label={title || "Event figures"}>
+      {eyebrow || title ? (
+        <SectionHead>
+          {eyebrow ? <SectionKicker>{eyebrow}</SectionKicker> : null}
+          {title ? <SectionHeading>{title}</SectionHeading> : null}
+        </SectionHead>
+      ) : null}
       <StatsRow>
         {stats.map((stat, index) => {
           const shown = visibleIndexes.includes(index);
@@ -144,6 +154,35 @@ const StatsBand = styled.section`
   @media (max-width: 768px) {
     padding: 48px 20px;
   }
+`;
+
+const SectionHead = styled.header`
+  max-width: 760px;
+  margin: 0 auto 44px;
+  text-align: center;
+`;
+
+const SectionKicker = styled.p`
+  margin: 0 0 12px;
+  font-family: "Manrope", "Segoe UI", sans-serif !important;
+  font-size: 0.78rem;
+  font-weight: 700 !important;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bfa-gold-mid, #e0b45a);
+`;
+
+const SectionHeading = styled.h2`
+  margin: 0;
+  font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+  font-weight: 700 !important;
+  font-synthesis: weight;
+  font-style: normal;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--bfa-gold-pale, #fffceb);
 `;
 
 const StatsRow = styled.div`

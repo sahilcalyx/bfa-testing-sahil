@@ -336,10 +336,19 @@ Brit Fintech Awards 2026."
         {/* Compare B: <HeroFilmGate2026 /> */}
         {/* <HeroKineticStrip2026 /> */}
         {/* <WinnerBanner2026 /> */}
-        {/* <AnimatedStatsBeige stats={statsData} /> */}
-        <AnimatedStats stats={statsData} />  
+        
+        
         <WhoAttendsBfaTabsSection />
-       
+        <AnimatedStatsBeige
+          stats={statsData}
+          eyebrow="BFA 2026"
+          title="A Look Back at Our Third Edition in Numbers."
+        />
+        {/* <AnimatedStats
+          stats={statsData}
+          eyebrow="BFA 2026"
+          title="A Look Back at Our Third Edition in Numbers."
+        /> */}
         <BFA27Section />
         
        
