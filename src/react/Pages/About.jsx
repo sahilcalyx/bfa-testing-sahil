@@ -61,13 +61,67 @@ const About = () => {
         <div className="cs-height_90 cs-height_lg_80" />
 
         <div
-          className="cs-hero cs-style12 cs-type1 cs-center text-center  cs-parallax cs-hobble"
+          className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble about-banner-mobile-right"
 
           style={{
             backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
+              'url("../assets/img/bfa-2027-theme/about-banner-bg.webp")',
           }}
         >
+          <style>{`
+            @media (min-width: 768px) and (max-width: 1599px) {
+              .about-banner-mobile-right.cs-hero.cs-style12.cs-type1 {
+                background-color: #0d103a;
+                background-position: right center !important;
+                background-size: cover !important;
+              }
+            }
+            @media (max-width: 767px) {
+              .about-banner-mobile-right.cs-hero.cs-style12.cs-type1 {
+                height: 228px !important;
+                background-color: #0d103a !important;
+                background-repeat: no-repeat !important;
+                background-position: right top !important;
+                background-size: auto 96px !important;
+              }
+            }
+            @media (min-width: 1600px) {
+              .about-banner-mobile-right.cs-hero.cs-style12.cs-type1 {
+                background-color: #0d103a;
+                background-position: center center !important;
+                background-size: cover !important;
+              }
+            }
+            .about-banner-mobile-right .container {
+              position: relative;
+              z-index: 2;
+            }
+            .about-banner-mobile-scrim {
+              display: none;
+              position: absolute;
+              inset: 0;
+              z-index: 1;
+              pointer-events: none;
+            }
+            @media (max-width: 767px) {
+              .about-banner-mobile-right .about-banner-mobile-scrim {
+                display: none;
+              }
+            }
+            @media (min-width: 768px) and (max-width: 991px) {
+              .about-banner-mobile-right .about-banner-mobile-scrim {
+                display: block;
+                background: linear-gradient(
+                  90deg,
+                  #0d103a 0%,
+                  #0d103a 52%,
+                  rgba(13, 16, 58, 0.4) 64%,
+                  rgba(13, 16, 58, 0) 78%
+                );
+              }
+            }
+          `}</style>
+          <div className="about-banner-mobile-scrim" aria-hidden="true" />
           <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
             <div
               className="cs-hero_pattern_in cs-bg_parallax"

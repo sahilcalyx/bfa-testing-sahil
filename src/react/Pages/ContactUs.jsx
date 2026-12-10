@@ -4,6 +4,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { Helmet } from "react-helmet";
 import { NavLink } from "react-router-dom";
 import Swal from "sweetalert2";
+import AboutHeroBanner from "../Components/AboutHeroBanner";
 import DownloadCTASection from "../Components/DownloadCTASection";
 
 const SOCIAL_LINKS = [
@@ -377,52 +378,12 @@ const ContactUs = () => {
         />
       </Helmet>
 
-      {/* Original hero banner */}
+      {/* Header offset, then the shared 2027 hero */}
       <div className="cs-height_90 cs-height_lg_80" />
-      <div
-        className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble"
-        style={{
-          backgroundImage: 'url("../assets/img/event-conference/hero-img.jpg")',
-        }}
-      >
-        <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
-          <div className="cs-hero_pattern_in cs-bg_parallax" />
-        </div>
-        <div
-          className="container wow fadeInDown"
-          data-wow-duration="1s"
-          data-wow-delay="0.2s"
-          style={{
-            visibility: "visible",
-            animationDuration: "1s",
-            animationDelay: "0.2s",
-            animationName: "fadeInDown",
-          }}
-        >
-          <div className="cs-hero_text text-left">
-            <h1
-              className="cs-hero_title cs-extra_bold cs-white pb-3 mb-0"
-              style={{ marginTop: "40px !important" }}
-            >
-              Contact Us
-            </h1>
-            <p className="pb-0 mb-0 text-left text-white">
-              Let's Connect: Reach Out Today!
-            </p>
-            <div className="cs-height_10 cs-height_lg_0" />
-          </div>
-        </div>
-        <div
-          className="cs-hero_img cs-bg"
-          data-src="../assets/img/creative-agency/hero-img.jpg"
-          style={{
-            backgroundImage:
-              'url("../assets/img/creative-agency/hero-img.jpg")',
-          }}
-        >
-          <div className="cs-hero_img_circle" />
-        </div>
-      </div>
+      <AboutHeroBanner
+        title="Contact Us"
+        subtitle="Let's Connect: Reach Out Today!"
+      />
 
       {/* Contact section below banner */}
       <section id="contact" className="bg-[#f4f3f8] py-12 sm:py-16 lg:py-20">

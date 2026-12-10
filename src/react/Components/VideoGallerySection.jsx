@@ -1,5 +1,14 @@
 import React from "react";
+import { Helmet } from "react-helmet";
 import { NavLink } from "react-router-dom";
+
+const SECTION_BG = "/assets/img/bfa-2027-theme/hero-img-section.webp";
+
+if (typeof window !== "undefined") {
+  const preloadBg = new Image();
+  preloadBg.decoding = "async";
+  preloadBg.src = SECTION_BG;
+}
 
 const CTA_PRIMARY =
   "btn-pro-1 inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
@@ -25,15 +34,51 @@ const VideoGallerySection = ({
       : "col-lg-4";
 
   return (
-    <div
-      className="cs-gradient_bg_2 bfa-video-gallery-2027"
-      style={{
-        backgroundImage: 'url("../assets/img/event-conference/counter_bg2.png")',
-        backgroundPosition: "center center",
-        backgroundSize: "cover",
-      }}
-    >
+    <div className="cs-gradient_bg_2 bfa-video-gallery-2027">
+      <Helmet>
+        <link rel="preload" as="image" href={SECTION_BG} fetchpriority="high" />
+      </Helmet>
+      <img
+        className="bfa-vg-bg"
+        src={SECTION_BG}
+        alt=""
+        width={2400}
+        height={805}
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+      />
       <style>{`
+        .bfa-video-gallery-2027 {
+          position: relative;
+          overflow: hidden;
+          background: #0f1235 !important;
+        }
+        .bfa-video-gallery-2027 .bfa-vg-bg {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: fill;
+          object-position: center center;
+          pointer-events: none;
+          user-select: none;
+        }
+        .bfa-video-gallery-2027 > :not(.bfa-vg-bg) {
+          position: relative;
+          z-index: 1;
+        }
+        .bfa-video-gallery-2027 .bfa-vg-frame {
+          height: auto !important;
+          aspect-ratio: 16 / 7.5;
+          max-height: 400px;
+        }
+        .bfa-video-gallery-2027 .bfa-vg-frame iframe {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
         .bfa-video-gallery-2027,
         .bfa-video-gallery-2027 p,
         .bfa-video-gallery-2027 a,
@@ -155,13 +200,7 @@ const VideoGallerySection = ({
                 target="_blank"
                 rel="noreferrer"
               >
-                <div
-                  className="cs-post cs-style10 position-relative"
-                  style={{
-                    height: isSingle || isPair ? "auto" : "400px",
-                    aspectRatio: isSingle || isPair ? "16 / 9" : undefined,
-                  }}
-                >
+                <div className="cs-post cs-style10 position-relative bfa-vg-frame">
                   <iframe
                     width="100%"
                     height="100%"

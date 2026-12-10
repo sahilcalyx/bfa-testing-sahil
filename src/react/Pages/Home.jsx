@@ -11,6 +11,7 @@ import SponsorsSlider from "../Components/SliderBigBan/SponsorsSlider";
 import TestimonialsSlider from "../Components/TestimonialsSlider";
 import TestimonialSlider from "../Components/Testmonials/TestimonialSlider";
 import AnimatedStats from "../Components/AnimatedStats";
+import AnimatedStatsBeige from "../Components/AnimatedStatsBeige";
 import FlipBanner from "../Components/FlipBanner";
 import SponsorsSlider2025 from "../Components/SliderBigBan/SponsorsSlider2025";
 import DynamicSliderVideo from "../Components/SliderBigBan/DynamicSlider-1";
@@ -52,6 +53,7 @@ import EventHostSection from "./2026/host/EventHostSection";
 import EventSchedule2026 from "./2026/Schedule2026/EventSchedule2026";
 import Gallery2026 from "./2026/Gallery2026";
 import RegisterInterest2027Section from "../Components/RegisterInterest2027Section";
+import HeroFullscreenVideo from "../Components/HeroFullscreenVideo";
 
 // BFA27 promo variant toggle (see also SHOW_RI27_BAR in App.js)
 const SHOW_RI27_SECTION = true;
@@ -179,7 +181,7 @@ Volume – Everything Remittance Needs, in One Platform`,
   const navigate = useNavigate();
   const statsData = [
     {
-      endValue: 120,
+      endValue: 70,
       duration: 2,
       title: "Businesses ",
       plus: "+",
@@ -192,7 +194,7 @@ Volume – Everything Remittance Needs, in One Platform`,
       plus: "+",
       className: "before",
     },
-    { endValue: 20, duration: 2, title: "Awards", plus: "" }, // Add 'plus' here
+    { endValue: 26, duration: 2, title: "Awards", plus: "+" },
   ];
 
   useEffect(() => {
@@ -321,16 +323,20 @@ Brit Fintech Awards 2026."
       <>
         {/* <div className="cs-height_75 cs-height_lg_75" /> */}
         {/* Start Hero Seciton */}
-
+        <HeroFullscreenVideo />
+        {/* <InteractiveHero /> */}
+        
         {/* <DynamicSliderSplit /> */}
         {/* <DynamicSliderVideo /> */}
         {/* <DownloadAppStrip /> */}
+         {/* <HeroSection2026 /> */}
         {/* Compare A: <HeroHighlightVideo /> */}
         {/* Compare B: <HeroFilmGate2026 /> */}
-        <HeroKineticStrip2026 />
+        {/* <HeroKineticStrip2026 /> */}
         {/* <WinnerBanner2026 /> */}
         <BFA27Section />
-        <AnimatedStats stats={statsData} />
+        {/* <AnimatedStats stats={statsData} />   */}
+        <AnimatedStatsBeige stats={statsData} />
         {SHOW_RI27_SECTION && <RegisterInterest2027Section />}
       
         {/* <BFA26Section /> */}
@@ -347,8 +353,8 @@ Brit Fintech Awards 2026."
        
 
         {/* <CountdownSlider2026Animated /> */}
-        {/* <InteractiveHero /> */}
-        {/* <HeroSection2026 /> */}
+       
+       
 
        
         {/* <CountdownSlider2025/> */}
@@ -368,7 +374,7 @@ Brit Fintech Awards 2026."
         {/* <EventHostSection /> */}
         
         {/* <StaticHero />
-        <ScrollRevealVideo /> */}
+        <ScrollRevealVideo />  */}
         {/* <DynamicSlider/> */}
         {/* <WinnerBanner /> */}
         {/* <HeroImageSlider2025/> */}
@@ -520,116 +526,178 @@ Brit Fintech Awards 2026."
 
         {/* <div className="cs-height_60 cs-height_lg_45" /> */}
 
-        {/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ Get Supprt Section ++++++++++++++++++++++++++++++++++++++++ */}
-        {/* <div className="cs-height_100 cs-height_lg_50" bis_skin_checked={1} /> */}
-        <div className="bfa-royal-2027 cs-accent_color_2_bg cs-parallax" bis_skin_checked={1}>
-          <div
-            className="cs-bg_parallax"
-            bis_skin_checked={1}
-            style={{
-              backgroundImage:
-                'url("../assets/img/event-conference/counter_bg2.png")',
-              backgroundPosition: "center center",
-              backgroundSize: "cover",
-            }}
-          >
-            <div
-              className="cs-height_90 cs-height_lg_90"
-              bis_skin_checked={1}
-            />
-            <div className="container" bis_skin_checked={1}>
-              <div
-                className="cs-cta cs-style3 text-center wow fadeIn"
-                data-wow-duration="1s"
-                data-wow-delay="0.2s"
-                bis_skin_checked={1}
-                style={{
-                  visibility: "visible",
-                  animationDuration: "1s",
-                  animationDelay: "0.2s",
-                  animationName: "fadeIn",
-                }}
-              >
-                <h2 className="cs-cta_title cs-bold cs-white">Get Support</h2>
-                <div
-                  className="cs-cta_subtitle cs-white_80"
-                  bis_skin_checked={1}
+        {/* Get Support — 2027 theme: no photo, gold badge, navy type, same call and email buttons */}
+        <section className="bfa-royal-2027 bfa-goudy bfa-support-2027">
+          <style>{`
+            .bfa-support-2027 {
+              background:
+                radial-gradient(70% 80% at 50% 0%, rgba(224, 180, 90, 0.22), transparent 62%),
+                linear-gradient(180deg, var(--bfa-gold-pale, #fffceb) 0%, #ffffff 72%);
+              border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45);
+              border-bottom: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.35);
+              padding: 88px 0 80px;
+            }
+            .bfa-support-2027__inner {
+              max-width: 860px;
+              margin: 0 auto;
+              text-align: center;
+            }
+            .bfa-royal-2027.bfa-goudy.bfa-support-2027 .bfa-support-2027__badge {
+              display: inline-flex;
+              align-items: center;
+              gap: 12px;
+              margin: 0 0 18px;
+              padding: 0;
+              font-family: "Manrope", "Segoe UI", sans-serif !important;
+              font-size: 12px !important;
+              font-weight: 700 !important;
+              letter-spacing: 0.22em !important;
+              line-height: 1.2 !important;
+              text-transform: uppercase !important;
+              color: var(--bfa-gold-deep, #9a6929) !important;
+            }
+            .bfa-support-2027__badge::before,
+            .bfa-support-2027__badge::after {
+              content: "";
+              width: 28px;
+              height: 2px;
+              flex-shrink: 0;
+              background: var(--bfa-gold-mid, #e0b45a);
+            }
+            .bfa-royal-2027.bfa-goudy.bfa-support-2027 .bfa-support-2027__title {
+              margin: 0 0 18px;
+              color: var(--bfa-navy, #0e103d) !important;
+              font-size: clamp(2.4rem, 4.2vw, 3.5rem) !important;
+              line-height: 1.15 !important;
+            }
+            .bfa-royal-2027.bfa-goudy.bfa-support-2027 .bfa-support-2027__copy p {
+              max-width: 720px;
+              margin: 0 auto 14px;
+              color: rgba(var(--bfa-navy-rgb, 14, 16, 61), 0.78) !important;
+            }
+            .bfa-support-2027__btns {
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 16px;
+              margin-top: 28px;
+            }
+            .bfa-support-2027 .btn-pro-1,
+            .bfa-support-2027 .btn-pro-2,
+            .bfa-support-2027 .btn-pro-1 .cs-btn_subtext,
+            .bfa-support-2027 .btn-pro-1 .cs-btn_text,
+            .bfa-support-2027 .btn-pro-2 .cs-btn_subtext,
+            .bfa-support-2027 .btn-pro-2 .cs-btn_text {
+              font-family: "Manrope", "Segoe UI", sans-serif !important;
+              color: var(--bfa-navy-deep, #090a11) !important;
+              text-transform: none !important;
+              letter-spacing: normal !important;
+            }
+            .bfa-support-2027 .cs-btn.cs-style4 {
+              border: none !important;
+              border-radius: 14px !important;
+              padding: 14px 22px !important;
+              box-shadow: 0 8px 18px rgba(154, 105, 41, 0.35) !important;
+              text-decoration: none !important;
+            }
+            .bfa-support-2027 .cs-btn.cs-style4::after {
+              display: none !important;
+            }
+            .bfa-support-2027 .btn-pro-1 {
+              background: linear-gradient(135deg, #faf5a9 0%, #e0b45a 46%, #9a6929 100%) !important;
+            }
+            .bfa-support-2027 .btn-pro-1:hover {
+              background: linear-gradient(135deg, #fffceb 0%, #faf5a9 40%, #c9953a 100%) !important;
+              box-shadow: 0 12px 26px rgba(154, 105, 41, 0.4), 0 0 18px rgba(250, 245, 169, 0.35) !important;
+              transform: translateY(-3px);
+            }
+            .bfa-support-2027 .btn-pro-2 {
+              background: linear-gradient(135deg, #9a6929 0%, #e0b45a 52%, #faf5a9 100%) !important;
+            }
+            .bfa-support-2027 .btn-pro-2:hover {
+              background: linear-gradient(135deg, #c9953a 0%, #faf5a9 55%, #fffceb 100%) !important;
+              box-shadow: 0 12px 26px rgba(154, 105, 41, 0.4), 0 0 18px rgba(250, 245, 169, 0.3) !important;
+              transform: translateY(-3px);
+            }
+            .bfa-support-2027 .cs-btn_icon {
+              color: var(--bfa-navy-deep, #090a11) !important;
+              font-size: 22px !important;
+              margin-right: 12px !important;
+            }
+            .bfa-support-2027 .cs-btn_right {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              text-align: left;
+            }
+            .bfa-support-2027 .cs-btn_subtext {
+              font-size: 12px !important;
+              font-weight: 600 !important;
+              margin-bottom: 2px !important;
+              opacity: 0.72;
+            }
+            .bfa-support-2027 .cs-btn_text {
+              font-size: 15px !important;
+              font-weight: 700 !important;
+              line-height: 1.2 !important;
+            }
+            @media (max-width: 767px) {
+              .bfa-support-2027 {
+                padding: 64px 0 56px;
+              }
+              .bfa-support-2027 .cs-btn.cs-style4 {
+                width: 100%;
+                justify-content: center;
+              }
+            }
+          `}</style>
+          <div className="container">
+            <div className="bfa-support-2027__inner">
+              <p className="bfa-support-2027__badge">We&apos;re here to help</p>
+              <h2 className="bfa-support-2027__title">Get Support</h2>
+              <div className="bfa-support-2027__copy">
+                <p>
+                  At the Brit Fintech Awards, we are dedicated to ensuring a
+                  smooth and enjoyable experience for all our participants,
+                  sponsors, and attendees. If you have any questions, need
+                  assistance, or require further information, our team is here
+                  to help!
+                </p>
+                <p>
+                  Whether you need support with nominations, event details, or
+                  any other inquiries, please don&apos;t hesitate to reach out.
+                  Our dedicated team is available to provide prompt and
+                  comprehensive assistance.
+                </p>
+              </div>
+              <div className="bfa-support-2027__btns">
+                <a href="tel:+442038283277" className="cs-btn cs-style4 btn-pro-1">
+                  <span className="cs-btn_icon">
+                    <i className="fas fa-phone-alt" />
+                  </span>
+                  <span className="cs-btn_right">
+                    <span className="cs-btn_subtext">Call Us at</span>
+                    <span className="cs-btn_text">+44 20 3828 3277</span>
+                  </span>
+                </a>
+                <a
+                  href="mailto:kudos@britfintechawards.com"
+                  className="cs-btn cs-style4 btn-pro-2"
                 >
-                  <p>
-                    {" "}
-                    At the Brit Fintech Awards, we are dedicated to ensuring a
-                    smooth and enjoyable experience for all our participants,
-                    sponsors, and attendees. <br /> If you have any questions,
-                    need assistance, or require further information, our team is
-                    here to help!
-                  </p>
-                  <p>
-                    Whether you need support with nominations, event details, or
-                    any other inquiries, please don't hesitate to reach out.{" "}
-                    <br /> Our dedicated team is available to provide prompt and
-                    comprehensive assistance.
-                  </p>
-                </div>
-                <div className="d-flex justify-content-center p-2"></div>
-                <div
-                  className="cs-height_15 cs-height_lg_15"
-                  bis_skin_checked={1}
-                />
-                <div className="cs-cta_btns cs-center" bis_skin_checked={1}>
-                  <a
-                    href="tel:+442038283277"
-                    className="cs-btn cs-style4 btn-pro-1"
-                  >
-                    <div className="cs-btn_icon" bis_skin_checked={1}>
-                      <i
-                        className="fas fa-phone-alt"
-                        style={{ fontSize: "25px" }}
-                      />
-                    </div>
-                    <div className="cs-btn_right" bis_skin_checked={1}>
-                      <div className="cs-btn_subtext" bis_skin_checked={1}>
-                        Call Us at
-                      </div>
-                      <div
-                        className="cs-btn_text fw-bolder font-small"
-                        bis_skin_checked={1}
-                      >
-                        +44 20 3828 3277
-                      </div>
-                    </div>
-                  </a>
-                  <a
-                    href="mailto:kudos@britfintechawards.com"
-                    className="cs-btn cs-style4 btn-pro-2"
-                  >
-                    <div className="cs-btn_icon" bis_skin_checked={1}>
-                      <i
-                        className="fas fa-envelope"
-                        style={{ fontSize: "25px" }}
-                      />
-                    </div>
-                    <div className="cs-btn_right" bis_skin_checked={1}>
-                      <div className="cs-btn_subtext" bis_skin_checked={1}>
-                        Email Us
-                      </div>
-                      <div
-                        className="cs-btn_text fw-bolder font-small"
-                        style={{ textTransform: "lowercase" }}
-                        bis_skin_checked={1}
-                      >
-                        kudos@britfintechawards.com
-                      </div>
-                    </div>
-                  </a>
-                </div>
+                  <span className="cs-btn_icon">
+                    <i className="fas fa-envelope" />
+                  </span>
+                  <span className="cs-btn_right">
+                    <span className="cs-btn_subtext">Email Us</span>
+                    <span className="cs-btn_text" style={{ textTransform: "lowercase" }}>
+                      kudos@britfintechawards.com
+                    </span>
+                  </span>
+                </a>
               </div>
             </div>
-            <div
-              className="cs-height_90 cs-height_lg_90"
-              bis_skin_checked={1}
-            />
           </div>
-        </div>
+        </section>
 
         <div
           className="cs-flying_img_wrap cs-style7 cs-parallax"
