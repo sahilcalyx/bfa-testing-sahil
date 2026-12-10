@@ -590,13 +590,13 @@ const BFA27Section = () => {
         <div className="bfa27-trophy-clip">
           <img
             className="bfa27-trophy"
-            src="/assets/img/winner-logos-26/bfa-trophy-2026.png"
+            src="/assets/img/bfa-2027-theme/Trophy-2027-new.png"
             alt="Brit FinTech Awards trophy"
           />
         </div>
         <span className="bfa27-trophy-shadow" aria-hidden="true" />
         <div className="bfa27-trophy-reflect" aria-hidden="true">
-          <img src="/assets/img/winner-logos-26/bfa-trophy-2026.png" alt="" />
+          <img src="/assets/img/bfa-2027-theme/Trophy-2027-new.png" alt="" />
         </div>
         {PARTICLES.map((particle) => (
           <span
