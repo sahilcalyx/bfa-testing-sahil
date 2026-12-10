@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { Helmet } from "react-helmet";
@@ -14,8 +14,40 @@ import {
 import ReCAPTCHA from "react-google-recaptcha";
 import PrcingTable from "../Components/PrcingTable";
 import PricingBFA from "../Components/PricingBFA";
+import AboutHeroBanner from "../Components/AboutHeroBanner";
+import DownloadCTASection from "../Components/DownloadCTASection";
 // Set to false to re-open the sponsorship enquiry form.
 const FORM_BLOCKED = true;
+
+const fieldClass = (hasError) =>
+  [
+    "box-border h-12 w-full min-w-0 rounded-lg bg-white px-4 text-[15px] font-medium leading-none text-bfa-navy",
+    "placeholder:text-bfa-navy/40 outline-none transition",
+    "shadow-[inset_0_0_0_1px_#d5d3df]",
+    "hover:shadow-[inset_0_0_0_1px_#9a6929]",
+    "focus:shadow-[inset_0_0_0_2px_#0e103d]",
+    hasError ? "bg-red-50 shadow-[inset_0_0_0_2px_#c8102e]" : "",
+  ].join(" ");
+
+const selectClass = (hasError) =>
+  [
+    fieldClass(hasError),
+    "appearance-none bg-[length:12px_8px] bg-[right_14px_center] bg-no-repeat pr-10",
+  ].join(" ");
+
+const SELECT_CHEVRON = {
+  backgroundImage:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%230e103d' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E\")",
+};
+
+const SPONSOR_BENEFITS = [
+  "Engage directly with fintech leaders through 1-2-1 meetings",
+  "Showcase your brand with prime exhibit space",
+  "Build relationships via exclusive networking opportunities",
+  "Generate high-quality leads through targeted lead-generation channels",
+  "Accelerate your brand visibility and industry presence",
+  "Position your company as a thought leader in fintech",
+];
 
 const Sponsors = () => {
   const [showModal, setShowModal] = useState(false);
@@ -35,33 +67,28 @@ const Sponsors = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.hash === "#sponsorship-form") {
-      const mapElement = document.getElementById("sponsorship-form");
-      if (mapElement) {
-        mapElement.scrollIntoView({ behavior: "smooth" });
+    const rawHash = location.hash || window.location.hash;
+    const hash = rawHash.replace("#", "");
+    if (
+      hash !== "next_section" &&
+      hash !== "sponsorship-categories" &&
+      hash !== "sponsorship-form"
+    ) {
+      return;
+    }
+
+    const scrollToTarget = () => {
+      const targetElement = document.getElementById(hash);
+      if (targetElement) {
+        const y = targetElement.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top: y, behavior: "smooth" });
       }
-    }
-  }, [location]);
+    };
 
-  useEffect(() => {
-    // If arriving with a hash, skip everything above and aggressively scroll to the form
-    const hash = window.location.hash;
-    if (hash === "#next_section" || hash === "#sponsorship-categories" || hash === "#sponsorship-form") {
-      const scrollToTarget = () => {
-        const targetElement = document.getElementById("next_section") || document.getElementById("sponsorship-form");
-        if (targetElement) {
-          // Calculate exact position minus any sticky navigation header
-          const y = targetElement.getBoundingClientRect().top + window.scrollY - 100;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      };
-
-      // Fire the scroll immediately and again after React paints the PrcingTable chunk
-      scrollToTarget();
-      setTimeout(scrollToTarget, 100);
-      setTimeout(scrollToTarget, 500);
-      setTimeout(scrollToTarget, 1000);
-    }
+    scrollToTarget();
+    setTimeout(scrollToTarget, 100);
+    setTimeout(scrollToTarget, 500);
+    setTimeout(scrollToTarget, 1000);
   }, [location.hash]);
 
   const handleTitleChange = (e) => {
@@ -403,7 +430,7 @@ const Sponsors = () => {
   };
 
   return (
-    <div>
+    <div className="bfa-royal-2027 bfa-goudy font-manrope bg-white">
       <Helmet>
         <title>
           Become a Sponsor at Brit Fintech Awards | Sponsorship Categories
@@ -432,636 +459,433 @@ const Sponsors = () => {
       </Helmet>
 
       <div className="cs-height_90 cs-height_lg_80" />
+      <AboutHeroBanner
+        title="Sponsorship Categories"
+        subtitle="Invest in Innovation: Sponsor the Brit Fintech Awards."
+      />
 
-      <div
-        className="cs-hero cs-style12 cs-type1 cs-center text-center  cs-parallax cs-hobble"
-
-        style={{
-          backgroundImage: 'url("../assets/img/event-conference/hero-img.jpg")',
-        }}
+      <section
+        id="sponsorship-categories"
+        className="relative overflow-hidden bg-[#f4f3f8] py-12 sm:py-16 lg:py-20"
       >
-        <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
-          <div
-            className="cs-hero_pattern_in cs-bg_parallax"
-
-
-          />
-        </div>
         <div
-          className="container wow fadeInDown"
-          data-wow-duration="1s"
-          data-wow-delay="0.2s"
-
-          style={{
-            visibility: "visible",
-            animationDuration: "1s",
-            animationDelay: "0.2s",
-            animationName: "fadeInDown",
-          }}
-        >
-          <div className="cs-hero_text text-left"       >
-            <h1
-              className="cs-hero_title cs-extra_bold cs-white text-uppercase pb-3 mb-0"
-              style={{ marginTop: "40px !important" }}
-            >
-              Sponsorship Categories
-            </h1>
-            <p className="pb-0 mb-0 text-left text-white">
-              Invest in Innovation: Sponsor the Brit Fintech Awards.
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(224,180,90,0.16),transparent_70%)]"
+        />
+        <div className="container relative z-[1]">
+          <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+            <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.2em] text-bfa-goldDeep md:text-sm">
+              Become a sponsor
             </p>
-            <div className="cs-height_10 cs-height_lg_0" />
+            <h2 className="font-goudy text-3xl font-bold leading-tight text-bfa-navy md:text-4xl lg:text-[2.65rem]">
+              Sponsorship packages
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl font-manrope text-[1.05rem] font-medium leading-relaxed text-bfa-navy/75 md:text-[1.125rem]">
+              The Brit Fintech Awards presents sponsorship opportunities crafted
+              for visibility, exposure, and engagement within the fintech
+              community. Explore the packages below.
+            </p>
           </div>
+          <PrcingTable />
         </div>
-        <div
-          className="cs-hero_img cs-bg"
-          data-src="../assets/img/creative-agency/hero-img.jpg"
-          style={{
-            backgroundImage:
-              'url("../assets/img/creative-agency/hero-img.jpg")',
-          }}
-        >
-          <div className="cs-hero_img_circle" />
-        </div>
-      </div>
+      </section>
 
-      <div className="cs-gradient_bg_1 cs-flying_img_wrap cs-style8 cs-parallax">
-        <img
-          src="../assets/img/event-conference/flying-img8.png"
-          alt="Flying"
-          className="cs-flying_img cs-posiiton1 cs-to_up"
-          style={{ transform: "translateY(-73.5844px)" }}
-        />
-        <img
-          src="../assets/img/event-conference/flying-img7.png"
-          alt="Flying"
-          className="cs-flying_img cs-posiiton2 cs-to_right_up"
-          style={{ transform: "translate(73.5844px, -73.5844px)" }}
-        />
-        <div className="cs-height_35 cs-height_lg_35" />
-        <div className="container">
-          <div className="row">
-            {/* <div
-              className="col-lg-12 wow fadeIn"
-              data-wow-duration="1s"
-              data-wow-delay="0.2s"
-              style={{
-                visibility: "visible",
-                animationDuration: "1s",
-                animationDelay: "0.2s",
-                animationName: "fadeIn",
-              }}
-            >
-              <div className="cs-text_box cs-style1 cs-type1 text-center">
-                <div className="cs-text_box_subtitle cs-medium cs-accent_color">
-                  BECOME A SPONSOR
-                </div>
-                <h2 className="cs-text_box_title text-uppercase cs-bold">
-                  Sponsorship Categories
-                </h2>
-                <div className="cs-height_35 cs-height_lg_35" />
-                <div className="cs-text_box_text ">
-                  The Brit Fintech Award presents an array of sponsorship
-                  opportunities crafted to deliver brands, companies, and
-                  organisations with optimal visibility, exposure, and
-                  engagement within the vibrant fintech community. Explore our
-                  sponsorship packages below:
-                </div>
-                <div className="cs-height_35 cs-height_lg_35" />
-              </div>
-             
-            </div> */}
-            <div
-              className="col-lg-12  wow fadeInRight"
-              data-wow-duration="1s"
-              data-wow-delay="0.3s"
-              style={{
-                visibility: "visible",
-                animationDuration: "1s",
-                animationDelay: "0.3s",
-                animationName: "fadeInRight",
-                zIndex: "2",
-              }}
-            >
-              <PrcingTable />
-              {/* <PricingBFA/> */}
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-
-
-      {/* SPONSOR FORM START */}
-
-      <div
+      <section
         id="sponsorship-form"
-        className="cs-flying_img_wrap cs-style5 cs-parallax"
-
+        className="relative overflow-hidden bg-[#f4f3f8] py-12 sm:py-16 lg:py-20"
       >
-        <img
-          src="../assets/img/event-conference/flying-img1.png"
-          alt="Flying image"
-          className="cs-flying_img cs-posiiton1 cs-to_up"
-          id="sponsorship-form"
-        />
-        <img
-          src="../assets/img/event-conference/flying-img2.png"
-          alt="Flying image"
-          className="cs-flying_img cs-posiiton2 cs-to_up"
-        />
-        <div className="cs-height_40 cs-height_lg_40" />
-        <div className="container" style={{ zIndex: "9999" }}>
-          <div className="cs-contact cs-style2 cs-white_bg justify-content-center">
-            <div className="cs-contact_left cs-accent_bg position-relative">
-              <h4 className="cs-contact_title cs-semi_bold cs-white">
-                Your Influence in the FinTech Revolution is one step away.
-              </h4>
-              <h5 className="text-white ">Sponsor the Brit Fintech Awards 2026 and:</h5>
-              <ul className="text-white">
-                <li>
-                  <span className="text-aqua">
-                    Engage directly with fintech leaders through 1-2-1 meetings
-                  </span>{" "}
-                  <br />
-                </li>
-                <li>
-                  <span className="text-aqua">
-                    Showcase your brand with prime exhibit space
-                  </span>{" "}
-                  <br />
-                </li>
-                <li>
-                  <span className="text-aqua">
-                    Build relationships via exclusive networking opportunities
-                  </span>{" "}
-                  <br />
-                </li>
+        <span id="next_section" className="sr-only" />
+        <div className="mx-auto grid w-full max-w-6xl items-stretch gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(280px,0.88fr)_minmax(0,1.4fr)] lg:gap-8 lg:px-8">
+          <aside className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#070814] via-[#0e103d] to-[#24306a] p-7 text-white sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-bfa-goldMid/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 -left-10 h-52 w-52 rounded-full bg-[#3d4a8a]/40 blur-3xl"
+            />
 
-                <li>
-                  <span className="text-aqua">
-                    {" "}
-                    Generate high-quality leads through targeted lead-generation channels
-                  </span>{" "}
-                  <br />
-                </li>
-                <li>
-                  <span className="text-aqua">
-                    {" "}
-                    Accelerate your brand visibility and industry presence
-                  </span>{" "}
-                  <br />
-                </li>
-                <li>
-                  <span className="text-aqua">
-                    {" "}
-                    Position your company as a thought leader in fintech
-                  </span>{" "}
-                  <br />
-                </li>
+            <div className="relative z-[1] flex h-full flex-col">
+              <h2 className="font-goudy text-2xl text-white">
+                Your influence in the FinTech revolution is one step away.
+              </h2>
+              <p className="mt-2 text-sm font-medium leading-relaxed text-white/70">
+                Sponsor the Brit Fintech Awards 2026 and:
+              </p>
+
+              <ul className="mt-8 space-y-4">
+                {SPONSOR_BENEFITS.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-white">
+                    <span
+                      aria-hidden
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bfa-goldMid"
+                    />
+                    <span className="text-[15px] font-medium leading-snug text-white/90">
+                      {item}
+                    </span>
+                  </li>
+                ))}
               </ul>
-              <div className="cs-height_10 cs-height_lg_10" />
 
-              <NavLink to="/terms-and-conditions">
-                <span style={{ fontSize: '14px', color: '#ffffffa8' }}>
-                  <em>* Terms and Conditions Apply</em>
-                </span>
-              </NavLink>
-            </div>
-
-            <div className="cs-contact_right cs-accent_10_bg" >
-              <h4 className="cs-contact_title cs-semi_bold">
-                Ready To Sponsor?
-              </h4>
-              <p>Complete the form now and join our sponsors list.</p>
-              <div className="cs-height_10 cs-height_lg_10" />
-              <form className="cs-contact_form" onSubmit={handleSubmit} >
-                <fieldset
-                  disabled={FORM_BLOCKED}
-                  aria-disabled={FORM_BLOCKED}
-                  style={
-                    FORM_BLOCKED
-                      ? { border: 0, margin: 0, padding: 0, minWidth: 0, opacity: 0.6, cursor: "not-allowed" }
-                      : { border: 0, margin: 0, padding: 0, minWidth: 0 }
-                  }
+              <div className="mt-auto border-t border-white/15 pt-6">
+                <NavLink
+                  to="/terms-and-conditions"
+                  className="text-sm font-medium text-white/70 no-underline transition hover:text-bfa-goldLight"
                 >
-                <div className="row cs-row_gap_20">
-                  <div className="col-sm-6">
-                    <div className="input-container d-flex">
+                  <em>* Terms and Conditions Apply</em>
+                </NavLink>
+              </div>
+            </div>
+          </aside>
+
+          <div className="rounded-2xl bg-white p-6 shadow-[0_16px_40px_rgba(14,16,61,0.08)] sm:p-8 lg:p-9">
+            <h2 className="font-goudy text-2xl text-bfa-navy sm:text-3xl">
+              Ready to sponsor?
+            </h2>
+            <p className="mt-1 text-sm font-medium text-bfa-navy/55">
+              Complete the form now and join our sponsors list.
+            </p>
+
+            <form className="mt-7 space-y-5" onSubmit={handleSubmit} noValidate>
+              <fieldset
+                disabled={FORM_BLOCKED}
+                aria-disabled={FORM_BLOCKED}
+                className={FORM_BLOCKED ? "min-w-0 space-y-5 opacity-60" : "min-w-0 space-y-5"}
+                style={FORM_BLOCKED ? { border: 0, margin: 0, padding: 0, cursor: "not-allowed" } : { border: 0, margin: 0, padding: 0 }}
+              >
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="firstName"
+                      className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                    >
+                      First name
+                    </label>
+                    <div className="flex min-w-0 flex-nowrap gap-2">
                       <select
                         id="title"
-                        className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.title && "error-border"
-                          }`}
+                        aria-label="Title"
+                        className={`${selectClass(!!errors.title)} !w-[108px] max-w-[108px] shrink-0`}
+                        style={SELECT_CHEVRON}
                         onChange={handleTitleChange}
                         value={formData.title}
-                        style={{
-                          width: "100px",
-                          borderRadius: "8px 0 0 8px",
-                          padding: "10px",
-                          borderRight: "none"
-                        }}
                       >
                         <option value="">Title</option>
                         <option value="Mr">Mr</option>
                         <option value="Mrs">Mrs</option>
                         <option value="Miss">Miss</option>
-                        {/* <option value="Ms">Ms</option> */}
-                        {/* <option value="Doc">Doc</option>
-                        <option value="Prof">Prof</option> */}
                         <option value="Other">Other</option>
-
                       </select>
-
                       <input
                         type="text"
                         id="firstName"
-                        className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.firstName && "error-border"
-                          }`}
+                        autoComplete="given-name"
+                        className={`${fieldClass(!!errors.firstName)} !w-auto min-w-0 flex-1`}
                         placeholder="First name"
                         onChange={handleChange}
                         value={formData.firstName}
-                        style={{ borderRadius: "0 8px 8px 0", flex: 1 }}
-                        maxLength="130"
+                        maxLength={130}
                       />
                     </div>
-                    {errors.firstName && (
-                      <div className="error text-danger">
-                        {errors.firstName}
-                      </div>
+                    {(errors.title || errors.firstName) && (
+                      <p className="mt-1 text-sm font-medium text-bfa-red">
+                        {errors.title || errors.firstName}
+                      </p>
                     )}
-                    <div className="cs-height_20 cs-height_lg_20" />
                   </div>
-                  <div className="col-sm-6">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="lastName"
+                      className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                    >
+                      Last name
+                    </label>
                     <input
                       type="text"
                       id="lastName"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.lastName && "error-border"
-                        }`}
+                      autoComplete="family-name"
+                      className={fieldClass(!!errors.lastName)}
                       placeholder="Last name"
                       onChange={handleChange}
+                      maxLength={130}
                       value={formData.lastName}
-                      maxLength="130"
                     />
                     {errors.lastName && (
-                      <div className="error text-danger">{errors.lastName}</div>
+                      <p className="mt-1 text-sm font-medium text-bfa-red">
+                        {errors.lastName}
+                      </p>
                     )}
-                    <div className="cs-height_20 cs-height_lg_20" />
                   </div>
-                  <div className="col-sm-6">
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="phoneNo"
+                      className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                    >
+                      Mobile
+                    </label>
                     <input
-                      type="text"
+                      type="tel"
                       id="phoneNo"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.phoneNo && "error-border"
-                        }`}
+                      autoComplete="tel"
+                      inputMode="tel"
+                      className={fieldClass(!!errors.phoneNo)}
                       placeholder="Mobile Number"
+                      maxLength={15}
                       onChange={handleChange}
-                      maxLength="15"
                       value={formData.phoneNo}
                     />
                     {errors.phoneNo && (
-                      <div className="error text-danger">{errors.phoneNo}</div>
+                      <p className="mt-1 text-sm font-medium text-bfa-red">
+                        {errors.phoneNo}
+                      </p>
                     )}
-                    <div className="cs-height_20 cs-height_lg_20" />
                   </div>
-                  <div className="col-sm-6">
-                    {/* <label htmlFor="email">Email Address</label> */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="email"
+                      className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                    >
+                      Email
+                    </label>
                     <input
-                      type="text"
+                      type="email"
                       id="email"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.email && "error-border"
-                        }`}
+                      autoComplete="email"
+                      className={fieldClass(!!errors.email)}
                       placeholder="Email Address"
                       onChange={handleChange}
                       value={formData.email}
                     />
                     {errors.email && (
-                      <div className="error text-danger">{errors.email}</div>
+                      <p className="mt-1 text-sm font-medium text-bfa-red">
+                        {errors.email}
+                      </p>
                     )}
-                    <div className="cs-height_20 cs-height_lg_20" />
                   </div>
-                  <div className="col-sm-6">
-                    {/* <label htmlFor="company_name">Company Name</label> */}
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="companyName"
+                      className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                    >
+                      Company name
+                    </label>
                     <input
                       type="text"
                       id="companyName"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.companyName && "error-border"
-                        }`}
+                      autoComplete="organization"
+                      className={fieldClass(!!errors.companyName)}
                       placeholder="Company Name"
-                      maxLength="130"
+                      maxLength={130}
                       onChange={handleChange}
                       value={formData.companyName}
                     />
                     {errors.companyName && (
-                      <div className="error text-danger">
+                      <p className="mt-1 text-sm font-medium text-bfa-red">
                         {errors.companyName}
-                      </div>
+                      </p>
                     )}
-                    <div className="cs-height_20 cs-height_lg_20" />
                   </div>
-                  <div className="col-sm-6">
-                    {/* <label htmlFor="role">Role in Company</label> */}
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="role"
+                      className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                    >
+                      Role in company
+                    </label>
                     <input
                       type="text"
                       id="role"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.role && "error-border"
-                        }`}
+                      autoComplete="organization-title"
+                      className={fieldClass(!!errors.role)}
                       placeholder="Role in Company"
                       onChange={handleChange}
                       value={formData.role}
-                      maxLength="130"
+                      maxLength={130}
                     />
                     {errors.role && (
-                      <div className="error text-danger">{errors.role}</div>
+                      <p className="mt-1 text-sm font-medium text-bfa-red">
+                        {errors.role}
+                      </p>
                     )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-                  <div className="col-lg-12 mb-3">
-                    {/* <label htmlFor="sponsorship">Select Sponsorship</label> */}
-                    <select
-                      id="sponsorship"
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.sponsorship && "error-border"
-                        }`}
-                      style={{ color: "#666", cursor: 'pointer' }}
-                      onChange={handleChange}
-                      value={formData.sponsorship}
-                    >
-                      <option
-                        value=""
-                        style={{ fontWeight: "600", color: "orange" }}
-                      >
-                        Select Sponsorship
-                      </option>
-                      <option value="Platinum Sponsor">Platinum Sponsor</option>
-                      <option value="Gold Sponsor">Gold Sponsor</option>
-                      <option value="Silver Sponsor">Silver Sponsor</option>
-                      {/* <option
-                        value="Custom Sponsor"
-                        style={{ fontWeight: "600", color: "orange" }}
-                      >
-                        Custom Sponsor
-                      </option>
-                      <option value="Hospitality Partner">
-                        Hospitality Partner
-                      </option>
-                      <option value="Award Sponsor">Award Sponsor</option>
-                      <option value="PR Partner">PR Partner</option>
-                      <option value="Technology Partner">
-                        Technology Partner
-                      </option>
-                      <option value="Innovation Partner">
-                        Innovation Partner
-                      </option>
-                      <option value="Venue Partner">Venue Partner</option>
-                      <option value="Management Partner">
-                        Management Partner
-                      </option>
-                      <option value="Food Partner">Food Partner</option>
-                      <option value="Print Media Partner">
-                        Print Media Partner
-                      </option>
-                      <option value="Gifts Sponsor">Gifts Sponsor</option> */}
-                    </select>
-
-                    {errors.sponsorship && (
-                      <div className="error text-danger">
-                        {errors.sponsorship}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Second input box for pricing */}
-                  <div className="col-lg-6 mb-3 d-none">
-                    {/* <label htmlFor="pricing">Pricing</label> */}
-                    <div className="input-group mb-3">
-                      <div className="input-group-prepend">
-                        <span
-                          className="input-group-text cs-form_field cs-white_bg cs-accent_30_border cs-primary_color"
-                          id="basic-addon1"
-                        >
-                          £
-                        </span>
-                      </div>
-                      <input
-                        type="text"
-                        id="pricing"
-                        className="form-control cs-form_field cs-white_bg cs-accent_30_border cs-primary_color"
-                        aria-label="Username"
-                        style={{}}
-                        disabled
-                        value={pricing}
-                        aria-describedby="basic-addon1"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="col-lg-12">
-                    <textarea
-                      id="companyInfo"
-                      cols={30}
-                      rows={5}
-                      className={`cs-form_field cs-white_bg cs-accent_30_border cs-primary_color ${errors.companyInfo && "error-border"
-                        }`}
-                      placeholder="How can we help"
-                      onChange={handleChange}
-                      value={formData.companyInfo}
-                    />
-                    {errors.companyInfo && (
-                      <div className="error ">{errors.companyInfo}</div>
-                    )}
-                    <div className="cs-height_20 cs-height_lg_20" />
-                  </div>
-
-                  <div className="col-12 mt-3">
-                    <div className="input-field">
-                      <ReCAPTCHA
-                        sitekey="6LdxNigqAAAAAJ6jU9uuhEtrAw-s8J_qnsGCVvj5"
-                        onChange={handleCaptchaChange}
-                      />
-                      {errors.captcha && (
-                        <span className="error text-danger">
-                          {errors.captcha}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="cs-height_20 cs-height_lg_20" />
-                  <div className="col-12 mt-1 mb-4">
-                    <input
-                      type="checkbox"
-                      id="privacyPolicy"
-                      checked={agreePrivacyPolicy}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label
-                      htmlFor="privacyPolicy"
-                      style={{ marginLeft: "8px" }}
-                    >
-                      {" "}
-                      I have read and agreed to the{" "}
-                      <a href="/terms-and-conditions" className="a-hover">
-                        Terms and Conditions
-                      </a>
-                    </label>
                   </div>
                 </div>
+
+                <div>
+                  <label
+                    htmlFor="sponsorship"
+                    className="mb-1.5 block h-5 text-sm font-semibold leading-5 text-bfa-navy"
+                  >
+                    Select sponsorship
+                  </label>
+                  <select
+                    id="sponsorship"
+                    className={selectClass(!!errors.sponsorship)}
+                    style={{ ...SELECT_CHEVRON, cursor: "pointer" }}
+                    onChange={handleChange}
+                    value={formData.sponsorship}
+                  >
+                    <option value="">Select Sponsorship</option>
+                    <option value="Platinum Sponsor">Platinum Sponsor</option>
+                    <option value="Gold Sponsor">Gold Sponsor</option>
+                    <option value="Silver Sponsor">Silver Sponsor</option>
+                  </select>
+                  {errors.sponsorship && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.sponsorship}
+                    </p>
+                  )}
+                </div>
+
+                <div className="hidden">
+                  <input
+                    type="text"
+                    id="pricing"
+                    disabled
+                    value={pricing}
+                    readOnly
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="companyInfo"
+                    className="mb-1.5 block text-sm font-semibold text-bfa-navy"
+                  >
+                    How can we help
+                  </label>
+                  <textarea
+                    id="companyInfo"
+                    rows={5}
+                    className={`${fieldClass(!!errors.companyInfo)} h-auto min-h-[132px] resize-y py-3 leading-relaxed`}
+                    placeholder="How can we help"
+                    onChange={handleChange}
+                    value={formData.companyInfo}
+                  />
+                  {errors.companyInfo && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.companyInfo}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <ReCAPTCHA
+                    sitekey="6LdxNigqAAAAAJ6jU9uuhEtrAw-s8J_qnsGCVvj5"
+                    onChange={handleCaptchaChange}
+                  />
+                  {errors.captcha && (
+                    <p className="mt-1 text-sm font-medium text-bfa-red">
+                      {errors.captcha}
+                    </p>
+                  )}
+                </div>
+
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="privacyPolicy"
+                    checked={agreePrivacyPolicy}
+                    onChange={handleCheckboxChange}
+                    className="mt-1 h-4 w-4 shrink-0 accent-bfa-navy"
+                  />
+                  <span className="text-sm font-medium leading-relaxed text-bfa-navy/70">
+                    I have read and agreed to the{" "}
+                    <a
+                      href="/terms-and-conditions"
+                      className="font-semibold text-bfa-goldDeep underline underline-offset-2 hover:text-bfa-navy"
+                    >
+                      Terms and Conditions
+                    </a>
+                  </span>
+                </label>
+                {errors.agreePrivacyPolicy && (
+                  <p className="text-sm font-medium text-bfa-red">
+                    {errors.agreePrivacyPolicy}
+                  </p>
+                )}
 
                 <button
-                  className="cs-btn cs-rounded text-uppercase btn-pro-2"
                   type="submit"
-                  disabled={loading}
+                  disabled={loading || FORM_BLOCKED}
+                  className="h-12 w-full rounded-lg bg-gradient-to-r from-[#090a11] via-[#0e103d] to-[#24306a] text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:from-[#0e103d] hover:via-[#1a275c] hover:to-[#0e103d] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-[200px] sm:px-12"
                 >
-                  <span className="cs-btn_text">
-                    {loading ? "Submitting..." : "Submit Interest"}
-                  </span>
+                  {loading ? "Submitting..." : "Submit Interest"}
                 </button>
-                </fieldset>
-              </form>
-            </div>
+              </fieldset>
+            </form>
           </div>
         </div>
-        <div className="cs-height_40 cs-height_lg_40" />
-        <div
-          className="cs-bg"
-          style={{
-            backgroundImage:
-              'url("../assets/img/event-conference/newsletter-bg.jpg")',
-          }}
-        >
-          {/* <div
-            className="cs-bg"
-            data-src="../assets/img/event-conference/newsletter-particel.png"
-            style={{
-              backgroundImage:
-                'url("../assets/img/event-conference/newsletter-particel.png")',
-            }}
-          >
-            <div className="cs-height_135 cs-height_lg_75" />
-            <div className="container">
-              <div className="row">
-                <div
-                  className="col-lg-8 offset-lg-2 wow fadeInDown"
-                  data-wow-duration="1s"
-                  data-wow-delay="0.2s"
-                  style={{
-                    visibility: "visible",
-                    animationDuration: "1s",
-                    animationDelay: "0.2s",
-                    animationName: "fadeInDown",
-                  }}
-                >
-                  <div className="cs-section_heading cs-style2 cs-size3 text-center text-uppercase">
-                    <div className="cs-section_subtitle cs-primary_font cs-medium cs-white_80">
-                      BRIT FINTECH AWARDS 2024
-                    </div>
-                    <h2 className="cs-section_title cs-extra_bold cs-white">
-                      Are you ready to enter?
-                    </h2>
-                    <p className="text-white mt-2">
-                      Join us in celebrating the best and brightest in UK
-                      Fintech Industry.
-                    </p>
-                  </div>
-                  <div className="cs-height_40 cs-height_lg_30" />
-                  <div className="cs-toolbox text-center" bis_skin_checked={1}>
-                    <NavLink
-                      to="/register-now"
-                      className="cs-btn cs-style1 cs-btn_lg cs-medium text_uppercase cs-primary_font cs-accent_bg cs-accent_border cs-white cs-accent_bg_2_hover  text-white"
-                    >
-                      <span className="cs-btn_text">Register For Awards</span>
-                    </NavLink>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="cs-height_140 cs-height_lg_80" />
-          </div> */}
-        </div>
-      </div>
+      </section>
 
-      {/* Modal */}
+      <DownloadCTASection variant="2027" />
+
       {showModal && (
-        <div className="modal-overlay">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-bfa-navy/30 px-4">
           <div
-            className="modal"
-            tabIndex="-1"
+            className="w-full max-w-sm bg-white p-8 text-center shadow-xl"
             role="dialog"
-            aria-labelledby="exampleModalLongTitle"
-            aria-hidden="true"
-            style={{ display: "block" }}
+            aria-labelledby="sponsor-success-title"
+            aria-modal="true"
           >
-            <div className="modal-dialog modal-dialog-centered" role="document">
-              <div className="modal-content">
-                <div className="modal-body text-center">
-                  <img
-                    src="../assets/img/success.gif"
-                    alt="Flying image text-success mb-3"
-                    className="cs-flying_img cs-posiiton2 cs-to_up d-block mx-auto"
-                    style={{ maxWidth: "270px" }}
-                  />
-                  <h4
-                    className="mb-3 fw-bolder "
-                    style={{ textTransform: "capitalize" }}
-                  >
-                    Thank you for your interest in sponsorship.{" "}
-                  </h4>
-                  <p>
-                    {" "}
-                    We will contact you shortly. If you have any urgent
-                    inquiries, please feel free to <br /> contact us at{" "}
-                    <a href="tel:+442038283277">+44 20 3828 3277</a>
-                  </p>
-                </div>
-                <div className="modal-footer justify-content-center">
-                  <button
-                    type="button"
-                    className="cs-btn cs-style1 cs-btn_lg cs-medium text-uppercase cs-primary_font cs-accent_bg_2 cs-accent_border_2 cs-white cs-accent_bg_hover cs-white_hover cs-accent_border_hover cs-smooth_scroll"
-                    onClick={() => setShowModal(false)}
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </div>
+            <img
+              src="../assets/img/success.gif"
+              alt=""
+              className="mx-auto mb-4 block max-w-[180px]"
+            />
+            <h4
+              id="sponsor-success-title"
+              className="font-goudy text-xl text-bfa-navy"
+            >
+              Thank you for your interest in sponsorship.
+            </h4>
+            <p className="mt-2 text-sm font-medium text-bfa-navy/60">
+              We will contact you shortly. If you have any urgent inquiries,
+              please feel free to contact us at{" "}
+              <a
+                href="tel:+442038283277"
+                className="font-semibold text-bfa-goldDeep no-underline hover:text-bfa-navy"
+              >
+                +44 20 3828 3277
+              </a>
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              className="mt-6 bg-bfa-navy px-7 py-2.5 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-bfa-navyDeep"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}
       {showModal2 && (
-        <div className="modal-overlay">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-bfa-navy/30 px-4">
           <div
-            className="modal"
-            tabIndex="-1"
+            className="w-full max-w-sm bg-white p-8 text-center shadow-xl"
             role="dialog"
-            aria-labelledby="exampleModalLongTitle"
-            aria-hidden="true"
-            style={{ display: "block" }}
+            aria-labelledby="sponsor-error-title"
+            aria-modal="true"
           >
-            <div className="modal-dialog modal-dialog-centered" role="document">
-              <div className="modal-content">
-                <div className="modal-body text-center">
-                  <img
-                    src="../assets/img/success.gif"
-                    alt="Flying image text-success mb-3"
-                    className="cs-flying_img cs-posiiton2 cs-to_up d-block mx-auto"
-                    style={{ maxWidth: "270px" }}
-                  />
-                  <h4
-                    className="mb-3 fw-bolder "
-                    style={{ textTransform: "capitalize" }}
-                  >
-                    {ErrorMessage}
-                  </h4>
-                </div>
-                <div className="modal-footer justify-content-center">
-                  <button
-                    type="button"
-                    className="cs-btn cs-style1 cs-btn_lg cs-medium text-uppercase cs-primary_font cs-accent_bg_2 cs-accent_border_2 cs-white cs-accent_bg_hover cs-white_hover cs-accent_border_hover cs-smooth_scroll"
-                    onClick={() => setShowModal(false)}
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </div>
+            <h4
+              id="sponsor-error-title"
+              className="font-goudy text-xl text-bfa-navy"
+            >
+              {ErrorMessage}
+            </h4>
+            <button
+              type="button"
+              onClick={() => setShowModal2(false)}
+              className="mt-6 bg-bfa-navy px-7 py-2.5 text-sm font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-bfa-navyDeep"
+            >
+              Close
+            </button>
           </div>
         </div>
       )}

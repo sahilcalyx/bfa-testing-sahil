@@ -103,8 +103,8 @@ const downloadCtaStyles = `
 
   .da-cta--2027 {
     background:
-      radial-gradient(80% 90% at 88% 0%, rgba(36, 58, 130, 0.5), transparent 58%),
-      linear-gradient(100deg, var(--bfa-navy, #0e103d) 0%, #12163f 48%, var(--bfa-navy-deep, #090a11) 100%);
+      radial-gradient(70% 80% at 50% 100%, rgba(224, 180, 90, 0.22), transparent 62%),
+      linear-gradient(0deg, var(--bfa-gold-pale, #fffceb) 0%, #ffffff 72%);
     border-top: 1px solid rgba(var(--bfa-gold-mid-rgb, 224, 180, 90), 0.45);
   }
 
@@ -129,7 +129,7 @@ const downloadCtaStyles = `
   }
 
   .da-cta--2027 .da-cta-title {
-    color: var(--bfa-gold-pale, #fffceb);
+    color: var(--bfa-navy, #0e103d);
     font-size: 56px;
     line-height: 1.15;
     margin-bottom: 18px;
@@ -175,7 +175,7 @@ const downloadCtaStyles = `
   }
 
   .da-cta--2027 .da-highlight {
-    background: linear-gradient(135deg, var(--bfa-gold-pale, #fffceb), var(--bfa-gold-light, #faf5a9) 42%, var(--bfa-gold-mid, #e0b45a));
+    background: linear-gradient(135deg, #8a6424, #c9963c 46%, #e0b45a);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -194,8 +194,8 @@ const downloadCtaStyles = `
     font-family: "Manrope", "Segoe UI", sans-serif !important;
   }
 
-  .bfa-download-page.bfa-goudy .da-cta--2027 p.da-cta-subtitle {
-    color: rgba(var(--bfa-gold-light-rgb, 250, 245, 169), 0.88);
+  .bfa-royal-2027.bfa-goudy .da-cta--2027 p.da-cta-subtitle {
+    color: rgba(14, 16, 61, 0.78);
     font-size: 1.35rem !important;
     font-weight: 500 !important;
     line-height: 1.65 !important;
@@ -223,7 +223,7 @@ const downloadCtaStyles = `
   }
 
   .da-cta--2027 .da-qr-title {
-    color: var(--bfa-gold-light, #faf5a9);
+    color: var(--bfa-navy, #0e103d);
     font-size: 16px !important;
     font-weight: 700 !important;
     letter-spacing: 0.16em !important;

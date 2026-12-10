@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet";
 import { NavLink } from "react-router-dom";
+import AboutHeroBanner from "../Components/AboutHeroBanner";
 
 const Faq = () => {
   const [activeAccordion, setActiveAccordion] = useState(0); // Set the initial active accordion to the first item
@@ -118,58 +119,14 @@ const Faq = () => {
       <div>
         {/* Start Hero Section */}
         <div className="cs-height_90 cs-height_lg_90" />
-        <div
-          className="cs-hero cs-style12 cs-type1 cs-center text-center  cs-parallax cs-hobble"
-
-          style={{
-            backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
-            height: "300px",
-          }}
-        >
-          <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
-            <div
-              className="cs-hero_pattern_in cs-bg_parallax"
-
-
-            />
-          </div>
-          <div
-            className="container wow fadeInDown"
-            data-wow-duration="1s"
-            data-wow-delay="0.2s"
-            style={{
-              visibility: "visible",
-              animationDuration: "1s",
-              animationDelay: "0.2s",
-              animationName: "fadeInDown",
-            }}
-          >
-            <div className="cs-hero_text text-left">
-              <h1
-                className="cs-hero_title cs-extra_bold cs-white text-uppercase pb-3 mb-0"
-                style={{ marginTop: "40px !important" }}
-              >
-                FAQ<span style={{ textTransform: "lowercase" }}>'s</span>
-              </h1>
-              <p className="pb-0 mb-0 text-left text-white">
-                Check our Frequently Asked Questions for answers to common
-                queries about our awards
-              </p>
-              <div className="cs-height_10 cs-height_lg_0" />
-            </div>
-          </div>
-          <div
-            className="cs-hero_img cs-bg"
-            data-src="../assets/img/creative-agency/hero-img.jpg"
-            style={{
-              backgroundImage:
-                'url("../assets/img/creative-agency/hero-img.jpg")',
-            }}
-          >
-            <div className="cs-hero_img_circle" />
-          </div>
-        </div>
+        <AboutHeroBanner
+          title={
+            <>
+              FAQ<span style={{ textTransform: "lowercase" }}>'s</span>
+            </>
+          }
+          subtitle="Check our Frequently Asked Questions for answers to common queries about our awards"
+        />
         {/* End Hero Section */}
       </div>
       <div className="cs-height_60 cs-height_lg_60" />

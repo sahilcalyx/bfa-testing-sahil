@@ -192,6 +192,55 @@
   }
 }
 
+/* Sponsorship categories: navy/gold pricing cards on 2027 pages */
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 {
+  overflow: hidden;
+  border: 1px solid rgba(224, 180, 90, 0.28);
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 16px 40px rgba(14, 16, 61, 0.08);
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1:hover {
+  box-shadow: 0 20px 56px rgba(14, 16, 61, 0.14);
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 .cs-pricing_name {
+  background: linear-gradient(90deg, #0e103d, #1a275c, #090a11) !important;
+  border-bottom: 1px solid rgba(224, 180, 90, 0.35);
+  border-radius: 0 !important;
+  color: #fff !important;
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 h6 {
+  color: var(--bfa-navy, #0e103d) !important;
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 .cs-pricing_feature {
+  margin-top: 28px;
+  margin-bottom: 24px;
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 .cs-pricing_feature li {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  color: rgba(14, 16, 61, 0.72);
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 .cs-pricing_btn {
+  border: 2px solid #e0b45a !important;
+  border-radius: 999px;
+  color: #0e103d !important;
+  font-weight: 700 !important;
+}
+
+.bfa-royal-2027.bfa-goudy .cs-pricing_table.cs-style1 .cs-pricing_btn:hover {
+  background-color: #0e103d !important;
+  border-color: #0e103d !important;
+  color: #faf5a9 !important;
+}
+
 /* Keep icon fonts. A blanket text rule would otherwise replace them. */
 .bfa-royal-2027 .fas,
 .bfa-royal-2027 .far,

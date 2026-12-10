@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet";
+import AboutHeroBanner from "../Components/AboutHeroBanner";
 
 const TermsAndConditions = () => {
   return (
@@ -27,44 +28,10 @@ const TermsAndConditions = () => {
 
       <div>
         <div className="cs-height_90 cs-height_lg_90" />
-        <div
-          className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble"
-          style={{
-            backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
-          }}
-        >
-          <div className="cs-hero_pattern cs-hover_layer3">
-            <div
-              className="cs-hero_pattern_in cs-bg_parallax"
-              data-src="../assets/img/event-conference/hero-pattern.png"
-            />
-          </div>
-
-          <div
-            className="container wow fadeInDown"
-            data-wow-duration="1s"
-            data-wow-delay="0.2s"
-            style={{
-              visibility: "visible",
-              animationDuration: "1s",
-              animationDelay: "0.2s",
-              animationName: "fadeInDown",
-            }}
-          >
-            <div className="cs-hero_text text-left">
-              <h1
-                className="cs-hero_title cs-extra_bold cs-white pb-3 mb-0"
-                style={{ marginTop: "40px" }}
-              >
-                Terms and Conditions
-              </h1>
-              <p className="pb-0 mb-0 text-left text-white">
-                Please review the following Terms and Conditions that outline the guidelines and requirements.
-              </p>
-            </div>
-          </div>
-        </div>
+        <AboutHeroBanner
+          title="Terms and Conditions"
+          subtitle="Please review the following Terms and Conditions that outline the guidelines and requirements."
+        />
       </div>
 
       <div className="cs-height_40 cs-height_lg_20" />

@@ -31,7 +31,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -43,7 +43,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -55,7 +55,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -69,7 +69,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/8.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/8.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -82,7 +82,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/6.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/6.png" alt="" /> 
                     </div>
                   </li>
                   {/* <li className='row align-items-center'>
@@ -94,7 +94,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li> */}
                 
@@ -119,7 +119,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -132,7 +132,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -149,7 +149,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -165,7 +165,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -180,7 +180,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -195,7 +195,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -211,7 +211,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -223,7 +223,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                 </ul>
@@ -243,7 +243,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/3.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/3.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -265,7 +265,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -289,7 +289,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -302,7 +302,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -314,7 +314,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -326,7 +326,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -339,7 +339,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -351,7 +351,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -363,7 +363,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/6.png" alt />  
+                    <img style={{width: '80%'}} src="../assets/img/pricing/6.png" alt="" />  
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -377,7 +377,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt />  
+                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" />  
                     </div>
                   </li>
                 
@@ -427,7 +427,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -439,7 +439,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -451,7 +451,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -464,7 +464,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/5.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/5.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -477,7 +477,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/4.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/4.png" alt="" /> 
                     </div>
                   </li>
                   {/* <li className='row align-items-center'>
@@ -489,7 +489,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li> */}
                
@@ -514,7 +514,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                 <li className='row align-items-center'>
@@ -528,7 +528,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                 
@@ -545,7 +545,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -561,7 +561,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -577,7 +577,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -592,7 +592,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -608,7 +608,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                    <li className='row align-items-center'>
@@ -620,7 +620,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   
@@ -641,7 +641,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/2.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/2.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -663,7 +663,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -682,7 +682,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -694,7 +694,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -706,7 +706,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -718,7 +718,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                
@@ -731,7 +731,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -743,7 +743,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -755,7 +755,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/4.png" alt />  
+                    <img style={{width: '80%'}} src="../assets/img/pricing/4.png" alt="" />  
                     </div>
                   </li>
                  <li className='row align-items-center'>
@@ -769,7 +769,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt />  
+                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" />  
                     </div>
                   </li>
                 </ul>
@@ -818,7 +818,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -830,7 +830,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -842,7 +842,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -855,7 +855,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/3.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/3.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -867,7 +867,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/3.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/3.png" alt="" /> 
                     </div>
                   </li>
                   {/* <li className='row align-items-center'>
@@ -879,7 +879,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li> */}
                
@@ -900,7 +900,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                 <li className='row align-items-center'>
@@ -913,7 +913,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                 
@@ -931,7 +931,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                
@@ -947,7 +947,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -961,7 +961,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -976,7 +976,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                 
@@ -992,7 +992,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                    <li className='row align-items-center'>
@@ -1004,7 +1004,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                 </ul>
@@ -1024,7 +1024,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/1.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/1.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -1046,7 +1046,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                  
@@ -1070,7 +1070,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -1082,7 +1082,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt /> 
+                 <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -1094,7 +1094,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -1106,7 +1106,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                
@@ -1119,7 +1119,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -1131,7 +1131,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt /> 
+                    <img style={{width: '80%'}} src="../assets/img/pricing/NA.png" alt="" /> 
                     </div>
                   </li>
                   <li className='row align-items-center'>
@@ -1144,7 +1144,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/2.png" alt />  
+                    <img style={{width: '80%'}} src="../assets/img/pricing/2.png" alt="" />  
                     </div>
                   </li>
                  <li className='row align-items-center'>
@@ -1158,7 +1158,7 @@ const PrcingTable = () => {
                    </div>
                     <div className='col-2 '>
                    
-                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt />  
+                    <img style={{width: '80%'}} src="../assets/img/pricing/p-icon.png" alt="" />  
                     </div>
                   </li>
                 </ul>

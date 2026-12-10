@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet";
+import AboutHeroBanner from "../Components/AboutHeroBanner";
 
 const PrivacyPolicy = () => {
   return (
@@ -26,53 +27,10 @@ const PrivacyPolicy = () => {
       <div>
         <div className="cs-height_90 cs-height_lg_90" />
         {/* Start Hero Seciton */}
-        <div
-          className="cs-hero cs-style12 cs-type1 cs-center text-center  cs-parallax cs-hobble"
-          
-          style={{
-            backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
-          }}
-        >
-          <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
-            <div
-              className="cs-hero_pattern_in cs-bg_parallax"
-            
-            
-            />
-          </div>
-          <div
-            className="container wow fadeInUp"
-            data-wow-duration="1s"
-            data-wow-delay="0.2s"
-            style={{
-              visibility: "visible",
-              animationDuration: "1s",
-              animationDelay: "0.2s",
-              animationName: "fadeInUp",
-            }}
-          >
-            <div className="cs-hero_text text-left" >
-            <h1 className="cs-hero_title cs-extra_bold cs-white pb-3 mb-0" style={{marginTop: '40px !important'}}>
-              Privacy Policy
-              
-            </h1>
-            <p className="pb-0 mb-0 text-left text-white">We are committed to protecting your personal information and upholding the highest standards of data privacy.
-            </p>
-            <div className="cs-height_10 cs-height_lg_0" />
-          </div>
-          </div>
-          <div
-            className="cs-hero_img cs-bg"
-            data-src="../assets/img/creative-agency/hero-img.jpg"
-            style={{
-              backgroundImage:
-                'url("../assets/img/creative-agency/hero-img.jpg")',
-            }}
-          >
-            <div className="cs-hero_img_circle" />
-          </div>
-        </div>
+        <AboutHeroBanner
+          title="Privacy Policy"
+          subtitle="We are committed to protecting your personal information and upholding the highest standards of data privacy."
+        />
       </div>
      <div className="container mt-4">
       <h4>Purpose and Scope</h4>

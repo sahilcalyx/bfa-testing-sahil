@@ -4,62 +4,42 @@ import Timeline from "@/components/ui/timeline";
 import AboutHeroBanner from "../Components/AboutHeroBanner";
 import DownloadCTASection from "../Components/DownloadCTASection";
 
+const benefitIcon = (file) =>
+  `/assets/img/bfa-2027-theme/bfa-icons/${encodeURIComponent(file)}`;
+
 const BENEFITS = [
   {
     title: "Industry Recognition & Credibility",
     body: "Gain recognition for your achievements and strengthen your reputation within the financial ecosystem.",
-    radius: "rounded-tl-[70px]",
+    icon: benefitIcon("Industry Recognition & Credibility.png"),
   },
   {
     title: "Brand Visibility & Media Exposure",
     body: "Showcase your business to a wider audience through dedicated marketing, media coverage and digital platforms.",
-    radius: "rounded-none",
+    icon: benefitIcon("Icons_Brand Visibility & Media Exposure.png"),
   },
   {
     title: "Strategic Networking Opportunities",
     body: "Connect with industry leaders, decision-makers, innovators and potential business partners.",
-    radius: "rounded-tr-[70px]",
+    icon: benefitIcon("Strategic Networking Opportunities.png"),
   },
   {
     title: "Competitive Market Positioning",
     body: "Differentiate your business by showcasing your innovation, expertise and industry contributions.",
-    radius: "rounded-bl-[70px]",
+    icon: benefitIcon("Competitive Market Positioning.png"),
   },
   {
     title: "Business Growth & Collaboration",
     body: "Discover new opportunities, build meaningful relationships and explore potential partnerships.",
-    radius: "rounded-none",
+    icon: benefitIcon("Business Growth & Collaboration.png"),
   },
   {
     title: "Celebrating Talent & Achievement",
     body: "Recognise the people, teams and ideas driving progress within your organisation and the wider industry.",
-    radius: "rounded-br-[70px]",
+    icon: benefitIcon("Celebrating Talent & Achievement.png"),
+    iconScale: "scale-[1.12]",
   },
 ];
-
-const BenefitStar = () => (
-  <svg
-    width="75"
-    height="75"
-    viewBox="0 0 128 128"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-    className="h-[64px] w-[64px] transition-transform duration-300 group-hover:scale-110 md:h-[70px] md:w-[70px]"
-  >
-    <path
-      d="M68.05 7.23l13.46 30.7a7.047 7.047 0 0 0 5.82 4.19l32.79 2.94c3.71.54 5.19 5.09 2.5 7.71l-24.7 20.75c-2 1.68-2.91 4.32-2.36 6.87l7.18 33.61c.63 3.69-3.24 6.51-6.56 4.76L67.56 102a7.033 7.033 0 0 0-7.12 0l-28.62 16.75c-3.31 1.74-7.19-1.07-6.56-4.76l7.18-33.61c.54-2.55-.36-5.19-2.36-6.87L5.37 52.78c-2.68-2.61-1.2-7.17 2.5-7.71l32.79-2.94a7.047 7.047 0 0 0 5.82-4.19l13.46-30.7c1.67-3.36 6.45-3.36 8.11-.01z"
-      fill="#fdd835"
-    />
-    <path
-      d="M67.07 39.77l-2.28-22.62c-.09-1.26-.35-3.42 1.67-3.42c1.6 0 2.47 3.33 2.47 3.33l6.84 18.16c2.58 6.91 1.52 9.28-.97 10.68c-2.86 1.6-7.08.35-7.73-6.13z"
-      fill="#ffff8d"
-    />
-    <path
-      d="M95.28 71.51L114.9 56.2c.97-.81 2.72-2.1 1.32-3.57c-1.11-1.16-4.11.51-4.11.51l-17.17 6.71c-5.12 1.77-8.52 4.39-8.82 7.69c-.39 4.4 3.56 7.79 9.16 3.97z"
-      fill="#f4b400"
-    />
-  </svg>
-);
 
 const About = () => {
   return (
@@ -141,39 +121,51 @@ const About = () => {
       <section className="bfa-benefits-2027 relative overflow-hidden bg-[#f8f6f0] py-16 md:py-24">
         <style>{`
           .bfa-benefits-2027 .bfa-benefit-card {
-            background: linear-gradient(145deg, #0e103d 0%, #0e103d 42%, #090a11 100%);
-            box-shadow: 0 20px 50px rgba(14, 16, 61, 0.28);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
-            border: 1px solid rgba(224, 180, 90, 0.4);
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
           }
-          .bfa-benefits-2027 .bfa-benefit-card:hover {
-            transform: translateY(-8px);
-            background: #ffffff;
-            border-color: rgba(14, 16, 61, 0.12);
-            box-shadow: 0 24px 60px rgba(14, 16, 61, 0.14);
+          .bfa-benefits-2027 .bfa-benefit-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            height: 3px;
           }
-          .bfa-benefits-2027 .bfa-benefit-card .bfa-benefit-icon {
-            background: rgba(250, 245, 169, 0.12);
-            box-shadow: inset 0 0 0 1px rgba(224, 180, 90, 0.45);
-            transition: background 0.35s ease, box-shadow 0.35s ease;
+          .bfa-benefits-2027 .bfa-benefit-mark {
+            margin-bottom: 1.35rem;
           }
-          .bfa-benefits-2027 .bfa-benefit-card:hover .bfa-benefit-icon {
-            background: rgba(14, 16, 61, 0.06);
-            box-shadow: inset 0 0 0 1px rgba(14, 16, 61, 0.1);
+          .bfa-benefits-2027 .bfa-benefit-card--navy {
+            background:
+              radial-gradient(120% 90% at 100% 0%, rgba(224, 180, 90, 0.2), transparent 48%),
+              linear-gradient(165deg, #1a1d52 0%, #0e103d 54%, #090b22 100%);
+            border: 1px solid rgba(224, 180, 90, 0.42);
+            box-shadow: 0 18px 44px rgba(14, 16, 61, 0.2);
           }
-          .bfa-benefits-2027 .bfa-benefit-card .bfa-benefit-title {
-            color: #faf5a9;
-            transition: color 0.35s ease;
+          .bfa-benefits-2027 .bfa-benefit-card--navy::before {
+            background: linear-gradient(90deg, #f6e7c3, #e0b45a 46%, #8d6a2e);
           }
-          .bfa-benefits-2027 .bfa-benefit-card:hover .bfa-benefit-title {
+          .bfa-benefits-2027 .bfa-benefit-card--gold {
+            background: linear-gradient(168deg, #fff6e4 0%, #f4ddb0 40%, #e4c07a 100%);
+            border: 1px solid rgba(122, 86, 28, 0.35);
+            box-shadow: 0 18px 40px rgba(120, 88, 28, 0.16);
+          }
+          .bfa-benefits-2027 .bfa-benefit-card--gold::before {
+            background: linear-gradient(90deg, #0e103d, #24306a 72%, #e0b45a);
+          }
+          .bfa-benefits-2027 .bfa-benefit-card--navy .bfa-benefit-title {
+            color: #f6e7c3;
+          }
+          .bfa-benefits-2027 .bfa-benefit-card--gold .bfa-benefit-title {
             color: #0e103d;
           }
-          .bfa-benefits-2027 .bfa-benefit-card .bfa-benefit-body {
-            color: rgba(255, 252, 235, 0.72);
-            transition: color 0.35s ease;
+          .bfa-benefits-2027 .bfa-benefit-card--navy .bfa-benefit-body {
+            color: rgba(255, 252, 235, 0.78);
           }
-          .bfa-benefits-2027 .bfa-benefit-card:hover .bfa-benefit-body {
-            color: rgba(14, 16, 61, 0.68);
+          .bfa-benefits-2027 .bfa-benefit-card--gold .bfa-benefit-body {
+            color: rgba(14, 16, 61, 0.78);
           }
           .bfa-benefits-2027 .bfa-benefits-title,
           .bfa-benefits-2027 .bfa-benefits-title span {
@@ -199,14 +191,22 @@ const About = () => {
             </h2>
           </div>
 
-          <div className="mt-12 flex flex-wrap justify-center gap-6 lg:gap-7">
-            {BENEFITS.map((item) => (
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {BENEFITS.map((item, index) => (
               <article
                 key={item.title}
-                className={`bfa-benefit-card group w-full cursor-default p-8 sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.2rem)] ${item.radius}`}
+                className={`bfa-benefit-card h-full p-7 md:p-8 ${
+                  index % 2 === 0 ? "bfa-benefit-card--navy" : "bfa-benefit-card--gold"
+                }`}
               >
-                <div className="bfa-benefit-icon mb-6 flex h-[96px] w-[96px] items-center justify-center rounded-full md:h-[110px] md:w-[110px]">
-                  <BenefitStar />
+                <div className="bfa-benefit-mark">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    width={500}
+                    height={500}
+                    className={`h-[72px] w-[72px] object-contain md:h-[80px] md:w-[80px] ${item.iconScale ?? ""}`}
+                  />
                 </div>
                 <h3 className="bfa-benefit-title font-goudy text-[1.2rem] font-bold leading-snug md:text-[1.3rem]">
                   {item.title}
@@ -272,7 +272,7 @@ const About = () => {
         </div>
       </section>
 
-      <DownloadCTASection />
+      <DownloadCTASection variant="2027" />
     </div>
   );
 };

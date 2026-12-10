@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Handshake, Medal, TrendingUp, Users } from "lucide-react";
 import DataConfluenceHero from "@/components/ui/data-confluence-hero";
 
 const PARTICLES = [
@@ -25,6 +26,29 @@ const KEY_POINTS = [
   { id: "", label: "Networking sessions" },
   { id: "", label: "Thought-leadership" },
   { id: "", label: "Lead generation" },
+];
+
+const ATTEND_POINTS = [
+  {
+    title: "Connect",
+    copy: "Engage with the leaders and innovators shaping finance.",
+    Icon: Users,
+  },
+  {
+    title: "Collaborate",
+    copy: "Build meaningful partnerships and unlock new business opportunities.",
+    Icon: Handshake,
+  },
+  {
+    title: "Elevate",
+    copy: "Amplify your brand presence and industry influence.",
+    Icon: TrendingUp,
+  },
+  {
+    title: "Celebrate",
+    copy: "Recognise excellence and the innovations driving progress.",
+    Icon: Medal,
+  },
 ];
 
 /**
@@ -159,24 +183,69 @@ const BFA27Section = () => {
         .bfa27-hero .bfa27-copy-panel {
           display: grid;
           grid-template-columns: 1fr;
-          gap: 1rem 1.5rem;
+          gap: 0.75rem;
           width: 100%;
           max-width: 100%;
           min-width: 0;
           margin: 0;
-          padding: 1.15rem 1.25rem;
-          border: 1px solid rgba(224, 180, 90, 0.38);
-          border-radius: 1.15rem;
-          background: rgba(9, 10, 17, 0.78);
-          box-shadow: 0 18px 50px rgba(9, 10, 17, 0.35);
-          backdrop-filter: blur(10px);
+          padding: 0;
+          border: 0;
+          background: transparent;
+          box-shadow: none;
           box-sizing: border-box;
         }
-        .bfa27-hero .bfa27-copy-panel p {
-          margin: 0 !important;
+        .bfa27-hero .bfa27-copy-point {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          align-items: center;
+          gap: 0.85rem 1rem;
           min-width: 0;
-          overflow-wrap: break-word;
-          word-wrap: break-word;
+          margin: 0;
+          padding: 0.85rem 1rem;
+          border: 1px solid rgba(212, 176, 106, 0.42);
+          border-radius: 1.15rem;
+          background: rgba(8, 11, 28, 0.72);
+          box-shadow: inset 0 1px 0 rgba(255, 236, 196, 0.08);
+        }
+        .bfa27-hero .bfa27-copy-icon {
+          display: grid;
+          place-items: center;
+          width: 3.15rem;
+          height: 3.15rem;
+          border: 1.5px solid #d4b06a;
+          border-radius: 999px;
+          background: rgba(14, 16, 61, 0.9);
+          color: #e0b45a;
+        }
+        .bfa27-hero .bfa27-copy-icon svg {
+          width: 1.35rem;
+          height: 1.35rem;
+        }
+        .bfa27-hero .bfa27-copy-text {
+          min-width: 0;
+        }
+        .bfa27-hero .bfa27-copy-panel p {
+          margin: 0 0 0.2rem !important;
+          color: #f4e7c8 !important;
+          font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
+          font-size: 0.78rem !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.14em !important;
+          line-height: 1.2 !important;
+          text-align: left;
+          text-transform: uppercase;
+        }
+        .bfa27-hero .bfa27-pill-copy {
+          display: block;
+          margin: 0;
+          color: rgba(255, 252, 235, 0.86) !important;
+          font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
+          font-size: 0.95rem !important;
+          font-weight: 500 !important;
+          letter-spacing: 0 !important;
+          line-height: 1.4 !important;
+          text-align: left;
+          text-transform: none !important;
         }
         .bfa27-hero [data-dch-copy] strong {
           color: #e0b45a !important;
@@ -212,12 +281,18 @@ const BFA27Section = () => {
             grid-template-columns: 1fr !important;
             width: 100% !important;
             max-width: 100% !important;
-            min-width: 0 !important;
-            min-height: 30rem;
-            gap: 1rem !important;
-            padding: 1.45rem 1.15rem 1.6rem !important;
-            border-radius: 1rem;
-            box-sizing: border-box !important;
+            gap: 0.65rem !important;
+          }
+          .bfa27-hero .bfa27-copy-point {
+            padding: 0.75rem 0.8rem;
+            gap: 0.75rem;
+          }
+          .bfa27-hero .bfa27-copy-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+          }
+          .bfa27-hero .bfa27-pill-copy {
+            font-size: 0.84rem !important;
           }
           /* Hold the black copy panel until trails + trophy finish */
           .bfa27-hero [data-dch-copy] {
@@ -248,7 +323,8 @@ const BFA27Section = () => {
         }
         @media (min-width: 768px) {
           .bfa27-hero .bfa27-copy-panel {
-            grid-template-columns: 1.35fr 1fr;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem 1rem;
           }
         }
         @media (min-width: 1100px) {
@@ -256,9 +332,10 @@ const BFA27Section = () => {
             font-size: 0.9375rem !important;
           }
           .bfa27-hero .bfa27-copy-panel {
-            grid-template-columns: 1.45fr 1fr 1fr 0.95fr;
-            gap: 1.15rem 1.65rem;
-            padding: 1.35rem 1.5rem;
+            gap: 0.95rem 1.15rem;
+          }
+          .bfa27-hero .bfa27-pill-copy {
+            font-size: 1rem !important;
           }
         }
         .bfa27-stage {
@@ -552,30 +629,17 @@ const BFA27Section = () => {
         showTags
         description={
           <div className="bfa27-copy-panel">
-            <p>
-              The Brit FinTech Awards 2027 is the next chapter—bringing together
-              the innovators, disruptors, and industry shapers driving financial
-              services forward. As the UK’s leading platform for recognising MSB
-              and fintech excellence, the awards celebrate the achievements of
-              MSBs, startups, and established players across the sector.
-            </p>
-            <p>
-              Expect enhanced engagement opportunities, including{" "}
-              <strong>1-2-1 meetings, dedicated exhibit space</strong>, and
-              expanded <strong>networking sessions</strong> designed to spark
-              collaboration.
-            </p>
-            <p>
-              Sponsors and participants gain access to strategic{" "}
-              <strong>lead generation</strong>, premium{" "}
-              <strong>brand-building</strong> and{" "}
-              <strong>thought-leadership</strong> opportunities.
-            </p>
-            <p>
-              Be part of an unforgettable evening where recognition meets
-              opportunity—celebrating the innovation that will shape the future
-              of finance.
-            </p>
+            {ATTEND_POINTS.map(({ title, copy, Icon }) => (
+              <article key={title} className="bfa27-copy-point">
+                <span className="bfa27-copy-icon" aria-hidden="true">
+                  <Icon strokeWidth={1.6} />
+                </span>
+                <div className="bfa27-copy-text">
+                  <p>{title}</p>
+                  <span className="bfa27-pill-copy">{copy}</span>
+                </div>
+              </article>
+            ))}
           </div>
         }
       />

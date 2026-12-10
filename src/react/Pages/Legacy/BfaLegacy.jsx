@@ -10,6 +10,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import AboutHeroBanner from "../../Components/AboutHeroBanner";
 
 const LinkedinIcon = ({ size = 16, className = "" }) => (
   <svg
@@ -112,7 +113,32 @@ const founders = [
 
 const BfaLegacy = () => {
   return (
-    <div className="min-h-[60vh] bg-zinc-50 text-zinc-900 font-['Outfit',system-ui,sans-serif]">
+    <div className="bfa-legacy-fonts min-h-[60vh] bg-zinc-50 text-zinc-900">
+      <style>{`
+        @font-face {
+          font-family: "GoudyOldStyle";
+          src: url("/fonts/GoudyOldStyle-Roman.ttf?v=4") format("truetype");
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+        }
+        .bfa-legacy-fonts,
+        .bfa-legacy-fonts p,
+        .bfa-legacy-fonts li,
+        .bfa-legacy-fonts span,
+        .bfa-legacy-fonts a,
+        .bfa-legacy-fonts button {
+          font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+        }
+        .bfa-legacy-fonts h1,
+        .bfa-legacy-fonts h2,
+        .bfa-legacy-fonts h3,
+        .bfa-legacy-fonts h4,
+        .bfa-legacy-fonts h5,
+        .bfa-legacy-fonts h6 {
+          font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+        }
+      `}</style>
       <Helmet>
         <title>BFA Legacy | Brit FinTech Awards</title>
         <meta
@@ -121,51 +147,13 @@ const BfaLegacy = () => {
         />
       </Helmet>
 
-      <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet"
-      />
-
       {/* Page header */}
       <div>
         <div className="cs-height_90 cs-height_lg_80" />
-        <div
-          className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble bfa-legacy-hero"
-          style={{
-            backgroundImage:
-              'url("/assets/img/event-conference/hero-img.jpg")',
-          }}
-        >
-          <div className="cs-hero_pattern cs-hover_layer3">
-            <div className="cs-hero_pattern_in cs-bg_parallax" />
-          </div>
-          <div
-            className="container wow fadeInDown"
-            data-wow-duration="1s"
-            data-wow-delay="0.2s"
-          >
-            <div className="cs-hero_text text-left">
-              <h1 className="cs-hero_title cs-extra_bold cs-white text-uppercase pb-3 mb-0">
-                Our Legacy of Excellence
-              </h1>
-              <p className="text-left text-white mb-0 max-w-3xl text-base md:text-lg leading-relaxed opacity-95">
-                From pioneering fintech startups to established industry
-                leaders, Brit FinTech Awards has celebrated the organisations,
-                innovators, and visionaries shaping the future of financial
-                services.
-              </p>
-            </div>
-          </div>
-          <div
-            className="cs-hero_img cs-bg"
-            style={{
-              backgroundImage:
-                'url("/assets/img/creative-agency/hero-img.jpg")',
-            }}
-          >
-            <div className="cs-hero_img_circle" />
-          </div>
-        </div>
+        <AboutHeroBanner
+          title="Our Legacy of Excellence"
+          subtitle="From pioneering fintech startups to established industry leaders, Brit FinTech Awards has celebrated the organisations, innovators, and visionaries shaping the future of financial services."
+        />
       </div>
 
       {/* Body Section */}
