@@ -436,25 +436,7 @@ const BFA27Section = () => {
           opacity: 0.55;
         }
         .bfa27-trophy-baseglow {
-          position: absolute;
-          left: 50%;
-          bottom: -6px;
-          z-index: 0;
-          width: 240px;
-          height: 130px;
-          transform: translateX(-50%) scaleY(0.6);
-          transform-origin: center bottom;
-          background: radial-gradient(
-            ellipse 48% 78% at 50% 100%,
-            rgba(255, 228, 160, 0.92) 0%,
-            rgba(224, 168, 62, 0.5) 26%,
-            rgba(176, 112, 36, 0.16) 52%,
-            transparent 74%
-          );
-          filter: blur(8px);
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.9s ease 0.45s, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+          display: none;
         }
         .bfa27-trophy-anchor.is-shown .bfa27-trophy-baseglow {
           opacity: 1;
@@ -485,9 +467,7 @@ const BFA27Section = () => {
           opacity: 1;
         }
         .bfa27-trophy {
-          filter:
-            drop-shadow(0 16px 14px rgba(5, 6, 14, 0.55))
-            drop-shadow(0 0 10px rgba(255, 228, 196, 0.16));
+          filter: drop-shadow(0 16px 14px rgba(5, 6, 14, 0.55));
         }
         .bfa27-trophy-shadow {
           position: absolute;
@@ -542,17 +522,7 @@ const BFA27Section = () => {
           opacity: 1;
         }
         .bfa27-particle {
-          position: absolute;
-          left: 50%;
-          bottom: 8px;
-          z-index: 2;
-          width: var(--s);
-          height: var(--s);
-          margin-left: calc(var(--s) / -2);
-          border-radius: 50%;
-          background: radial-gradient(circle, #fff8e4 0%, #f3d27a 45%, #c8922e 100%);
-          box-shadow: 0 0 8px 1px rgba(224, 176, 72, 0.85);
-          opacity: 0;
+          display: none;
         }
         .bfa27-trophy-anchor.is-shown .bfa27-particle {
           animation: bfa27-spark var(--dur) ease-out var(--delay) infinite;
@@ -679,8 +649,8 @@ const BFA27Section = () => {
         tributaries={11}
         flowSpeed={1}
         groundPoints={28}
-        depthBlur={11}
-        glow={0.72}
+        depthBlur={0}
+        glow={0}
         cameraTravel={950}
         showTags
         description={renderAttendPoints()}

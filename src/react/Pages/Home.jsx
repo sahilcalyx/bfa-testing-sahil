@@ -336,9 +336,13 @@ Brit Fintech Awards 2026."
         {/* Compare B: <HeroFilmGate2026 /> */}
         {/* <HeroKineticStrip2026 /> */}
         {/* <WinnerBanner2026 /> */}
+        {/* <AnimatedStatsBeige stats={statsData} /> */}
+        <AnimatedStats stats={statsData} />  
+        <WhoAttendsBfaTabsSection />
+       
         <BFA27Section />
-        {/* <AnimatedStats stats={statsData} />   */}
-        <AnimatedStatsBeige stats={statsData} />
+        
+       
         {/* {SHOW_RI27_SECTION && <RegisterInterest2027Section />} */}
       
         {/* <BFA26Section /> */}
@@ -387,8 +391,8 @@ Brit Fintech Awards 2026."
 
         {/* <div className="cs-height_20 cs-height_lg_20" /> */}
        
-        <WhoAttendsBfaTabsSection />
-        <Gallery2026 />
+       
+        {/* <Gallery2026 />
 
         <VideoGallerySection
           subtitle="BFA26 • CELEBRATING 26 OUTSTANDING WINNERS"
@@ -401,7 +405,7 @@ Brit Fintech Awards 2026."
               title: "Celebrating 26 Outstanding Winners",
             },
           ]}
-        />
+        /> */}
         
         <div className="cs-height_60 cs-height_lg_45" />
         <TestimonialCommon />

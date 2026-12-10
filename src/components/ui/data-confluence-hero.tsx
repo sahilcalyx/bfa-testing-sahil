@@ -667,15 +667,17 @@ export default function DataConfluenceHero({
         const sy = HORIZON + FCH / zp;
         const core = clamp((nd.size * 7000) / zp, 2.4, 8);
         const breathe = 0.75 + 0.25 * Math.sin(f / 26 + nd.phase);
-        const halo = core * 5;
-        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, halo);
-        g.addColorStop(0, palette.glow);
-        g.addColorStop(0.3, palette.glow);
-        g.addColorStop(1, palette.clear);
         const depthA = clamp(1 - (zp - 5000) / 8000, 0.35, 1);
-        ctx.globalAlpha = on * breathe * depthA * (palette.dark ? 0.8 : 0.55) * clamp(L.glow, 0.3, 2);
-        ctx.fillStyle = g;
-        ctx.fillRect(sx - halo, sy - halo, halo * 2, halo * 2);
+        if (L.glow > 0) {
+          const halo = core * 5;
+          const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, halo);
+          g.addColorStop(0, palette.glow);
+          g.addColorStop(0.3, palette.glow);
+          g.addColorStop(1, palette.clear);
+          ctx.globalAlpha = on * breathe * depthA * (palette.dark ? 0.8 : 0.55) * clamp(L.glow, 0, 2);
+          ctx.fillStyle = g;
+          ctx.fillRect(sx - halo, sy - halo, halo * 2, halo * 2);
+        }
         ctx.globalAlpha = on * depthA * (palette.dark ? 0.95 : 0.85);
         ctx.fillStyle = palette.dark ? palette.pulse : palette.trunk;
         ctx.beginPath();
