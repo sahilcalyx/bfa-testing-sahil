@@ -491,7 +491,7 @@ const ThemePrototype2027 = () => {
       />
 
       {/* ------------------------------------------------------------ Hero */}
-      <HeroSpotlight2027 royal onRegister={scrollToForm} reduceMotion={reduceMotion} />
+      {/* <HeroSpotlight2027 royal onRegister={scrollToForm} reduceMotion={reduceMotion} /> */}
       {/* Navy twin of the light hero — same layout, theme blue + gold type */}
       <HeroSpotlight2027
         navy
@@ -544,7 +544,7 @@ const ThemePrototype2027 = () => {
       </Section>
 
       {/* --------------------------------------------------- Opportunities */}
-      <Section $tone="raised" id="opportunities">
+      {/* <Section $tone="raised" id="opportunities">
         <Container>
           <SectionHead>
             <motion.div {...reveal()}>
@@ -594,7 +594,7 @@ const ThemePrototype2027 = () => {
             ))}
           </CardGrid>
         </Container>
-      </Section>
+      </Section> */}
 
       <Offers aria-labelledby="bfa27-blue-offers-title">
         <OffersProposalFrame reduceMotion={!!reduceMotion} />

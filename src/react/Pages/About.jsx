@@ -58,7 +58,6 @@ const About = () => {
           className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(224,180,90,0.16),transparent_70%)]"
         />
         <div className="container relative z-[1]">
-          <div className="mx-auto max-w-4xl">
             <p className="mb-3 font-manrope text-xs font-semibold uppercase tracking-[0.2em] text-bfa-goldDeep md:text-sm">
               Inception
             </p>
@@ -113,7 +112,6 @@ const About = () => {
                 connections create lasting value.
               </p>
             </div>
-          </div>
         </div>
       </section>
 
@@ -124,6 +122,11 @@ const About = () => {
             position: relative;
             overflow: hidden;
             border-radius: 22px;
+            background:
+              radial-gradient(120% 90% at 100% 0%, rgba(224, 180, 90, 0.2), transparent 48%),
+              linear-gradient(165deg, #1a1d52 0%, #0e103d 54%, #090b22 100%);
+            border: 1px solid rgba(224, 180, 90, 0.42);
+            box-shadow: 0 18px 44px rgba(14, 16, 61, 0.2);
           }
           .bfa-benefits-2027 .bfa-benefit-card::before {
             content: "";
@@ -133,39 +136,16 @@ const About = () => {
             right: 0;
             z-index: 2;
             height: 3px;
+            background: linear-gradient(90deg, #f6e7c3, #e0b45a 46%, #8d6a2e);
           }
           .bfa-benefits-2027 .bfa-benefit-mark {
             margin-bottom: 1.35rem;
           }
-          .bfa-benefits-2027 .bfa-benefit-card--navy {
-            background:
-              radial-gradient(120% 90% at 100% 0%, rgba(224, 180, 90, 0.2), transparent 48%),
-              linear-gradient(165deg, #1a1d52 0%, #0e103d 54%, #090b22 100%);
-            border: 1px solid rgba(224, 180, 90, 0.42);
-            box-shadow: 0 18px 44px rgba(14, 16, 61, 0.2);
-          }
-          .bfa-benefits-2027 .bfa-benefit-card--navy::before {
-            background: linear-gradient(90deg, #f6e7c3, #e0b45a 46%, #8d6a2e);
-          }
-          .bfa-benefits-2027 .bfa-benefit-card--gold {
-            background: linear-gradient(168deg, #fff6e4 0%, #f4ddb0 40%, #e4c07a 100%);
-            border: 1px solid rgba(122, 86, 28, 0.35);
-            box-shadow: 0 18px 40px rgba(120, 88, 28, 0.16);
-          }
-          .bfa-benefits-2027 .bfa-benefit-card--gold::before {
-            background: linear-gradient(90deg, #0e103d, #24306a 72%, #e0b45a);
-          }
-          .bfa-benefits-2027 .bfa-benefit-card--navy .bfa-benefit-title {
+          .bfa-benefits-2027 .bfa-benefit-title {
             color: #f6e7c3;
           }
-          .bfa-benefits-2027 .bfa-benefit-card--gold .bfa-benefit-title {
-            color: #0e103d;
-          }
-          .bfa-benefits-2027 .bfa-benefit-card--navy .bfa-benefit-body {
+          .bfa-benefits-2027 .bfa-benefit-body {
             color: rgba(255, 252, 235, 0.78);
-          }
-          .bfa-benefits-2027 .bfa-benefit-card--gold .bfa-benefit-body {
-            color: rgba(14, 16, 61, 0.78);
           }
           .bfa-benefits-2027 .bfa-benefits-title,
           .bfa-benefits-2027 .bfa-benefits-title span {
@@ -192,12 +172,10 @@ const About = () => {
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {BENEFITS.map((item, index) => (
+            {BENEFITS.map((item) => (
               <article
                 key={item.title}
-                className={`bfa-benefit-card h-full p-7 md:p-8 ${
-                  index % 2 === 0 ? "bfa-benefit-card--navy" : "bfa-benefit-card--gold"
-                }`}
+                className="bfa-benefit-card h-full p-7 md:p-8"
               >
                 <div className="bfa-benefit-mark">
                   <img

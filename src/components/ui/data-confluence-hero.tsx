@@ -550,9 +550,9 @@ export default function DataConfluenceHero({
       // On narrow screens, shift the crop right so the trunk and the
       // vanishing point both stay in view.
       const aspect = W / Math.max(1, H);
-      const focusX = FRAME_W / 2 + 120 * clamp((1.5 - aspect) / 1, 0, 1);
+      const focusX = W < 768 ? 1000 : FRAME_W / 2 + 120 * clamp((1.5 - aspect) / 1, 0, 1);
       offX = W / 2 - focusX * scale;
-      offY = H * 0.39 - HORIZON * scale;
+      offY = (W < 768 ? H * 0.46 : H * 0.39) - HORIZON * scale;
       for (const c of canvases) {
         c!.width = Math.round(W * dpr);
         c!.height = Math.round(H * dpr);
@@ -818,44 +818,88 @@ export default function DataConfluenceHero({
         .map((a) => ({ a, zp: a.z - camZ }))
         .filter(({ a, zp }) => zp > 420 && f >= a.appear)
         .sort((p, q) => q.zp - p.zp);
+      const narrow = W < 768;
+      const occupied: { sx: number; sy: number; sw: number; sh: number }[] = [];
+      const overlaps = (
+        a: { sx: number; sy: number; sw: number; sh: number },
+        b: { sx: number; sy: number; sw: number; sh: number },
+        gap = 4
+      ) =>
+        a.sx < b.sx + b.sw + gap &&
+        a.sx + a.sw + gap > b.sx &&
+        a.sy < b.sy + b.sh + gap &&
+        a.sy + a.sh + gap > b.sy;
       for (const { a, zp } of visible) {
         const k = clamp((f - a.appear) / 14, 0, 1);
-        const sc = clamp(1500 / zp, 1, 1.7);
-        const gx = FRAME_W / 2 + (FOCAL * (a.x - camX)) / zp;
+        // Phone pills stay small enough to sit on the streams without covering the title.
+        const sc = narrow ? clamp(2000 / zp, 1.5, 1.8) : clamp(1500 / zp, 1, 1.7);
+        let gx = FRAME_W / 2 + (FOCAL * (a.x - camX)) / zp;
         const gy = HORIZON + FCH / zp;
-        const pole = (POLE_H * outCubic(k) * FOCAL) / zp + a.lift * sc * outCubic(k);
-        const topY = gy - pole;
+        const pole = narrow
+          ? (22 * outCubic(k) * FOCAL) / zp
+          : (POLE_H * outCubic(k) * FOCAL) / zp + a.lift * sc * outCubic(k);
+        let topY = gy - pole;
         const fade = clamp(1 - (zp - 3800) / 3000, 0.4, 1);
-        const pin = 9 * sc;
-        const capX = gx - 14 * sc;
+        const pin = (narrow ? 6 : 9) * sc;
+        let capX = gx - (narrow ? 10 : 14) * sc;
         const hasId = a.tag.id.trim().length > 0;
-        mid.font = `500 19px ${sansFont}`;
+        const fontBase = narrow ? 17 : 19;
+        mid.font = `500 ${fontBase}px ${sansFont}`;
         const textW = mid.measureText(a.tag.label).width;
         let idW = 0;
         if (hasId) {
-          mid.font = `600 19px ${monoFont}`;
+          mid.font = `600 ${fontBase}px ${monoFont}`;
           idW = mid.measureText(a.tag.id).width;
         }
-        const w = (hasId ? 18 + 10 + 10 + idW + 12 + textW + 16 : 18 + 14 + textW + 18) * sc;
-        if (capX * scale + offX < 16 || (capX + w) * scale + offX > W - 16) continue;
+        const w = (hasId ? 18 + 10 + 10 + idW + 12 + textW + 16 : (narrow ? 12 + 10 + textW + 12 : 18 + 14 + textW + 18)) * sc;
+        if (!narrow && (capX * scale + offX < 16 || (capX + w) * scale + offX > W - 16)) continue;
+
+        const ca = smooth(0.35, 1, k) * fade;
+        const h = (narrow ? 24 : 32) * sc;
+        const pinX = gx;
+        let x = gx - (narrow ? 10 : 14) * sc;
+        let y = topY - h - 2 * sc + (1 - outCubic(k)) * 8 * sc;
+        if (narrow && scale > 0) {
+          const pad = 8;
+          const sw = w * scale;
+          const sh = h * scale;
+          const sx0 = x * scale + offX;
+          const sy0 = y * scale + offY;
+          let sx = Math.min(Math.max(sx0, pad), Math.max(pad, W - pad - sw));
+          let sy = Math.max(sy0, 118);
+          const vpS = (FRAME_W / 2 + FOCAL * (450 / 1600)) * scale + offX;
+          const horizonS = HORIZON * scale + offY;
+          const trophyKeep = { sx: vpS - 42, sy: horizonS - 156, sw: 84, sh: 196 };
+          let guard = 0;
+          while (
+            guard++ < 14 &&
+            (overlaps({ sx, sy, sw, sh }, trophyKeep, 6) ||
+              occupied.some((o) => overlaps({ sx, sy, sw, sh }, o, 5)))
+          ) {
+            if (sy + sh + 8 < H - 8) sy += Math.max(10, sh * 0.55);
+            else sx = Math.max(pad, sx - Math.max(16, sw * 0.35));
+          }
+          if (sy + sh > H - 6) sy = Math.max(118, H - 6 - sh);
+          if (sx + sw > W - pad) sx = Math.max(pad, W - pad - sw);
+          x += (sx - sx0) / scale;
+          y += (sy - sy0) / scale;
+          topY += (sy - sy0) / scale;
+          occupied.push({ sx, sy, sw, sh });
+        }
 
         mid.globalAlpha = fade;
         mid.fillStyle = a.tag.color ?? palette.pulse;
-        mid.fillRect(gx - pin / 2, gy - pin / 2, pin, pin);
+        mid.fillRect(pinX - pin / 2, gy - pin / 2, pin, pin);
 
         mid.globalAlpha = 0.55 * fade;
         mid.strokeStyle = palette.fg;
         mid.lineWidth = 1.4 * sc;
         mid.beginPath();
-        mid.moveTo(gx, gy - pin / 2);
-        mid.lineTo(gx, topY);
+        mid.moveTo(pinX, gy - pin / 2);
+        mid.lineTo(pinX, topY);
         mid.stroke();
 
-        const ca = smooth(0.35, 1, k) * fade;
         if (ca <= 0) continue;
-        const h = 32 * sc;
-        const x = gx - 14 * sc;
-        const y = topY - h - 2 * sc + (1 - outCubic(k)) * 8 * sc;
         mid.globalAlpha = ca * (palette.dark ? 0.82 : 0.9);
         mid.fillStyle = palette.bg;
         mid.beginPath();
@@ -869,21 +913,21 @@ export default function DataConfluenceHero({
         mid.globalAlpha = ca;
         mid.fillStyle = a.tag.color ?? palette.pulse;
         mid.beginPath();
-        mid.arc(x + 18 * sc, y + h / 2, 4.5 * sc, 0, Math.PI * 2);
+        mid.arc(x + (narrow ? 12 : 18) * sc, y + h / 2, (narrow ? 3.2 : 4.5) * sc, 0, Math.PI * 2);
         mid.fill();
 
         mid.textBaseline = "middle";
-        const labelX = x + (hasId ? 32 * sc : 30 * sc);
+        const labelX = x + (hasId ? 32 * sc : (narrow ? 20 : 30) * sc);
         if (hasId) {
-          mid.font = `600 ${19 * sc}px ${monoFont}`;
+          mid.font = `600 ${fontBase * sc}px ${monoFont}`;
           mid.globalAlpha = ca * 0.6;
           mid.fillStyle = palette.fg;
           mid.fillText(a.tag.id, labelX, y + h / 2 + 0.5 * sc);
-          mid.font = `500 ${19 * sc}px ${sansFont}`;
+          mid.font = `500 ${fontBase * sc}px ${sansFont}`;
           mid.globalAlpha = ca;
           mid.fillText(a.tag.label, labelX + idW * sc + 12 * sc, y + h / 2 + 0.5 * sc);
         } else {
-          mid.font = `500 ${19 * sc}px ${sansFont}`;
+          mid.font = `500 ${fontBase * sc}px ${sansFont}`;
           mid.globalAlpha = ca;
           mid.fillStyle = palette.fg;
           mid.fillText(a.tag.label, labelX, y + h / 2 + 0.5 * sc);

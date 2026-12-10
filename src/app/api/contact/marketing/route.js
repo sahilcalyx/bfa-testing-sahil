@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { resolveRecaptchaSecret } from "@/lib/recaptchaSiteKey";
 import connectToDatabase from "@/lib/db";
 import MarketingContact from "@/lib/models/MarketingContact";
 import nodemailer from "nodemailer";
@@ -11,7 +12,7 @@ export async function POST(req) {
         const data = await req.json();
 
         // Validate reCAPTCHA
-        const captchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+        const captchaSecret = resolveRecaptchaSecret(process.env.RECAPTCHA_SECRET_KEY);
         const captchaToken = data.reCaptcha || data.recaptchaToken;
 
         if (captchaSecret && captchaSecret !== "YOUR_RECAPTCHA_SECRET_KEY_HERE") {

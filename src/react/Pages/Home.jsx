@@ -391,9 +391,6 @@ Brit Fintech Awards 2026."
         <VideoGallerySection
           subtitle="BFA26 • CELEBRATING 26 OUTSTANDING WINNERS"
           heading="Recognised. Celebrated. Remembered."
-          
-          viewMoreLink="https://youtu.be/jXwyVPmdhAk"
-          viewMoreLabel="Watch the Winners Video"
           secondaryLink="/video-gallery-2026"
           secondaryLabel="Watch All Videos"
           videos={[

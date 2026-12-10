@@ -332,37 +332,54 @@
 }
 
 .bfa-app__cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.35rem;
-  border-radius: 999px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 17px 25px;
+  border: none;
+  border-radius: 14px;
   background: linear-gradient(135deg, #faf5a9 0%, #e0b45a 46%, #9a6929 100%);
-  border: 1px solid #9a6929;
   color: #090a11 !important;
   font-family: var(--bfa-sans) !important;
-  font-size: 0.72rem;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  line-height: 25.5px;
+  text-transform: none;
   text-decoration: none;
   box-shadow: 0 8px 18px rgba(154, 105, 41, 0.35);
-  transition: background 0.35s ease, color 0.35s ease, gap 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
 }
 
-.bfa-app__cta svg {
-  color: #090a11;
-  stroke: #090a11;
+.bfa-app__cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
 }
 
 .bfa-app__cta:hover {
   background: linear-gradient(135deg, #fffceb 0%, #faf5a9 40%, #c9953a 100%);
-  border-color: #c9953a;
   color: #090a11 !important;
-  transform: translateY(-2px);
+  transform: translateY(-4px);
   box-shadow: 0 12px 26px rgba(154, 105, 41, 0.4), 0 0 18px rgba(250, 245, 169, 0.35);
-  gap: 0.85rem;
+}
+
+.bfa-app__cta:hover::before {
+  left: 140%;
 }
 
 .bfa-app__points {
@@ -399,18 +416,26 @@
 }
 
 .bfa-app__download {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
+  display: grid;
+  grid-template-columns: auto 156px;
+  grid-template-areas:
+    ". label"
+    "qr stores";
+  column-gap: 1.25rem;
+  row-gap: 0.4rem;
+  align-items: stretch;
+  justify-content: start;
+  width: max-content;
+  max-width: 100%;
   margin-top: 1.5rem;
   padding: 0;
-  max-width: 32rem;
   border: 0;
   background: none;
 }
 
 .bfa-app__qr-label {
-  margin: 0 0 0.35rem;
+  grid-area: label;
+  margin: 0;
   width: 100%;
   font-family: var(--bfa-sans) !important;
   font-size: 0.68rem;
@@ -423,8 +448,14 @@
 }
 
 .bfa-app__qr-box {
-  display: inline-flex;
-  flex-shrink: 0;
+  grid-area: qr;
+  align-self: stretch;
+  justify-self: start;
+  display: flex;
+  box-sizing: border-box;
+  height: 0;
+  min-height: 100%;
+  aspect-ratio: 1;
   padding: 0.4rem;
   border-radius: 12px;
   background: #fffceb;
@@ -433,16 +464,20 @@
 }
 
 .bfa-app__qr-box img {
-  width: 96px;
-  height: 96px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   display: block;
   object-fit: contain;
 }
 
 .bfa-app__stores {
+  grid-area: stores;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  align-self: start;
   justify-content: center;
   width: 156px;
   gap: 0.4rem;
@@ -461,10 +496,8 @@
 
 .bfa-app__store img {
   width: 100%;
-  height: 46px;
+  height: auto;
   display: block;
-  object-fit: contain;
-  object-position: center;
 }
 
 .bfa-app__phone {
@@ -594,8 +627,14 @@
   }
 
   .bfa-app__download {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: max-content;
+    grid-template-areas:
+      "label"
+      "qr"
+      "stores";
+    justify-content: center;
+    justify-items: center;
+    row-gap: 0.75rem;
   }
 
   .bfa-app__qr-label {
@@ -606,13 +645,21 @@
     align-items: center;
   }
 
+  .bfa-app__qr-box {
+    width: 120px;
+    height: 120px;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
   .bfa-app__qr-box img {
-    width: 108px;
-    height: 108px;
+    width: 100%;
+    height: 100%;
   }
 
   .bfa-app__store img {
-    height: 42px;
+    width: 100%;
+    height: auto;
   }
 }
 

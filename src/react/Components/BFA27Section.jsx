@@ -64,6 +64,22 @@ const MOBILE_TROPHY_MS = 1850;
 /** Brief beat after trophy before the copy panel fades in. */
 const MOBILE_COPY_GAP_MS = 280;
 
+const renderAttendPoints = () => (
+  <div className="bfa27-copy-panel">
+    {ATTEND_POINTS.map(({ title, copy, Icon }) => (
+      <article key={title} className="bfa27-copy-point">
+        <span className="bfa27-copy-icon" aria-hidden="true">
+          <Icon strokeWidth={1.6} />
+        </span>
+        <div className="bfa27-copy-text">
+          <p>{title}</p>
+          <span className="bfa27-pill-copy">{copy}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+);
+
 const BFA27Section = () => {
   const stageRef = useRef(null);
   const [shown, setShown] = useState(false);
@@ -118,7 +134,9 @@ const BFA27Section = () => {
         .bfa27-hero,
         .bfa27-hero p,
         .bfa27-hero a,
-        .bfa27-hero strong {
+        .bfa27-hero strong,
+        .bfa27-mobile-points,
+        .bfa27-mobile-points p {
           font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
         }
         .bfa27-hero > .relative {
@@ -180,7 +198,7 @@ const BFA27Section = () => {
           line-height: 1.55 !important;
           font-weight: 500 !important;
         }
-        .bfa27-hero .bfa27-copy-panel {
+        .bfa27-copy-panel {
           display: grid;
           grid-template-columns: 1fr;
           gap: 0.75rem;
@@ -194,7 +212,7 @@ const BFA27Section = () => {
           box-shadow: none;
           box-sizing: border-box;
         }
-        .bfa27-hero .bfa27-copy-point {
+        .bfa27-copy-point {
           display: grid;
           grid-template-columns: auto minmax(0, 1fr);
           align-items: center;
@@ -207,7 +225,7 @@ const BFA27Section = () => {
           background: rgba(8, 11, 28, 0.72);
           box-shadow: inset 0 1px 0 rgba(255, 236, 196, 0.08);
         }
-        .bfa27-hero .bfa27-copy-icon {
+        .bfa27-copy-icon {
           display: grid;
           place-items: center;
           width: 3.15rem;
@@ -217,14 +235,14 @@ const BFA27Section = () => {
           background: rgba(14, 16, 61, 0.9);
           color: #e0b45a;
         }
-        .bfa27-hero .bfa27-copy-icon svg {
+        .bfa27-copy-icon svg {
           width: 1.35rem;
           height: 1.35rem;
         }
-        .bfa27-hero .bfa27-copy-text {
+        .bfa27-copy-text {
           min-width: 0;
         }
-        .bfa27-hero .bfa27-copy-panel p {
+        .bfa27-copy-panel p {
           margin: 0 0 0.2rem !important;
           color: #f4e7c8 !important;
           font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
@@ -235,7 +253,7 @@ const BFA27Section = () => {
           text-align: left;
           text-transform: uppercase;
         }
-        .bfa27-hero .bfa27-pill-copy {
+        .bfa27-pill-copy {
           display: block;
           margin: 0;
           color: rgba(255, 252, 235, 0.86) !important;
@@ -251,69 +269,99 @@ const BFA27Section = () => {
           color: #e0b45a !important;
           font-weight: 700 !important;
         }
-        /* Mobile only — desktop / laptop layout unchanged */
+        .bfa27-mobile-points {
+          display: none;
+        }
+        /* Mobile only — desktop / laptop layout unchanged.
+           The confluence stage keeps the title, streams and trophy.
+           The four points render underneath, outside that canvas. */
         @media (max-width: 767px) {
+          /* Fixed height keeps the canvas scale predictable, so the trophy
+             can sit on the vanishing point (50% + 107px, 198px down). */
+          .bfa27-stage {
+            height: 430px;
+            overflow: hidden;
+          }
+          .bfa27-stage::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 70px;
+            z-index: 9;
+            background: linear-gradient(to bottom, rgba(14, 16, 61, 0), #0e103d);
+            pointer-events: none;
+          }
           .bfa27-hero {
+            height: 100% !important;
             min-height: 0 !important;
-            height: auto !important;
-            overflow-x: hidden !important;
-            overflow-y: visible !important;
+            max-height: none !important;
+            overflow: hidden !important;
           }
           .bfa27-hero > .relative {
-            padding: 1.35rem 1.15rem 2rem !important;
+            padding: 1.35rem 1.15rem 1rem !important;
             justify-content: flex-start !important;
-            gap: 14.75rem !important;
+            gap: 0 !important;
             width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
+            height: 100%;
             box-sizing: border-box !important;
           }
           .bfa27-hero h1 {
-            font-size: clamp(2.05rem, 9.5vw, 2.55rem) !important;
-            max-width: 100% !important;
+            font-size: clamp(1.85rem, 8.2vw, 2.35rem) !important;
+            max-width: calc(100% - 6.5rem) !important;
           }
           .bfa27-hero [data-dch-copy] {
-            font-size: 0.8125rem !important;
-            line-height: 1.65 !important;
-            max-width: 100% !important;
+            display: none !important;
           }
-          .bfa27-hero .bfa27-copy-panel {
-            grid-template-columns: 1fr !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            gap: 0.65rem !important;
-          }
-          .bfa27-hero .bfa27-copy-point {
-            padding: 0.75rem 0.8rem;
-            gap: 0.75rem;
-          }
-          .bfa27-hero .bfa27-copy-icon {
-            width: 2.75rem;
-            height: 2.75rem;
-          }
-          .bfa27-hero .bfa27-pill-copy {
-            font-size: 0.84rem !important;
-          }
-          /* Hold the black copy panel until trails + trophy finish */
-          .bfa27-hero [data-dch-copy] {
-            opacity: 0 !important;
-            transform: translateY(1.35rem) !important;
+          .bfa27-mobile-points {
+            display: block;
+            position: relative;
+            z-index: 2;
+            box-sizing: border-box;
+            width: 100%;
+            margin: 0;
+            padding: 0.4rem 1.15rem 2.5rem;
+            background: #0e103d;
+            color: #fffceb;
+            opacity: 0;
+            transform: translateY(1.25rem);
             filter: blur(6px);
-            pointer-events: none !important;
+            pointer-events: none;
             transition:
               opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.95s ease !important;
+              filter 0.95s ease;
           }
-          .bfa27-stage.is-copy-ready .bfa27-hero [data-dch-copy] {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
+          .bfa27-mobile-points.is-in {
+            opacity: 1;
+            transform: translateY(0);
             filter: blur(0);
-            pointer-events: auto !important;
+            pointer-events: auto;
+          }
+          .bfa27-mobile-points .bfa27-copy-panel {
+            grid-template-columns: 1fr !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            gap: 0.7rem !important;
+          }
+          .bfa27-mobile-points .bfa27-copy-point {
+            padding: 0.85rem 0.9rem;
+            gap: 0.8rem;
+          }
+          .bfa27-mobile-points .bfa27-copy-icon {
+            width: 2.75rem;
+            height: 2.75rem;
+          }
+          .bfa27-mobile-points .bfa27-pill-copy {
+            font-size: 0.9rem !important;
+            line-height: 1.45 !important;
           }
         }
         @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-          .bfa27-hero [data-dch-copy] {
+          .bfa27-mobile-points {
             opacity: 1 !important;
             transform: none !important;
             filter: none !important;
@@ -322,7 +370,7 @@ const BFA27Section = () => {
           }
         }
         @media (min-width: 768px) {
-          .bfa27-hero .bfa27-copy-panel {
+          .bfa27-copy-panel {
             grid-template-columns: 1fr 1fr;
             gap: 0.85rem 1rem;
           }
@@ -331,10 +379,10 @@ const BFA27Section = () => {
           .bfa27-hero [data-dch-copy] {
             font-size: 0.9375rem !important;
           }
-          .bfa27-hero .bfa27-copy-panel {
+          .bfa27-copy-panel {
             gap: 0.95rem 1.15rem;
           }
-          .bfa27-hero .bfa27-pill-copy {
+          .bfa27-pill-copy {
             font-size: 1rem !important;
           }
         }
@@ -522,28 +570,36 @@ const BFA27Section = () => {
             opacity: 0;
           }
         }
-        /* Mobile trophy: show between title and copy panel */
+        /* Mobile trophy stands where the gold trunk meets the horizon,
+           like desktop */
         @media (max-width: 767px) {
           .bfa27-trophy-anchor {
             display: block !important;
-            left: 50% !important;
-            top: 9.5rem !important;
+            left: calc(50% + 107px) !important;
+            right: auto !important;
+            top: 52px !important;
             bottom: auto !important;
-            width: 128px !important;
-            height: 180px !important;
+            width: 110px !important;
+            height: 150px !important;
             transform: translateX(-50%) !important;
           }
-          .bfa27-trophy-word,
-          .bfa27-trophy-reflect {
+          .bfa27-trophy-word {
             display: none !important;
           }
+          .bfa27-trophy-reflect {
+            width: 90px !important;
+            height: 34px !important;
+          }
+          .bfa27-trophy-reflect img {
+            height: 150px !important;
+          }
           .bfa27-trophy-baseglow {
-            width: 150px !important;
-            height: 78px !important;
-            bottom: -4px !important;
+            width: 130px !important;
+            height: 62px !important;
+            bottom: -2px !important;
           }
           .bfa27-trophy {
-            height: 180px !important;
+            height: 150px !important;
           }
           .bfa27-trophy-shadow {
             width: 60px !important;
@@ -627,21 +683,7 @@ const BFA27Section = () => {
         glow={0.72}
         cameraTravel={950}
         showTags
-        description={
-          <div className="bfa27-copy-panel">
-            {ATTEND_POINTS.map(({ title, copy, Icon }) => (
-              <article key={title} className="bfa27-copy-point">
-                <span className="bfa27-copy-icon" aria-hidden="true">
-                  <Icon strokeWidth={1.6} />
-                </span>
-                <div className="bfa27-copy-text">
-                  <p>{title}</p>
-                  <span className="bfa27-pill-copy">{copy}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        }
+        description={renderAttendPoints()}
       />
       <div className={`bfa27-trophy-anchor${shown ? " is-shown" : ""}`}>
         <p className="bfa27-trophy-word">
@@ -677,6 +719,9 @@ const BFA27Section = () => {
           />
         ))}
       </div>
+      </div>
+      <div className={`bfa27-mobile-points${copyReady ? " is-in" : ""}`}>
+        {renderAttendPoints()}
       </div>
     </>
   );

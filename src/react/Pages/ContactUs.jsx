@@ -6,6 +6,7 @@ import { NavLink } from "react-router-dom";
 import Swal from "sweetalert2";
 import AboutHeroBanner from "../Components/AboutHeroBanner";
 import DownloadCTASection from "../Components/DownloadCTASection";
+import { getRecaptchaSiteKey } from "../../lib/recaptchaSiteKey";
 
 const SOCIAL_LINKS = [
   {
@@ -573,11 +574,11 @@ const ContactUs = () => {
                   >
                     First name
                   </label>
-                  <div className="flex gap-2">
+                  <div className="flex min-w-0 flex-nowrap gap-2">
                     <select
                       id="title"
                       aria-label="Title"
-                      className={`${selectClass(!!errors.title)} w-[108px] shrink-0`}
+                      className={`${selectClass(!!errors.title)} !w-[108px] max-w-[108px] shrink-0`}
                       style={SELECT_CHEVRON}
                       onChange={handleTitleChange}
                       value={formData.title}
@@ -593,7 +594,7 @@ const ContactUs = () => {
                       type="text"
                       id="firstName"
                       autoComplete="given-name"
-                      className={`${fieldClass(!!errors.firstName)} min-w-0 flex-1`}
+                      className={`${fieldClass(!!errors.firstName)} !w-auto min-w-0 flex-1`}
                       placeholder="First name"
                       onChange={handleChange}
                       value={formData.firstName}
@@ -703,9 +704,9 @@ const ContactUs = () => {
                 )}
               </div>
 
-              <div>
+              <div className="overflow-visible">
                 <ReCAPTCHA
-                  sitekey="6LdxNigqAAAAAJ6jU9uuhEtrAw-s8J_qnsGCVvj5"
+                  sitekey={getRecaptchaSiteKey()}
                   onChange={handleCaptchaChange}
                 />
                 {errors.captcha && (
@@ -751,7 +752,7 @@ const ContactUs = () => {
         </div>
       </section>
 
-      <DownloadCTASection />
+      <DownloadCTASection variant="2027" />
 
       {showModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-bfa-navy/30 px-4">

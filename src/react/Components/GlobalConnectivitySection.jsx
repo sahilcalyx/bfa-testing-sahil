@@ -2,7 +2,6 @@
 
 import React, { useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -324,7 +323,6 @@ const GlobalConnectivitySection = () => {
           <div className="bfa-app__actions">
             <NavLink to="/download-app" className="bfa-app__cta">
               Get Started
-              <ArrowRight size={15} />
             </NavLink>
           </div>
 
@@ -336,6 +334,7 @@ const GlobalConnectivitySection = () => {
           </ul>
 
           <div className="bfa-app__download">
+            <p className="bfa-app__qr-label">Scan to download</p>
             <div className="bfa-app__qr-box">
               <img
                 src="/assets/img/download-app-qr.png"
@@ -343,7 +342,6 @@ const GlobalConnectivitySection = () => {
               />
             </div>
             <div className="bfa-app__stores">
-              <p className="bfa-app__qr-label">Scan to download</p>
               <a
                 href={APP_STORE_URL}
                 className="bfa-app__store"

@@ -2,7 +2,7 @@ import React from "react";
 import { Helmet } from "react-helmet";
 import { NavLink } from "react-router-dom";
 
-const SECTION_BG = "/assets/img/bfa-2027-theme/hero-img-section.webp";
+const SECTION_BG = "/assets/img/bfa-2027-theme/hero-img-01-new.png";
 
 if (typeof window !== "undefined") {
   const preloadBg = new Image();
@@ -10,8 +10,6 @@ if (typeof window !== "undefined") {
   preloadBg.src = SECTION_BG;
 }
 
-const CTA_PRIMARY =
-  "btn-pro-1 inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
 const CTA_SECONDARY =
   "btn-pro-2 inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
 
@@ -20,8 +18,6 @@ const VideoGallerySection = ({
   subtitle = "BFA26 • FOCUS SESSION",
   heading = `What Does "High Risk" Really Mean?`,
   deck = "",
-  viewMoreLink = "/focus-session-2026",
-  viewMoreLabel = "Watch Full Session",
   secondaryLink = "/video-gallery-2026",
   secondaryLabel = "Watch All Videos",
 }) => {
@@ -42,8 +38,8 @@ const VideoGallerySection = ({
         className="bfa-vg-bg"
         src={SECTION_BG}
         alt=""
-        width={2400}
-        height={805}
+        width={22584}
+        height={7571}
         fetchPriority="high"
         loading="eager"
         decoding="async"
@@ -125,8 +121,6 @@ const VideoGallerySection = ({
           line-height: 1.35 !important;
           text-transform: none !important;
         }
-        .bfa-video-gallery-2027 .btn-pro-1,
-        .bfa-video-gallery-2027 .btn-pro-1 span,
         .bfa-video-gallery-2027 .btn-pro-2,
         .bfa-video-gallery-2027 .btn-pro-2 span {
           font-family: "Manrope", "Segoe UI", system-ui, sans-serif !important;
@@ -134,19 +128,6 @@ const VideoGallerySection = ({
           color: #090a11 !important;
           text-transform: none !important;
           letter-spacing: normal !important;
-        }
-        .bfa-video-gallery-2027 .btn-pro-1 {
-          background: linear-gradient(135deg, #faf5a9 0%, #e0b45a 46%, #9a6929 100%) !important;
-          box-shadow: 0 8px 18px rgba(154, 105, 41, 0.35) !important;
-          border: none !important;
-        }
-        .bfa-video-gallery-2027 .btn-pro-1:hover,
-        .bfa-video-gallery-2027 .btn-pro-1:hover span {
-          color: #090a11 !important;
-        }
-        .bfa-video-gallery-2027 .btn-pro-1:hover {
-          background: linear-gradient(135deg, #fffceb 0%, #faf5a9 40%, #c9953a 100%) !important;
-          box-shadow: 0 12px 26px rgba(154, 105, 41, 0.4), 0 0 18px rgba(250, 245, 169, 0.35) !important;
         }
         .bfa-video-gallery-2027 .btn-pro-2 {
           background: linear-gradient(135deg, #9a6929 0%, #e0b45a 52%, #faf5a9 100%) !important;
@@ -233,9 +214,6 @@ const VideoGallerySection = ({
             gap: "12px 16px",
           }}
         >
-          <a target="_blank" rel="noreferrer" href={viewMoreLink} className={CTA_PRIMARY}>
-            <span>{viewMoreLabel}</span>
-          </a>
           {secondaryLink && secondaryLabel ? (
             <NavLink to={secondaryLink} className={CTA_SECONDARY}>
               <span>{secondaryLabel}</span>
