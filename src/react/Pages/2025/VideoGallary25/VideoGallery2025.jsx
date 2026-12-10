@@ -334,7 +334,7 @@ const VideoGallery2025 = () => {
       <div
         className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble"
         style={{
-          backgroundImage: 'url("/assets/img/event-conference/hero-img.jpg")',
+          backgroundImage: 'url("/assets/img/event-conference/hero-imgoldpng.png")',
         }}
       >
         <div className="container wow fadeInDown">

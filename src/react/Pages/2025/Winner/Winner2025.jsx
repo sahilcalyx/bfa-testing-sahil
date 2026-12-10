@@ -236,9 +236,9 @@ const Winner2025 = () => {
             font-weight: 800;
             text-transform: uppercase;
             margin-bottom: 20px;
-            background: linear-gradient(90deg, #c8102e, #fff, #c8102e);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            background: none;
           }
 
           /* Tabs */
@@ -251,9 +251,9 @@ const Winner2025 = () => {
             gap: 12px;
           }
           .tab-btn {
-            background: transparent;
-            border: 2px solid #c8102e;
-            color: #c8102e;
+            background: linear-gradient(90deg, #000000, #ff007c, #000000);
+            border: none;
+            color: #ffffff;
             padding: 12px 25px;
             border-radius: 30px;
             font-weight: 600;
@@ -261,15 +261,19 @@ const Winner2025 = () => {
             flex: 1 1 auto;
             min-width: 180px;
             font-size: 1.4rem;
+            cursor: pointer;
+            opacity: 0.78;
           }
           .tab-btn.active {
-          background: linear-gradient(90deg, #000000ff, #c8102e, #000000ff);
-            color: #fffefeff !important;
+            background: linear-gradient(90deg, #000000, #ff007c, #000000);
+            color: #ffffff !important;
             border: none;
-            box-shadow: 0 0 15px rgba(86, 87, 87, 0.6);
+            opacity: 1;
+            box-shadow: 0 0 18px rgba(255, 0, 124, 0.55);
           }
           .tab-btn:hover {
             transform: translateY(-3px);
+            opacity: 1;
           }
 
           .award-section {
@@ -314,16 +318,25 @@ const Winner2025 = () => {
       <div
         className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble"
         style={{
-          backgroundImage: 'url("/assets/img/event-conference/hero-img.jpg")',
+          backgroundImage: 'url("/assets/img/event-conference/hero-imgoldpng.png")',
         }}
       >
         <div className="cs-hero_pattern cs-hover_layer3">
-          <div className="cs-hero_pattern_in cs-bg_parallax" />
+          <div
+            className="cs-hero_pattern_in cs-bg_parallax"
+            style={{
+              backgroundImage:
+                'url("/assets/img/event-conference/hero-imgoldpng.png")',
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
         </div>
         <div
           className="container wow fadeInDown"
           data-wow-duration="1s"
           data-wow-delay="0.2s"
+          style={{ position: "relative", zIndex: 2 }}
         >
           <div className="cs-hero_text text-left">
             <h1 className="Winner2025-hero-title cs-hero_title cs-extra_bold cs-white text-uppercase pb-0 mb-2 text-center">
@@ -334,10 +347,10 @@ const Winner2025 = () => {
         </div>
         <div
           className="cs-hero_img cs-bg"
-          data-src="/assets/img/event-conference/hero-img.jpg"
+          data-src="/assets/img/event-conference/hero-imgoldpng.png"
           style={{
             backgroundImage:
-              'url("/assets/img/event-conference/hero-img.jpg")',
+              'url("/assets/img/event-conference/hero-imgoldpng.png")',
           }}
         >
           <div className="cs-hero_img_circle" />
