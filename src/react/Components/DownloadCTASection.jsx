@@ -22,7 +22,7 @@ const DownloadCTASection = ({ variant } = {}) => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.7, delay: 0.2 }}
               >
-                Ready to <span className="da-highlight">Experience BFA26?</span>
+                Ready to <span className="da-highlight">Experience BFA27?</span>
               </motion.h2>
               <motion.p
                 className="da-cta-subtitle"

@@ -54,6 +54,7 @@ import EventSchedule2026 from "./2026/Schedule2026/EventSchedule2026";
 import Gallery2026 from "./2026/Gallery2026";
 import RegisterInterest2027Section from "../Components/RegisterInterest2027Section";
 import HeroFullscreenVideo from "../Components/HeroFullscreenVideo";
+import ThemePrototype2027 from "./2027/ThemePrototype2027";
 
 // BFA27 promo variant toggle (see also SHOW_RI27_BAR in App.js)
 const SHOW_RI27_SECTION = true;
@@ -324,6 +325,7 @@ Brit Fintech Awards 2026."
         {/* <div className="cs-height_75 cs-height_lg_75" /> */}
         {/* Start Hero Seciton */}
         <HeroFullscreenVideo />
+        <ThemePrototype2027 />
         {/* <InteractiveHero /> */}
         
         {/* <DynamicSliderSplit /> */}
@@ -337,10 +339,10 @@ Brit Fintech Awards 2026."
         <BFA27Section />
         {/* <AnimatedStats stats={statsData} />   */}
         <AnimatedStatsBeige stats={statsData} />
-        {SHOW_RI27_SECTION && <RegisterInterest2027Section />}
+        {/* {SHOW_RI27_SECTION && <RegisterInterest2027Section />} */}
       
         {/* <BFA26Section /> */}
-        <Gallery2026 />
+       
         {/* <ImageStreamHeroSection /> // tophy in centred and around there trophy imegs with there persons */}
 
        
@@ -386,7 +388,7 @@ Brit Fintech Awards 2026."
         {/* <div className="cs-height_20 cs-height_lg_20" /> */}
        
         <WhoAttendsBfaTabsSection />
-
+        <Gallery2026 />
 
         <VideoGallerySection
           subtitle="BFA26 • CELEBRATING 26 OUTSTANDING WINNERS"

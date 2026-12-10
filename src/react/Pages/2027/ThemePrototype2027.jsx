@@ -503,14 +503,16 @@ const ThemePrototype2027 = () => {
       {/* --------------------------------------------------------- Marquee */}
       <Marquee aria-hidden="true" $still={!!reduceMotion}>
         <div className="track">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <span key={i} className="group">
-              {MARQUEE_WORDS.map((word) => (
-                <React.Fragment key={word}>
-                  <span>{word}</span>
-                  <i />
-                </React.Fragment>
-              ))}
+          {Array.from({ length: 2 }).map((_, copy) => (
+            <span key={copy} className="group">
+              {Array.from({ length: 4 }).map((_, repeat) =>
+                MARQUEE_WORDS.map((word) => (
+                  <React.Fragment key={`${copy}-${repeat}-${word}`}>
+                    <span>{word}</span>
+                    <i />
+                  </React.Fragment>
+                ))
+              )}
             </span>
           ))}
         </div>
@@ -1049,8 +1051,8 @@ const buttonBase = css`
 /* Marquee --------------------------------------------------------------- */
 
 const slide = keyframes`
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 `;
 
 const Marquee = styled.div`
@@ -1065,9 +1067,16 @@ const Marquee = styled.div`
   .track {
     display: flex;
     width: max-content;
-    animation: ${(p) => (p.$still ? "none" : css`${slide} 28s linear infinite`)};
+    will-change: transform;
+    backface-visibility: hidden;
+    animation: ${(p) => (p.$still ? "none" : css`${slide} 96s linear infinite`)};
   }
-  .group { display: inline-flex; align-items: center; }
+  .group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    white-space: nowrap;
+  }
   span.group > span {
     padding: 14px 0;
     font-size: 13px;

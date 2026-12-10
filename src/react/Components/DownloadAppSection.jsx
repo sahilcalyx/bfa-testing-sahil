@@ -149,7 +149,7 @@ const FeaturesSection = () => {
           className="text-center"
         >
           <h2 className="da-section-title">
-            One App for your entire <span className="da-highlight">BFA 26 experience</span>
+            One App for your entire <span className="da-highlight">BFA 27 experience</span>
           </h2>
           <p className="da-section-subtitle">
             Designed to power every moment of your BFA26 journey.          </p>
