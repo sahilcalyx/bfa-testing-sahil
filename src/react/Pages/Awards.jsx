@@ -1,53 +1,40 @@
-import React, { useState } from "react";
-import Modal from "react-bootstrap/Modal";
+import React from "react";
 import { Helmet } from "react-helmet";
 import { NavLink } from "react-router-dom";
+import AboutHeroBanner from "../Components/AboutHeroBanner";
+
 const Awards = () => {
   return (
-    <div className="bfa-royal-2027">
+    <div className="bfa-royal-2027 bfa-goudy font-manrope bfa-awards-2027 bg-white">
       <Helmet>
         <title> Fintech Awards UK 2024 | Financial Awards UK </title>
         <meta name="description"
           content="Join our Brit Fintech Awards UK 2024, the leading financial awards in the UK celebrating top innovators and achievements in the fintech industry. " />
       </Helmet>
+      <style>{`
+        .bfa-awards-2027 .cs-icon_box_title,
+        .bfa-awards-2027 .cs-icon_box_title strong {
+          font-family: "GoudyOldStyle", "Palatino Linotype", "Book Antiqua", serif !important;
+          font-weight: 700 !important;
+          font-synthesis: weight !important;
+        }
+        .bfa-awards-2027 .cs-icon_box_subtitle {
+          font-family: "Manrope", "Segoe UI", sans-serif !important;
+          font-weight: 500 !important;
+          line-height: 1.65 !important;
+        }
+        .bfa-awards-2027 .btn-black {
+          display: none !important;
+        }
+      `}</style>
       <div className="cs-height_90 cs-height_lg_80" />
 
-      <div className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble" style={{
-        backgroundImage: 'url("../assets/img/event-conference/hero-img.jpg")',
-      }}>
-        <div className="cs-hero_pattern cs-hover_layer3" style={{}}>
-          <div className="cs-hero_pattern_in cs-bg_parallax" />
-        </div>
-        <div className="container wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.2s" style={{
-          visibility: "visible",
-          animationDuration: "1s",
-          animationDelay: "0.2s",
-          animationName: "fadeInDown",
-        }}>
-          <div className="cs-hero_text text-left">
-            <h1 className="cs-hero_title cs-extra_bold cs-white pb-3 mb-0"
-              style={{ marginTop: "40px !important" }}>
-              Awards Category
-            </h1>
-            <p className="pb-0 mb-0 text-left text-white">
-              Innovation Rewarded: Our Awards
-            </p>
-            <div className="cs-height_10 cs-height_lg_0" />
-          </div>
-        </div>
-        <div className="cs-hero_img cs-bg" data-src="../assets/img/creative-agency/hero-img.jpg" style={{
-          backgroundImage:
-            'url("../assets/img/creative-agency/hero-img.jpg")',
-        }}>
-          <div className="cs-hero_img_circle" />
-        </div>
-      </div>
+      <AboutHeroBanner
+        title="Awards Category"
+        subtitle="Innovation Rewarded: Our Awards"
+      />
 
       <div className="cs-gradient_bg_1 cs-flying_img_wrap cs-style8 cs-parallax">
-        <img src="../assets/img/event-conference/flying-img8.png" alt="Flying image"
-          className="cs-flying_img cs-posiiton1 cs-to_up" style={{ transform: "translateY(-73.5844px)" }} />
-        <img src="../assets/img/event-conference/flying-img7.png" alt="Flying image"
-          className="cs-flying_img cs-posiiton2 cs-to_right_up" style={{ transform: "translate(73.5844px, -73.5844px)" }} />
         <div className="cs-height_35 cs-height_lg_75" />
         <div className="container">
           <div className="row ">
@@ -58,14 +45,11 @@ const Awards = () => {
               animationName: "fadeIn",
             }}>
               <div className="cs-text_box cs-style1 cs-type1 text-center">
-                {/* <div className="cs-text_box_subtitle cs-medium cs-accent_color">
-              OUR CATEGORIES
-            </div> */}
-                <h2 className="cs-text_box_title cs-bold">
+                <h2 className="cs-text_box_title cs-bold font-goudy">
                   Fintech Awards
                 </h2>
                 <div className="cs-height_35 cs-height_lg_35" />
-                <div className="cs-text_box_text mb-3">
+                <div className="cs-text_box_text mb-3 font-manrope">
                   Join us in celebrating fintech innovation through our Awards
                   Category, where we honour the pioneers and visionaries driving
                   innovation and transformation in finance.
@@ -352,14 +336,11 @@ const Awards = () => {
               animationName: "fadeIn",
             }}>
               <div className="cs-text_box cs-style1 cs-type1 text-center">
-                {/* <div className="cs-text_box_subtitle cs-medium cs-accent_color">
-              OUR CATEGORIES
-            </div> */}
-                <h2 className="cs-text_box_title cs-bold">
+                <h2 className="cs-text_box_title cs-bold font-goudy">
                   MSB Awards
                 </h2>
                 <div className="cs-height_10 cs-height_lg_10" />
-                <div className="cs-text_box_text mb-3">
+                <div className="cs-text_box_text mb-3 font-manrope">
                   Join us in celebrating the outstanding achievements,
                   innovations, and excellence of leaders in the money service
                   business industry.
@@ -578,14 +559,11 @@ const Awards = () => {
               animationName: "fadeIn",
             }}>
               <div className="cs-text_box cs-style1 cs-type1 text-center">
-                {/* <div className="cs-text_box_subtitle cs-medium cs-accent_color">
-              OUR CATEGORIES
-            </div> */}
-                <h2 className="cs-text_box_title cs-bold">
+                <h2 className="cs-text_box_title cs-bold font-goudy">
                   Global Awards
                 </h2>
                 <div className="cs-height_35 cs-height_lg_35" />
-                <div className="cs-text_box_text mb-3">
+                <div className="cs-text_box_text mb-3 font-manrope">
                   Join us in celebrating the leaders and innovators who are
                   making a global impact with their exceptional contributions.
                 </div>

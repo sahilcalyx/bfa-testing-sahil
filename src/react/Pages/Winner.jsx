@@ -4,18 +4,15 @@ import { NavLink } from "react-router-dom";
 import confetti from "canvas-confetti"; // 🎉 Import confetti
 
 const Winner = () => {
-  // 🎊 Confetti Effect
+  // 🎊 Confetti Effect — BFA 2024 gold / navy
   useEffect(() => {
-    const colors = ["#c8102e", "#FFFACD", "#c8102e", "#fff", "#FFA500"];
-
-    // Ribbons burst (larger)
     const interval = setInterval(() => {
       confetti({
         particleCount: 80,
         angle: 10,
         spread: 100,
         origin: { x: 0 },
-        colors: ["#FFD700", "#c8102e", "#F9BB1D"],
+        colors: ["#b49966", "#000132", "#c4ad7a", "#FFD700"],
         ticks: 50,
         scalar: 1.6,
       });
@@ -24,7 +21,7 @@ const Winner = () => {
         angle: 180,
         spread: 100,
         origin: { x: 1 },
-        colors: ["#FFD700", "#c8102e", "#F9BB1D"],
+        colors: ["#b49966", "#000132", "#c4ad7a", "#FFD700"],
         ticks: 50,
         scalar: 1.6,
       });
@@ -34,7 +31,7 @@ const Winner = () => {
     setTimeout(() => clearInterval(interval), 1500);
   }, []);
   return (
-    <div>
+    <div className="winners24">
       <Helmet>
         <title></title>
         <meta name="description" content="" />
@@ -52,26 +49,24 @@ const Winner = () => {
       </Helmet>
 
       <div>
+        {/* BFA 2024 palette: #b49966 gold + #000132 navy (from /bfa-legacy/2024) */}
         <style>
             {`
- 
-
-
-
-.winner-heading{
+.winners24 .winner-heading{
     text-align: center;
     color: #333;
     margin-bottom: 30px;
     font-size: 2.5em;
 }
 
-.category {
+.winners24 .category {
     margin-bottom: 40px;
 }
 
-.category h2 {
-background-color: #c8102e;
-    color: #fff;
+.winners24 .category h2 {
+    background-color: #000132;
+    color: #b49966;
+    border: 1px solid #b49966;
     padding: 15px;
     border-radius: 6px;
     font-size: 1.5em;
@@ -79,10 +74,10 @@ background-color: #c8102e;
     text-transform: uppercase;
 }
 
-.item {
+.winners24 .item {
     display: flex;
     align-items: center;
-   background: #efefef;
+    background: #efefef;
     border: 1px solid #ddd;
     border-radius: 8px;
     overflow: hidden;
@@ -91,12 +86,13 @@ background-color: #c8102e;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.item:hover {
+.winners24 .item:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 10px rgba(180, 153, 102, 0.35);
+    border-color: #b49966;
 }
 
-.item img {
+.winners24 .item img {
     width: 200px;
     height: auto;
     border-right: 1px solid #ddd;
@@ -105,29 +101,30 @@ background-color: #c8102e;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-.info {
+.winners24 .info {
     padding: 15px;
     flex: 1;
 }
 
-.info h3 {
+.winners24 .info h3 {
     margin: 0 0 10px;
     font-size: 0.9rem;
-    color: #000;
-    background: #bfffff;
+    font-weight: 800;
+    color: #000132;
+    background: rgba(180, 153, 102, 0.18);
     padding: 13px;
     border-radius: 10px;
 }
 
-.info p {
+.winners24 .info p {
     margin: 0;
     color: #555;
 }
 
-.info p:last-of-type {
-    font-weight: bold;
-    color: #000000;
-    background: #ffd4e9;
+.winners24 .info p:last-of-type {
+    font-weight: 800;
+    color: #000132;
+    background: #b49966;
     padding: 10px;
     border-radius: 10px;
 }
@@ -140,7 +137,7 @@ background-color: #c8102e;
           
           style={{
             backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
+              'url("/assets/img/event-conference/old.jpg")',
           }}
         >
           <div className="cs-hero_pattern cs-hover_layer3" style={{}}>

@@ -111,8 +111,8 @@ const PhotoGallery = () => {
             color: #ededff;
           }
 
-          /* --- Tabs --- */
-          .tab-button {
+          /* --- Tabs (#f40189, scoped to this page) --- */
+          .pg25-tabs .tab-button {
             position: relative;
             color: #000;
             font-weight: 600;
@@ -126,34 +126,37 @@ const PhotoGallery = () => {
             overflow: hidden;
             z-index: 1;
           }
-          .tab-button::before {
+          .pg25-tabs .tab-button::before {
             content: "";
             position: absolute;
             top: 0;
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(120deg, #c8102e, #171516 );
+            background: #f40189;
             transition: all 0.4s ease;
             z-index: -1;
           }
-          .tab-button:hover::before { left: 0; }
-          .tab-button:hover {
+          .pg25-tabs .tab-button:hover::before { left: 0; }
+          .pg25-tabs .tab-button:hover {
             color: #fff;
             transform: translateY(-3px);
-            box-shadow: 0 6px 14px rgba(255, 0, 124, 0.35);
+            box-shadow: 0 6px 14px rgba(244, 1, 137, 0.4);
           }
-          .tab-button.active {
-            background: linear-gradient(120deg, #c8102e, #171516);
+          .pg25-tabs .tab-button.active {
+            background: #f40189;
             color: #fff !important;
-            border: 2px solid #000;
-            box-shadow: 0 0 18px rgba(255, 0, 124, 0.5);
+            border: 2px solid #f40189;
+            box-shadow: 0 0 18px rgba(244, 1, 137, 0.5);
             transform: scale(1.05);
-            animation: pulseGlow 1.8s infinite alternate;
+            animation: pg25PulseGlow 1.8s infinite alternate;
           }
-          @keyframes pulseGlow {
-            from { box-shadow: 0 0 10px rgba(255, 0, 124, 0.3); }
-            to { box-shadow: 0 0 20px rgba(255, 0, 124, 0.6); }
+          @keyframes pg25PulseGlow {
+            from { box-shadow: 0 0 10px rgba(244, 1, 137, 0.3); }
+            to { box-shadow: 0 0 20px rgba(244, 1, 137, 0.65); }
+          }
+          .pg25-gallery .cs-accent_80_bg {
+            background-color: rgba(244, 1, 137, 0.8) !important;
           }
           `}
         </style>
@@ -179,7 +182,7 @@ const PhotoGallery = () => {
         {/* --- Tabs --- */}
         <div className="container wow fadeInDown text-center">
           <div
-            className="d-flex flex-wrap justify-content-center gap-2"
+            className="pg25-tabs d-flex flex-wrap justify-content-center gap-2"
             style={{
               background: "#ddd",
               padding: "10px",
@@ -203,7 +206,7 @@ const PhotoGallery = () => {
 
         {/* --- Gallery Section --- */}
         <div className="container wow fadeIn mt-5">
-          <div className="cs-isotop row cs-style1 cs-isotop_col_3 cs-has_gutter_30 cs-lightgallery">
+          <div className="pg25-gallery cs-isotop row cs-style1 cs-isotop_col_3 cs-has_gutter_30 cs-lightgallery">
             {filteredImages.map((img) => (
               <div className="cs-isotop_item" key={img.id}>
                 <a

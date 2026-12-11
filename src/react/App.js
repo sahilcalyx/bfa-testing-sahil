@@ -5,7 +5,7 @@ import Announcement2027Bar from "./Components/Announcement2027Bar";
 // BFA27 promo variants (compare and keep the one that works best):
 // - SHOW_RI27_BAR: slim site-wide announcement bar above the header
 // - SHOW_RI27_SECTION (Home.jsx): full-width section below the winners banner
-const SHOW_RI27_BAR = true;
+const SHOW_RI27_BAR = false;
 const Home = lazy(() => import("./Pages/Home"));
 const About = lazy(() => import("./Pages/About"));
 import Footer from "./Components/Footer";

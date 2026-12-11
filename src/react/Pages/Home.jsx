@@ -54,6 +54,7 @@ import EventSchedule2026 from "./2026/Schedule2026/EventSchedule2026";
 import Gallery2026 from "./2026/Gallery2026";
 import RegisterInterest2027Section from "../Components/RegisterInterest2027Section";
 import HeroFullscreenVideo from "../Components/HeroFullscreenVideo";
+import EditionInterval2027 from "../Components/EditionInterval2027";
 import ThemePrototype2027 from "./2027/ThemePrototype2027";
 
 // BFA27 promo variant toggle (see also SHOW_RI27_BAR in App.js)
@@ -325,6 +326,7 @@ Brit Fintech Awards 2026."
         {/* <div className="cs-height_75 cs-height_lg_75" /> */}
         {/* Start Hero Seciton */}
         <HeroFullscreenVideo />
+        <EditionInterval2027 />
         <ThemePrototype2027 />
         {/* <InteractiveHero /> */}
         

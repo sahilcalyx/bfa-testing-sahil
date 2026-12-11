@@ -12,9 +12,9 @@ import BroucherPdfForm from "./BroucherPdfForm";
 
 /** Site-wide BFA 2027 header — navy chrome + gold CTAs (Tailwind + theme tokens). */
 const CTA_CLASS =
-  "btn-pro-1 inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
+  "btn-pro-1 inline-flex items-center justify-center whitespace-nowrap rounded-[14px] px-5 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
 const CTA_CLASS_ALT =
-  "btn-pro-2 inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
+  "btn-pro-2 inline-flex items-center justify-center whitespace-nowrap rounded-[14px] px-5 py-3 text-base font-bold no-underline transition duration-300 hover:-translate-y-1";
 
 const Header2027 = () => {
   const location = useLocation();
@@ -247,15 +247,32 @@ box-shadow: none;
 }
 
 @media (min-width: 1200px) {
+  .cs-site_header.bfa-theme-header .cs-main_header_in {
+    flex-wrap: nowrap;
+  }
   .cs-site_header.cs-style1 .cs-main_header_left {
     flex: 1 1 auto;
+    min-width: 0;
+  }
+  .cs-site_header.bfa-theme-header .cs-main_header_right {
+    flex: 0 0 auto;
   }
   .cs-site_header.cs-style1 .cs-main_header_left .cs-nav {
     margin-left: auto !important;
-    margin-right: 28px;
+    margin-right: 16px;
   }
   .cs-site_header.cs-style1 .cs-main_header_left .cs-nav_list {
     margin-left: 0 !important;
+  }
+  .cs-site_header.bfa-theme-header .cs-toolbox .btn-pro-1,
+  .cs-site_header.bfa-theme-header .cs-toolbox .btn-pro-2 {
+    padding: 12px 16px !important;
+  }
+  .cs-site_header.bfa-theme-header .cs-toolbox .btn-pro-1,
+  .cs-site_header.bfa-theme-header .cs-toolbox .btn-pro-1 span,
+  .cs-site_header.bfa-theme-header .cs-toolbox .btn-pro-2,
+  .cs-site_header.bfa-theme-header .cs-toolbox .btn-pro-2 span {
+    font-size: 15px !important;
   }
 }
 
@@ -832,11 +849,11 @@ box-shadow: none;
                           onClick={handleNavLinkClick}
                         >
                           <div className="d-flex flex-column align-items-start gap-3">
-                            <NavLink to="/award-winners-2026" className={CTA_CLASS}>
-                              <span>Winners 2026</span>
+                            <NavLink to="/register-interest-2027#register-form" className={CTA_CLASS}>
+                              <span>Register Interest</span>
                             </NavLink>
-                            <NavLink to="/photo-gallery-2026" className={CTA_CLASS_ALT}>
-                              <span>Gallery 2026</span>
+                            <NavLink to="/who-attends-bfa" className={CTA_CLASS_ALT}>
+                              <span>Who attends BFA</span>
                             </NavLink>
                           </div>
                           {/* <NavLink to="/sponsorship-categories#sponsorship-categories" className="btn-pro-1">
@@ -888,11 +905,11 @@ box-shadow: none;
                     <span>Download Brochure</span>
                   </a> */}
 
-                  <NavLink to="/award-winners-2026" className={CTA_CLASS}>
-                    <span>Winners 2026</span>
+                  <NavLink to="/register-interest-2027#register-form" className={CTA_CLASS}>
+                    <span>Register Interest</span>
                   </NavLink>
-                  <NavLink to="/photo-gallery-2026" className={CTA_CLASS_ALT}>
-                    <span>Gallery 2026</span>
+                  <NavLink to="/who-attends-bfa" className={CTA_CLASS_ALT}>
+                    <span>Who attends BFA</span>
                   </NavLink>
 
                   {/* <GalleryButton /> */}

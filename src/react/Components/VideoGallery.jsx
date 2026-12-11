@@ -111,7 +111,7 @@ const VideoGallery = () => {
   };
 
   return (
-    <div>
+    <div className="vg24">
       <Helmet>
         <title>Video Gallery 2024 | Brit Fintech Awards</title>
         <meta
@@ -127,7 +127,7 @@ const VideoGallery = () => {
           className="cs-hero cs-style12 cs-type1 cs-center text-center cs-parallax cs-hobble"
           style={{
             backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
+              'url("/assets/img/event-conference/old.jpg")',
           }}
         >
           <div className="container wow fadeInDown" data-wow-delay="0.2s">
@@ -214,7 +214,7 @@ const VideoGallery = () => {
           {/* ✅ Dynamic Button Text */}
           <div className="text-center">
             <a
-              className="cs-btn cs-style1 cs-btn_lg cs-medium text_uppercase cs-primary_font cs-accent_bg_2 cs-accent_border_2 cs-white cs-accent_bg_hover cs-white_hover cs-accent_border_hover"
+              className="vg24-more cs-btn cs-style1 cs-btn_lg cs-medium text_uppercase cs-primary_font"
               href={moreLinks[activeTab]}
               target="_blank"
               rel="noreferrer"
@@ -227,9 +227,9 @@ const VideoGallery = () => {
         <div className="cs-height_100 cs-height_lg_50" />
       </div>
 
-      {/* ✅ Styling */}
+      {/* BFA 2024 palette: #b49966 gold + #000132 navy (from /bfa-legacy/2024) */}
       <style>{`
-        .tabs-container {
+        .vg24 .tabs-container {
           margin-top: 50px;
           display: flex;
           justify-content: center;
@@ -238,10 +238,10 @@ const VideoGallery = () => {
           flex-wrap: wrap;
         }
 
-        .tab-btn {
+        .vg24 .tab-btn {
           background: transparent;
-          border: 2px solid #c8102e;
-          color: #c8102e;
+          border: 2px solid #b49966;
+          color: #000132;
           padding: 12px 28px;
           border-radius: 30px;
           font-weight: 600;
@@ -251,31 +251,50 @@ const VideoGallery = () => {
           cursor: pointer;
         }
 
-        .tab-btn.active {
-          background: linear-gradient(90deg, #000000ff, #c8102e, #000000ff);
-          color: #fffefeff !important;
-          border: none;
-          box-shadow: 0 0 15px rgba(86, 87, 87, 0.6);
+        .vg24 .tab-btn.active {
+          background: linear-gradient(90deg, #000132, #b49966, #000132);
+          color: #fff !important;
+          border: 2px solid #b49966;
+          box-shadow: 0 0 18px rgba(180, 153, 102, 0.45);
         }
 
-        .tab-btn:hover {
+        .vg24 .tab-btn:hover {
           transform: translateY(-3px);
+          border-color: #c4ad7a;
+          color: #b49966;
         }
 
-        .video-box:hover {
+        .vg24 .tab-btn.active:hover {
+          color: #fff;
+        }
+
+        .vg24 .video-box:hover {
           transform: scale(1.02);
           transition: transform 0.3s ease;
         }
 
+        .vg24 .vg24-more {
+          background: #b49966 !important;
+          border: 2px solid #b49966 !important;
+          color: #000132 !important;
+          box-shadow: 0 8px 20px rgba(180, 153, 102, 0.35);
+        }
+
+        .vg24 .vg24-more:hover {
+          background: #c4ad7a !important;
+          border-color: #c4ad7a !important;
+          color: #000132 !important;
+        }
+
         @media (max-width: 768px) {
-          .tabs-container {
+          .vg24 .tabs-container {
             flex-direction: column;
             gap: 12px;
             width: 100%;
             padding: 40px 20px;
           }
 
-          .tab-btn {
+          .vg24 .tab-btn {
             width: 100%;
             min-width: unset;
             font-size: 1rem;

@@ -141,8 +141,8 @@ const VideoGallery2025 = () => {
           position: absolute;
           z-index: 0;
           border-radius: 11px;
-          background: linear-gradient(120deg, #e0193a, #c8102e 45%, #8a0a1f);
-          box-shadow: 0 8px 22px -6px rgba(200, 16, 46, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          background: linear-gradient(120deg, #ff4da6, #f40189 45%, #b80168);
+          box-shadow: 0 8px 22px -6px rgba(244, 1, 137, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
           transition:
             left 0.5s cubic-bezier(0.34, 1.3, 0.64, 1),
             top 0.5s cubic-bezier(0.34, 1.3, 0.64, 1),
@@ -193,7 +193,7 @@ const VideoGallery2025 = () => {
         }
         .vg25-card:hover {
           transform: translateY(-6px);
-          box-shadow: 0 20px 40px -18px rgba(200, 16, 46, 0.6);
+          box-shadow: 0 20px 40px -18px rgba(244, 1, 137, 0.55);
         }
         .vg25-frame {
           position: relative;
@@ -229,8 +229,8 @@ const VideoGallery2025 = () => {
           height: 64px;
           margin: -32px 0 0 -32px;
           border-radius: 50%;
-          background: linear-gradient(120deg, #e0193a, #c8102e 45%, #8a0a1f);
-          box-shadow: 0 0 0 8px rgba(200, 16, 46, 0.25);
+          background: linear-gradient(120deg, #ff4da6, #f40189 45%, #b80168);
+          box-shadow: 0 0 0 8px rgba(244, 1, 137, 0.28);
           transition: transform 0.3s ease;
         }
         .vg25-play::after {
@@ -257,7 +257,7 @@ const VideoGallery2025 = () => {
           font-weight: 700;
           letter-spacing: 0.04em;
           text-transform: uppercase;
-          color: #ff4d67;
+          color: #f40189;
         }
         .vg25-info h5 {
           margin: 0;
@@ -270,7 +270,7 @@ const VideoGallery2025 = () => {
           margin-top: auto;
           font-size: 13px;
           font-weight: 600;
-          color: #ff4d67;
+          color: #f40189;
         }
         .vg25-link:hover { color: #fff; }
 
@@ -291,7 +291,7 @@ const VideoGallery2025 = () => {
           width: 6px;
           height: 26px;
           border-radius: 3px;
-          background: var(--vg25-tier, #c8102e);
+          background: var(--vg25-tier, #f40189);
         }
         .vg25-tier-title::after {
           content: "";
@@ -322,6 +322,14 @@ const VideoGallery2025 = () => {
           .vg25-tab.is-active { background-color: transparent; }
           .vg25-break { display: none; }
         }
+
+        .vg25-more.cs-accent_bg_2,
+        .vg25-more.cs-accent_bg_hover:hover {
+          background: #f40189 !important;
+          border-color: #f40189 !important;
+          color: #fff !important;
+        }
+        .vg25-more.cs-white { color: #fff !important; }
 
         @media (prefers-reduced-motion: reduce) {
           .vg25-indicator, .vg25-tab { transition: none; }
@@ -433,7 +441,7 @@ const VideoGallery2025 = () => {
 
         <div className="text-center mt-4">
           <a
-            className="cs-btn cs-style1 cs-btn_lg cs-medium text_uppercase cs-primary_font cs-accent_bg_2 cs-accent_border_2 cs-white cs-accent_bg_hover cs-white_hover"
+            className="vg25-more cs-btn cs-style1 cs-btn_lg cs-medium text_uppercase cs-primary_font cs-accent_bg_2 cs-accent_border_2 cs-white cs-accent_bg_hover cs-white_hover"
             href="https://www.youtube.com/@BritFinTechAwardsUK/videos"
             target="_blank"
             rel="noreferrer"

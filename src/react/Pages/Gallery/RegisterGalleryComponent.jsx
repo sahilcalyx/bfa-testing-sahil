@@ -23,30 +23,26 @@ const RegisterGalleryComponent = () => {
 
   return (
     <>
-      <div className="cs-flying_img_wrap cs-style9 cs-parallax">
-        {/* Internal CSS */}
+      <div className="pg24 cs-flying_img_wrap cs-style9 cs-parallax">
+        {/* BFA 2024 palette: #b49966 gold + #000132 navy (from /bfa-legacy/2024) */}
         <style>{`
-  /* Ensure LightGallery modal is on top */
   .lg-backdrop,
   .lg-outer {
-    z-index: 9999 !important; /* Ensure modal is above all other elements */
+    z-index: 9999 !important;
   }
 
-  /* Ensure the modal has the proper background color */
   .lg-outer {
-    background-color: rgba(0, 0, 0, 0.9); /* Dark background for the modal */
+    background-color: rgba(0, 0, 0, 0.9);
   }
 
-  /* LightGallery caption styling */
   .lg-sub-html {
-    font-size: 24px; /* Increase font size to 24px */
-    color: #fff; /* White color for better readability */
+    font-size: 24px;
+    color: #fff;
     padding: 10px;
     text-align: center;
-    font-weight: bold; /* Make the font bold */
+    font-weight: bold;
   }
 
-  /* Style for the close button to fix any double-click issues */
   .lg-close {
     cursor: pointer;
   }
@@ -56,13 +52,73 @@ const RegisterGalleryComponent = () => {
     font-size: 21px;
     font-weight: bold;
     color: #ededff;
-}
-.cs-hero.cs-style12.cs-type1 {
+  }
+
+  .cs-hero.cs-style12.cs-type1 {
     height: 235px !important;
     -webkit-box-align: end;
     -ms-flex-align: end;
     align-items: flex-end;
-    padding-bottom: 20px;}
+    padding-bottom: 20px;
+  }
+
+  .pg24-tabs .font-gallery {
+    position: relative;
+    color: #000132;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 20px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    transition: all 0.35s ease-in-out;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .pg24-tabs .font-gallery::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #b49966;
+    transition: all 0.4s ease;
+    z-index: -1;
+  }
+
+  .pg24-tabs .font-gallery:hover::before {
+    left: 0;
+  }
+
+  .pg24-tabs .font-gallery:hover {
+    color: #000132 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(180, 153, 102, 0.4);
+  }
+
+  .pg24-tabs .font-gallery.active-gallery {
+    background: #b49966;
+    color: #000132 !important;
+    border: 2px solid #b49966;
+    box-shadow: 0 0 18px rgba(180, 153, 102, 0.5);
+    transform: scale(1.05);
+    animation: pg24PulseGlow 1.8s infinite alternate;
+  }
+
+  @keyframes pg24PulseGlow {
+    from { box-shadow: 0 0 10px rgba(180, 153, 102, 0.3); }
+    to { box-shadow: 0 0 20px rgba(180, 153, 102, 0.65); }
+  }
+
+  .pg24-gallery .cs-accent_80_bg {
+    background-color: rgba(0, 1, 50, 0.8) !important;
+  }
+
+  .pg24 .cs-accent_color {
+    color: #b49966 !important;
+  }
 `}</style>
 
 <div
@@ -70,7 +126,7 @@ const RegisterGalleryComponent = () => {
           
           style={{
             backgroundImage:
-              'url("../assets/img/event-conference/hero-img.jpg")',
+              'url("/assets/img/event-conference/old.jpg")',
             height: "300px",
           }}
         >
@@ -138,7 +194,7 @@ const RegisterGalleryComponent = () => {
               {/* Brit Fintech Awards UK 2024 */}
               <br />
               <div
-                className="d-flex flex-small-column gap-2 "
+                className="pg24-tabs d-flex flex-small-column gap-2 "
                 style={{
                   background: "#ddd",
                   padding: "10px",
@@ -181,7 +237,7 @@ const RegisterGalleryComponent = () => {
           data-wow-duration="1s"
           data-wow-delay="0.3s"
         >
-          <div className="cs-isotop row cs-style1 cs-isotop_col_3 cs-has_gutter_30 cs-lightgallery">
+          <div className="pg24-gallery cs-isotop row cs-style1 cs-isotop_col_3 cs-has_gutter_30 cs-lightgallery">
           
             <div className="cs-isotop_item">
               <a

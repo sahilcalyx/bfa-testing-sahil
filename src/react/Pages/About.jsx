@@ -239,7 +239,7 @@ const About = () => {
               </p>
               <div className="mt-8">
                 <NavLink
-                  to="/register-interest-2027?src=about-page"
+                  to="/register-interest-2027#register-form"
                   className="inline-flex items-center justify-center rounded-full bg-bfa-goldMid px-8 py-3.5 font-manrope text-sm font-bold uppercase tracking-[0.14em] text-bfa-navy no-underline transition duration-300 hover:-translate-y-0.5 hover:bg-bfa-goldLight"
                 >
                   Register Your Interest

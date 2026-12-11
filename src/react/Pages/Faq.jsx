@@ -116,7 +116,7 @@ const Faq = () => {
           content="Find answers to your questions about the Fintech Awards UK 2024. Get all the information you need about participation, judging, and the awards process."
         />
       </Helmet>
-      <div>
+      <div className="bfa-royal-2027 bfa-goudy font-manrope bg-white">
         {/* Start Hero Section */}
         <div className="cs-height_90 cs-height_lg_90" />
         <AboutHeroBanner
@@ -128,7 +128,6 @@ const Faq = () => {
           subtitle="Check our Frequently Asked Questions for answers to common queries about our awards"
         />
         {/* End Hero Section */}
-      </div>
       <div className="cs-height_60 cs-height_lg_60" />
       <div className="container">
         {/* FAQ Section */}
@@ -136,7 +135,7 @@ const Faq = () => {
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
-              <div className="cs-accordians cs-style1">
+              <div className="cs-accordians cs-style1 bfa-faqs">
                 {faqData.map((faq, index) => (
                   <div
                     className={`cs-accordian ${activeAccordion === index ? "active" : ""
@@ -172,6 +171,7 @@ const Faq = () => {
           </div>
         </div>
         {/* End FAQ Section */}
+      </div>
       </div>
       {/* Counter and Newsletter Section */}
       <div className="cs-height_40 cs-height_lg_40" />

@@ -817,10 +817,12 @@ const ThemePrototype2027 = () => {
                 </FieldGrid>
 
                 <InterestBlock data-field="interests">
-                  <FieldLabel as="p">
-                    What are you interested in? <Req>*</Req>
+                  <InterestHead>
+                    <FieldLabel as="p">
+                      What are you interested in? <Req>*</Req>
+                    </FieldLabel>
                     <span className="hint">Select all that apply</span>
-                  </FieldLabel>
+                  </InterestHead>
                   <Pills role="group" aria-label="What are you interested in?">
                     {INTEREST_2027_FORM_OPTIONS.map((opt) => {
                       const active = formData.interests.includes(opt.value);
@@ -1689,20 +1691,54 @@ const InterestBlock = styled.div`
   border-top: 1px solid var(--line);
 `;
 
-const Pills = styled.div`
+const InterestHead = styled.div`
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+
+  ${FieldLabel} {
+    margin: 0;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .hint {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 520px) {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+`;
+
+const Pills = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 const Pill = styled.button`
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  max-width: 100%;
+  width: 100%;
+  height: 100%;
   box-sizing: border-box;
   gap: 10px;
-  padding: 11px 16px 11px 12px;
-  border-radius: 999px;
+  padding: 11px 14px 11px 12px;
+  border-radius: 12px;
   border: 1px solid ${(p) => (p.$active ? "var(--gold)" : "rgba(var(--bfa-navy-rgb, 14, 16, 61),0.16)")};
   background: ${(p) => (p.$active ? "rgba(201,162,39,0.16)" : "#ffffff")};
   color: var(--ink);
